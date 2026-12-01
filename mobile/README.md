@@ -115,8 +115,32 @@ Nexconn calls are not available in that run, so the chat cards are drawn from sa
   `translateTexts` as a backup; the Flutter plugin's `translateTexts` has no per-call target language and no
   request ids in its results, so it is not wired here. An unchanged answer counts as "Couldn't translate · Retry".
 - Goods (supply-chain) conversations open as plain chats; Goods cards show a fallback line.
-- Calls (Nexconn Call SDK) and moderation notices from the web app are not ported.
+- Moderation notices from the web app are not ported.
+- Calls ring only while the app is open (no push notifications), and use the web call screen (see Calls).
 - The sign-in screen doesn't scroll the Send OTP button above the keyboard (the keyboard's done key submits).
+
+## Calls
+
+Voice and video calls run the web app's call layer inside the app. Nexconn has no Flutter Call SDK, and its
+native Android Call SDK (`ai.nexconn.chat:call` 26.4.1, needs `ai.nexconn.chat:chat` 26.4.2) ships its own copy
+of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexconn_chat_plugin` (`RongCoreClient`,
+`Message`…), so the two cannot be in one app.
+
+- `lib/call/call_bridge.dart` keeps a hidden WebView on `$WEB_BASE/embed/call` (`web/src/call/embed.tsx`) while
+  signed in. The page signs in with the app's session token, connects the Nexconn Web chat + Call SDKs and draws
+  the call screens; `lib/call/call_layer.dart` shows the WebView full screen only while a call is on.
+- Deal chat header: voice and video buttons (`deal_screen.dart`). After the callee accepts, the app opens that
+  deal chat. `CC:Call` lines ("Voice call · 2:31", "Call declined") show in chats and inbox previews.
+- Permissions: microphone and camera (Android manifest, iOS Info.plist, `permission_handler` asks at the first
+  call). `compileSdk` is 37 because `permission_handler` 13 needs it.
+- `WEB_BASE` defaults to `API_BASE`. The page needs https or localhost for the microphone: for a local server use
+  `adb reverse tcp:5173 tcp:5173 && adb reverse tcp:8787 tcp:8787` and
+  `--dart-define=API_BASE=http://localhost:8787 --dart-define=WEB_BASE=http://localhost:5173`. Debug builds allow
+  http to localhost / 10.0.2.2 (`android/app/src/debug/res/xml/network_security_config.xml`).
+- Production needs the `/embed/call` route deployed (it is on the `supply-chain` branch, not yet on `main`).
+- Tested 1 Dec 2026 (Android emulator ↔ web): phone → web voice (phone hangs up), web → phone voice (web hangs
+  up), phone video both ways (both cameras live), decline, accept while on Home (opens the deal), voice → video
+  switch, Back during a call (call stays). The iOS build compiles; iOS calls were not run.
 
 ## Device test (1 Dec 2026, Android emulator Pixel 7 + iOS 26.3 simulator, local dev server)
 

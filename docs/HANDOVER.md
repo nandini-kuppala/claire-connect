@@ -230,6 +230,7 @@ All ten languages (ta, hi, en, te, kn, ml, bn, or, mr, gu) are full app language
 - Browser needs https (or localhost) and microphone / camera permission; the app explains each case instead of failing.
 - Ending: every end path (onCallEnded, hang-up fallback, busy) goes through one `finish()` that runs once per call id, so the summary is posted once. If Nexconn's end signal is lost on one side, the remote-left event (`onRemoteUserStateChanged` ≥ ENDED, 1.5 s grace) or a 2 s watchdog on `getCurrentCallSession()` ends the call there too. Another of your own devices answering or hanging up (1011 / 1151) closes the ringing screen silently.
 - Call webhooks (`/api/webhooks/nexconn`) are acknowledged and logged only (signature from headers or query string); the phones own call state and the summary. Webhooks cannot reach localhost, so local tests never depend on them.
+- Mobile: the Flutter app hosts this call layer at `/embed/call` (`call/embed.tsx`: no screens, a `ccEmbed` bridge in and a `CCCall` channel out; after accepting, the app opens the deal instead of the router). See `mobile/README.md` → Calls.
 - Test: `node scripts/calls-smoke.mjs` (Playwright from `demo-video/`, dev servers up): caller / callee hang-up, decline, cancel, missed (≈1 min server timeout), voice ↔ video, lost end signal (dev-only `window.__ccCallDrop` hook), back-to-back calls; `--runs=2` by default, `--skip-missed`, `--only=a,b`, `--verbose`.
 
 **Enable calling (owner, once):** console.nexconn.ai → your app (the same environment as the App Key in `server/.env`, development or production) → **Audio/Video Calling** (Call) → enable the service (accept the plan / add a payment card if the console asks; free minutes apply). It can take up to 15 minutes to take effect; then clear the site's local storage (or use a fresh browser profile) and reload, because the SDK caches the old "service off" navigation data. Test: two browsers, Amit and Lakshmi in the same deal, tap the phone icon.
@@ -245,11 +246,13 @@ Full developer guide: `mobile/README.md` (run, build, SDK call table, machine no
 - `flutter analyze` clean; `flutter test` 46 passing. `integration_test/live_smoke_test.dart` (read-only, live server) passed on the iOS simulator: demo login → Nexconn connected (SG) → Claire history → inbox unread → every screen opens.
 - Offscreen renders of the screens in 10 languages: `mobile/screenshots/render/` (bold weights draw as blocks there; that is the test font, not the app).
 
+**Calls on mobile (1 Dec 2026):** through the web call layer in a hidden WebView (`/embed/call`, `web/src/call/embed.tsx` ↔ `mobile/lib/call/`), because Nexconn has no Flutter Call SDK and the native one clashes with the Flutter chat plugin. Tested Android ↔ web in every direction; needs `/embed/call` deployed for production. Details: `mobile/README.md` → Calls.
+
 **Built and tested (1 Dec 2026):** Android debug APK (arm64, ~165 MB) and iOS simulator app build. Tapped through on the Android emulator against the local dev server (sign-in, Claire request, deal chat with live Tamil message both ways, offer → accept → order → advance paid, all tabs, Tamil); iOS integration test passes. Details and the two fixes (Back/background keeps the Nexconn engine alive; translation timeout and Retry) in `mobile/README.md` → "Device test". A copy of the APK is in `mobile/build-artifacts/` (git-ignored, built for `API_BASE=http://10.0.2.2:8787`, i.e. a local server seen from the emulator).
 
 **Not done:**
 1. **Release builds:** no signed release APK / App Store build yet (needs a keystore and Apple signing).
-2. **Not ported from web:** calls (Nexconn Call SDK for Flutter), Goods (supply-chain) screens and cards, moderation notices, Nexconn translation backup, voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, app icon and splash.
+2. **Not ported from web:** Goods (supply-chain) screens and cards, moderation notices, Nexconn translation backup, voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, app icon and splash.
 3. **iOS simulator taps** weren't driven (the simulator panel needs the owner's approval); only the integration test and a launch were run.
 
 **Gotchas:**
