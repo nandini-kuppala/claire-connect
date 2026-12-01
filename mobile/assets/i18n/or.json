@@ -176,7 +176,21 @@
     "card_summary": "{n} ସପ୍ଲାୟର · {price}/{unit} ରୁ",
     "card_summary_1": "1 ସପ୍ଲାୟର · {price}/{unit}",
     "card_take": "{name} ସବୁଠୁ ଭଲ: {price}/{unit}, {days}।",
-    "card_take_combo": "ଜଣଙ୍କ ପାଖରେ ସବୁ ନାହିଁ। {n} ଜଣ ବିକ୍ରେତା ମିଶି ଡେଲିଭରି ଦେଇପାରିବେ।"
+    "card_take_combo": "ଜଣଙ୍କ ପାଖରେ ସବୁ ନାହିଁ। {n} ଜଣ ବିକ୍ରେତା ମିଶି ଡେଲିଭରି ଦେଇପାରିବେ।",
+    "tab_compare": "ତୁଳନା",
+    "compare_title": "ସପ୍ଲାୟର ତୁଳନା କରନ୍ତୁ",
+    "only_one": "କେବଳ ଜଣେ ସପ୍ଲାୟର ମେଳ ଖାଇଲେ, ତେଣୁ ଏବେ ତୁଳନା କରିବାକୁ କିଛି ନାହିଁ।",
+    "row_price": "ଦର / {unit}",
+    "row_total": "ମୋଟ ({qty})",
+    "row_stock": "ଷ୍ଟକ",
+    "row_delivery": "ଡେଲିଭରି",
+    "row_trust": "ଭରସା ସ୍କୋର",
+    "row_rating": "ରେଟିଂ",
+    "row_ontime": "ସମୟରେ ଡେଲିଭରି",
+    "row_gst": "GST ଯାଞ୍ଚ ହୋଇଛି",
+    "row_mfr": "ନିର୍ମାତା",
+    "yes": "ହଁ",
+    "no": "ନା"
   },
   "badge": {
     "gst_verified": "GST ଯାଞ୍ଚିତ",

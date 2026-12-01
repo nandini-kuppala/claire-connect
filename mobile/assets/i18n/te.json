@@ -176,7 +176,21 @@
     "card_summary": "{n} సప్లయర్లు · {price}/{unit} నుంచి",
     "card_summary_1": "1 సప్లయర్ · {price}/{unit}",
     "card_take": "{name} బాగుంది: {price}/{unit}, {days}.",
-    "card_take_combo": "ఒక్కరి దగ్గరే మొత్తం లేదు. {n} మంది కలిసి డెలివరీ చేయగలరు."
+    "card_take_combo": "ఒక్కరి దగ్గరే మొత్తం లేదు. {n} మంది కలిసి డెలివరీ చేయగలరు.",
+    "tab_compare": "పోల్చండి",
+    "compare_title": "సరఫరాదారులను పోల్చండి",
+    "only_one": "ఒక్క సరఫరాదారే సరిపోయారు, కాబట్టి పోల్చడానికి ఇంకా ఏమీ లేదు.",
+    "row_price": "ధర / {unit}",
+    "row_total": "మొత్తం ({qty})",
+    "row_stock": "స్టాక్",
+    "row_delivery": "డెలివరీ",
+    "row_trust": "నమ్మకం స్కోరు",
+    "row_rating": "రేటింగ్",
+    "row_ontime": "సమయానికి డెలివరీ",
+    "row_gst": "GST వెరిఫై అయింది",
+    "row_mfr": "తయారీదారు",
+    "yes": "అవును",
+    "no": "లేదు"
   },
   "badge": {
     "gst_verified": "GST ధృవీకరించబడింది",

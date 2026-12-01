@@ -10,6 +10,7 @@ import '../i18n/i18n.dart';
 import '../theme/tokens.dart';
 import '../widgets/brand.dart';
 import '../widgets/ui.dart';
+import 'compare_screen.dart';
 import 'nav.dart';
 import 'storefront_screen.dart';
 
@@ -105,7 +106,19 @@ class _ResultsScreenState extends State<ResultsScreen> {
             ]),
           ),
         const SizedBox(height: 18),
-        SectionTitle(context.t('results.suppliers_n', {'n': singles.length})),
+        SectionTitle(
+          context.t('results.suppliers_n', {'n': singles.length}),
+          trailing: singles.length < 2
+              ? null
+              : TextButton.icon(
+                  key: const ValueKey('compare-open'),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => CompareScreen(cards: singles, unit: unit, qty: asNumOrNull(req['qty']), requirementId: widget.requirementId),
+                  )),
+                  icon: const Icon(Icons.compare_arrows_rounded, size: 18),
+                  label: Text(context.t('results.tab_compare')),
+                ),
+        ),
         if (singles.isEmpty && combos.isEmpty) EmptyState(title: context.t('results.none'), icon: Icons.search_off_rounded),
         for (final m in singles) Padding(padding: const EdgeInsets.only(bottom: 12), child: _supplierCard(context, m, unit, recommended: m.key != null && m.key == recKey)),
         if (combos.isNotEmpty) ...[
