@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 
 import '../session/session_store.dart';
 import 'chat_models.dart';
+import 'send_retry.dart';
 
 enum ConnState { idle, connecting, connected, disconnected, error }
 
@@ -307,20 +308,7 @@ class ChatEngine {
 
   Future<ChatMessage> _send(ChatChannel channel, String type, Map<String, dynamic> content, MessageParams params) async {
     await _ready();
-    final done = Completer<Message>();
-    final code = await _nc(channel).sendMessage(
-      SendMessageParams(messageParams: params),
-      callback: SendMessageCallback(onMessageSent: (code, msg) {
-        if (done.isCompleted) return;
-        if ((code ?? 0) == 0 && msg != null) {
-          done.complete(msg);
-        } else {
-          done.completeError(ChatException(code ?? -1));
-        }
-      }),
-    );
-    if (code != 0 && !done.isCompleted) done.completeError(ChatException(code));
-    final msg = await done.future.timeout(const Duration(seconds: 20), onTimeout: () => throw ChatException(-4, 'send timeout'));
+    final msg = await retryWhenTooFast(() => _sendOnce(channel, params));
     final cm = _fromNC(msg, channel: channel);
     final sent = ChatMessage(
       id: cm?.id ?? 'tmp_${DateTime.now().microsecondsSinceEpoch}',
@@ -335,6 +323,23 @@ class ChatEngine {
     // The SDK does not deliver own sends back: echo to every listener.
     _messages.add(sent);
     return sent;
+  }
+
+  Future<Message> _sendOnce(ChatChannel channel, MessageParams params) async {
+    final done = Completer<Message>();
+    final code = await _nc(channel).sendMessage(
+      SendMessageParams(messageParams: params),
+      callback: SendMessageCallback(onMessageSent: (code, msg) {
+        if (done.isCompleted) return;
+        if ((code ?? 0) == 0 && msg != null) {
+          done.complete(msg);
+        } else {
+          done.completeError(ChatException(code ?? -1));
+        }
+      }),
+    );
+    if (code != 0 && !done.isCompleted) done.completeError(ChatException(code));
+    return done.future.timeout(const Duration(seconds: 20), onTimeout: () => throw ChatException(-4, 'send timeout'));
   }
 
   /// Throttled typing indicator. Nexconn supports it on direct channels.
