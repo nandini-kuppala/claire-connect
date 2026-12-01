@@ -176,7 +176,21 @@
     "card_summary": "{n} suppliers · from {price}/{unit}",
     "card_summary_1": "1 supplier · {price}/{unit}",
     "card_take": "{name} looks best: {price}/{unit}, {days}.",
-    "card_take_combo": "No single seller has it all. {n} sellers together can deliver."
+    "card_take_combo": "No single seller has it all. {n} sellers together can deliver.",
+    "tab_compare": "Compare",
+    "compare_title": "Compare suppliers",
+    "only_one": "Only one supplier matched, so there is nothing to compare yet.",
+    "row_price": "Price / {unit}",
+    "row_total": "Total ({qty})",
+    "row_stock": "Stock",
+    "row_delivery": "Delivery",
+    "row_trust": "Trust score",
+    "row_rating": "Rating",
+    "row_ontime": "On-time delivery",
+    "row_gst": "GST verified",
+    "row_mfr": "Manufacturer",
+    "yes": "Yes",
+    "no": "No"
   },
   "badge": {
     "gst_verified": "GST verified",

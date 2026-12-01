@@ -176,7 +176,21 @@
     "card_summary": "{n} સપ્લાયર · {price}/{unit} થી",
     "card_summary_1": "1 સપ્લાયર · {price}/{unit}",
     "card_take": "{name} સૌથી સારું: {price}/{unit}, {days}.",
-    "card_take_combo": "એક પાસે આખો માલ નથી. {n} વેચનાર સાથે મળીને ડિલિવરી આપી શકે."
+    "card_take_combo": "એક પાસે આખો માલ નથી. {n} વેચનાર સાથે મળીને ડિલિવરી આપી શકે.",
+    "tab_compare": "સરખાવો",
+    "compare_title": "સપ્લાયર સરખાવો",
+    "only_one": "ફક્ત એક જ સપ્લાયર મળ્યો, એટલે હજી સરખાવવા જેવું કંઈ નથી.",
+    "row_price": "ભાવ / {unit}",
+    "row_total": "કુલ ({qty})",
+    "row_stock": "સ્ટોક",
+    "row_delivery": "ડિલિવરી",
+    "row_trust": "ટ્રસ્ટ સ્કોર",
+    "row_rating": "રેટિંગ",
+    "row_ontime": "સમયસર ડિલિવરી",
+    "row_gst": "GST ચકાસાયેલ",
+    "row_mfr": "ઉત્પાદક",
+    "yes": "હા",
+    "no": "ના"
   },
   "badge": {
     "gst_verified": "GST ચકાસાયેલ",

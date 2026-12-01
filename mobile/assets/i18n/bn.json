@@ -176,7 +176,21 @@
     "card_summary": "{n} জন সাপ্লায়ার · {price}/{unit} থেকে",
     "card_summary_1": "1 জন সাপ্লায়ার · {price}/{unit}",
     "card_take": "{name} সবচেয়ে ভালো: {price}/{unit}, {days}।",
-    "card_take_combo": "একজনের কাছে পুরোটা নেই। {n} জন বিক্রেতা মিলে ডেলিভারি দিতে পারবেন।"
+    "card_take_combo": "একজনের কাছে পুরোটা নেই। {n} জন বিক্রেতা মিলে ডেলিভারি দিতে পারবেন।",
+    "tab_compare": "তুলনা",
+    "compare_title": "সাপ্লায়ার তুলনা",
+    "only_one": "একজনই সাপ্লায়ার মিলেছে, তাই এখনও তুলনার কিছু নেই।",
+    "row_price": "দাম / {unit}",
+    "row_total": "মোট ({qty})",
+    "row_stock": "স্টক",
+    "row_delivery": "ডেলিভারি",
+    "row_trust": "ভরসা স্কোর",
+    "row_rating": "রেটিং",
+    "row_ontime": "সময়মতো ডেলিভারি",
+    "row_gst": "GST যাচাই করা",
+    "row_mfr": "নির্মাতা",
+    "yes": "হ্যাঁ",
+    "no": "না"
   },
   "badge": {
     "gst_verified": "GST যাচাই করা",

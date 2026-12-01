@@ -176,7 +176,21 @@
     "card_summary": "{n} सप्लायर · {price}/{unit} से",
     "card_summary_1": "1 सप्लायर · {price}/{unit}",
     "card_take": "{name} सबसे अच्छा है: {price}/{unit}, {days}।",
-    "card_take_combo": "किसी एक के पास पूरा माल नहीं। {n} विक्रेता मिलकर दे सकते हैं।"
+    "card_take_combo": "किसी एक के पास पूरा माल नहीं। {n} विक्रेता मिलकर दे सकते हैं।",
+    "tab_compare": "तुलना",
+    "compare_title": "सप्लायर की तुलना",
+    "only_one": "सिर्फ़ एक सप्लायर मिला, इसलिए अभी तुलना के लिए कुछ नहीं है।",
+    "row_price": "दाम / {unit}",
+    "row_total": "कुल ({qty})",
+    "row_stock": "स्टॉक",
+    "row_delivery": "डिलीवरी",
+    "row_trust": "भरोसा स्कोर",
+    "row_rating": "रेटिंग",
+    "row_ontime": "समय पर डिलीवरी",
+    "row_gst": "GST सत्यापित",
+    "row_mfr": "निर्माता",
+    "yes": "हाँ",
+    "no": "नहीं"
   },
   "badge": {
     "gst_verified": "GST सत्यापित",

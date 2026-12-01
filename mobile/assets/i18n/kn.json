@@ -176,7 +176,21 @@
     "card_summary": "{n} ಸಪ್ಲೈಯರ್‌ಗಳು · {price}/{unit} ರಿಂದ",
     "card_summary_1": "1 ಸಪ್ಲೈಯರ್ · {price}/{unit}",
     "card_take": "{name} ಉತ್ತಮ: {price}/{unit}, {days}.",
-    "card_take_combo": "ಒಬ್ಬರ ಬಳಿಯೇ ಎಲ್ಲಾ ಇಲ್ಲ. {n} ಮಾರಾಟಗಾರರು ಸೇರಿ ಡೆಲಿವರಿ ಮಾಡಬಹುದು."
+    "card_take_combo": "ಒಬ್ಬರ ಬಳಿಯೇ ಎಲ್ಲಾ ಇಲ್ಲ. {n} ಮಾರಾಟಗಾರರು ಸೇರಿ ಡೆಲಿವರಿ ಮಾಡಬಹುದು.",
+    "tab_compare": "ಹೋಲಿಕೆ",
+    "compare_title": "ಸಪ್ಲೈಯರ್ ಹೋಲಿಕೆ",
+    "only_one": "ಒಬ್ಬ ಸಪ್ಲೈಯರ್ ಮಾತ್ರ ಸಿಕ್ಕಿದ್ದಾರೆ, ಹೋಲಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.",
+    "row_price": "ಬೆಲೆ / {unit}",
+    "row_total": "ಒಟ್ಟು ({qty})",
+    "row_stock": "ಸ್ಟಾಕ್",
+    "row_delivery": "ಡೆಲಿವರಿ",
+    "row_trust": "ನಂಬಿಕೆ ಸ್ಕೋರ್",
+    "row_rating": "ರೇಟಿಂಗ್",
+    "row_ontime": "ಸಮಯಕ್ಕೆ ಡೆಲಿವರಿ",
+    "row_gst": "GST ಪರಿಶೀಲಿತ",
+    "row_mfr": "ತಯಾರಕರು",
+    "yes": "ಹೌದು",
+    "no": "ಇಲ್ಲ"
   },
   "badge": {
     "gst_verified": "GST ಪರಿಶೀಲಿತ",
