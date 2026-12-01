@@ -12,6 +12,7 @@ import 'package:claire_connect/screens/deal_sheets.dart';
 import 'package:claire_connect/theme/tokens.dart';
 import 'package:claire_connect/widgets/cards/card_ctx.dart';
 import 'package:claire_connect/widgets/cards/rating_card.dart';
+import 'package:claire_connect/widgets/voice_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -190,5 +191,14 @@ void main() {
     expect(scriptLang('कल 500 पीस', 'mr'), 'mr');
     expect(scriptLang('కల్ 500'), 'te');
     expect(scriptLang('Thanks for the heads-up'), isNull);
+  });
+
+  testWidgets('voice player shows the note length and waits for the upload before playing', (tester) async {
+    await tester.pumpWidget(host(const VoicePlayer(url: null, durationMs: 4200)));
+    expect(find.text('0:04'), findsOneWidget);
+    final button = tester.widget<IconButton>(find.byKey(const ValueKey('voice-play')));
+    expect(button.onPressed, isNull); // still uploading
+    await tester.pumpWidget(host(const VoicePlayer(url: 'http://test/uploads/voice/a.m4a', durationMs: 4200)));
+    expect(tester.widget<IconButton>(find.byKey(const ValueKey('voice-play'))).onPressed, isNotNull);
   });
 }

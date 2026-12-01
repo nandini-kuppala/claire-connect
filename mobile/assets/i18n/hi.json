@@ -118,7 +118,16 @@
     "translated_show_original": "अनुवाद · असली देखें",
     "show_translation": "अनुवाद देखें",
     "translate_retry": "अनुवाद नहीं हुआ · फिर से",
-    "load_failed": "यह चैट नहीं खुली"
+    "load_failed": "यह चैट नहीं खुली",
+    "recording": "रिकॉर्डिंग",
+    "voice_failed": "वॉइस नोट नहीं भेजा जा सका। फिर कोशिश करें।",
+    "play": "चलाएं",
+    "pause": "रोकें",
+    "tap_stop": "पूरा होने पर भेजें दबाएं",
+    "transcribing": "वॉइस नोट भेज रहे हैं…",
+    "mic_denied": "माइक बंद है। वॉइस नोट के लिए माइक की अनुमति दें।",
+    "hold_to_talk": "दबाकर बोलें · टैप करके रिकॉर्ड करें",
+    "cancel_recording": "रद्द करें"
   },
   "cards": {
     "agent_joined": "ट्रेड डेस्क से {name} मदद के लिए जुड़े",

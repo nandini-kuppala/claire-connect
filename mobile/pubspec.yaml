@@ -43,6 +43,9 @@ dependencies:
   permission_handler: ^13.0.2
   webview_flutter_android: ^4.14.1
   webview_flutter_wkwebview: ^3.27.2
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+  http_parser: ^4.1.2
 
 dev_dependencies:
   flutter_test:

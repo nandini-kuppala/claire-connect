@@ -48,6 +48,7 @@ class _ClaireScreenState extends State<ClaireScreen> {
       engine: services.engine,
       aiReplies: true,
       prepare: services.ensureChat,
+      api: services.api,
       onSend: (text, messageId) async => api.post('/api/claire/turn', {'text': text, 'messageId': messageId}),
       onChip: (chipId, label, messageId) async => api.post('/api/claire/turn', {'chipId': chipId, 'messageId': ?messageId}),
       // The welcome card resets Claire's session, so skip it when the user arrives with something to say.

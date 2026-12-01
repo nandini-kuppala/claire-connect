@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart' show MediaType;
 
 const String kApiBase = String.fromEnvironment('API_BASE', defaultValue: 'https://claire-connect.onrender.com');
 
@@ -49,15 +50,27 @@ class ApiClient {
   Future<dynamic> post(String path, [Object? body]) => _send('POST', path, body ?? const <String, dynamic>{});
   Future<dynamic> patch(String path, [Object? body]) => _send('PATCH', path, body ?? const <String, dynamic>{});
 
-  Future<dynamic> _send(String method, String path, [Object? body]) async {
+  /// Multipart upload of one file (e.g. a voice note to /api/voice/stt) plus plain [fields].
+  Future<dynamic> upload(String path, {required String field, required List<int> bytes, required String filename, required String contentType, Map<String, String> fields = const {}}) {
+    final req = http.MultipartRequest('POST', uri(path))
+      ..fields.addAll(fields)
+      ..files.add(http.MultipartFile.fromBytes(field, bytes, filename: filename, contentType: MediaType.parse(contentType)));
+    return _dispatch(req);
+  }
+
+  Future<dynamic> _send(String method, String path, [Object? body]) {
     final req = http.Request(method, uri(path));
-    req.headers['Accept'] = 'application/json';
-    final t = token;
-    if (t != null && t.isNotEmpty) req.headers['Authorization'] = 'Bearer $t';
     if (body != null) {
       req.headers['Content-Type'] = 'application/json';
       req.body = jsonEncode(body);
     }
+    return _dispatch(req);
+  }
+
+  Future<dynamic> _dispatch(http.BaseRequest req) async {
+    req.headers['Accept'] = 'application/json';
+    final t = token;
+    if (t != null && t.isNotEmpty) req.headers['Authorization'] = 'Bearer $t';
 
     http.Response res;
     try {
