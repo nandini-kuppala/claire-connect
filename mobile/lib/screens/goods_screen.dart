@@ -116,7 +116,11 @@ class _GoodsScreenState extends State<GoodsScreen> {
         InkWell(
           borderRadius: AppRadius.all(AppRadius.pill),
           onTap: () => _select(tab),
-          child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: StatusPill(label: label, tone: tone, icon: icon)),
+          // 44 px tap target around the pill.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Align(widthFactor: 1, child: StatusPill(label: label, tone: tone, icon: icon)),
+          ),
         ),
     ]);
   }

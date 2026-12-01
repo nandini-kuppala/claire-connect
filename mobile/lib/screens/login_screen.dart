@@ -122,8 +122,8 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
           children: [
             Row(children: [
-              const BrandRow(size: 40),
-              const Spacer(),
+              const Expanded(child: BrandRow(size: 40)),
+              const SizedBox(width: 12),
               LanguagePill(
                 label: langNative(i18n.lang),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LanguageScreen(localOnly: true))),

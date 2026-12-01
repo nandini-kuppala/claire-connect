@@ -84,11 +84,18 @@ class BrandRow extends StatelessWidget {
         children: [
           LogoSymbol(size: size),
           const SizedBox(width: 10),
-          Text.rich(
-            TextSpan(children: [
-              TextSpan(text: 'CLAIRE ', style: AppFonts.head(size: 19, weight: FontWeight.w800)),
-              TextSpan(text: 'Connect', style: AppFonts.head(size: 19, weight: FontWeight.w800, color: AppColors.brand)),
-            ]),
+          // On narrow phones (360 dp) the wordmark scales down instead of pushing the language pill off-screen.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: 'CLAIRE ', style: AppFonts.head(size: 19, weight: FontWeight.w800)),
+                  TextSpan(text: 'Connect', style: AppFonts.head(size: 19, weight: FontWeight.w800, color: AppColors.brand)),
+                ]),
+              ),
+            ),
           ),
         ],
       );

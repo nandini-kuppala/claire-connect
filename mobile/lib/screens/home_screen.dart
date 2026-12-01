@@ -115,8 +115,8 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
               children: [
                 Row(children: [
-                  const BrandRow(size: 36),
-                  const Spacer(),
+                  const Expanded(child: BrandRow(size: 36)),
+                  const SizedBox(width: 12),
                   LanguagePill(
                     label: langNative(services.session.language),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LanguageScreen())),

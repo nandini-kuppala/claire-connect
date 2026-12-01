@@ -316,21 +316,29 @@ class LanguagePill extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Material(
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        button: true,
+        label: label,
+        child: Material(
         color: AppColors.surface,
         shape: const StadiumBorder(side: BorderSide(color: AppColors.lineStrong)),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
-          child: Padding(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const Icon(Icons.translate_rounded, size: 16, color: AppColors.meta),
               const SizedBox(width: 6),
-              Text(label, style: AppFonts.body(size: 14.5, weight: FontWeight.w600)),
+              ExcludeSemantics(child: Text(label, style: AppFonts.body(size: 14.5, weight: FontWeight.w600))),
               const Icon(Icons.expand_more_rounded, size: 18, color: AppColors.meta),
             ]),
           ),
+          ),
+        ),
         ),
       );
 }
