@@ -1,13 +1,13 @@
-// Receiver-side translation, Nexconn first:
-// - Nexconn built-in translation is the default: translateTexts for every text (messages, voice transcripts,
-//   streamed answers; see USE_MESSAGE_API for why not translateMessages), source 'auto', batches of ≤ 10. Results
-//   arrive on TranslateHandler.onTranslationCompleted. Re-checked 22 Nov 2026: both now return results (the earlier
-//   "translateTexts never answers" was the console's Translation service being off). Its output is only accepted
-//   if every number, ₹ amount and size from the source survives unchanged (the machine translation sometimes turns
-//   ₹ into £ or drops an amount).
-// - Server fallback (POST /api/translate, LLM with a trade glossary) translates whatever Nexconn did not: not
-//   connected, timed out, failed, or changed a number. It is also the better engine for Hinglish / Tanglish, so
-//   `localStorage.cc_tr_engine = 'server'` puts it first again (debugging / comparison).
+// Receiver-side translation, server first:
+// - Server (POST /api/translate, LLM with a trade glossary) is the default engine. Checked 1 Dec 2026 with the chat
+//   matrix (22 trade lines, 5 languages): every server translation was right, while Nexconn's kept the numbers but
+//   often broke the sentence (en → ta garbled, te → ta "I'll send" became "I must send", bn → te ungrammatical,
+//   some en → bn answers were nonsense words). The number check can't catch that, so Nexconn can't go first.
+// - Nexconn built-in translation runs alongside and is used for whatever the server did not translate within
+//   SERVER_WAIT_MS (server down, LLM rate-limited or out of daily budget, empty answer): translateTexts for every text (see USE_MESSAGE_API for why not translateMessages),
+//   source 'auto', batches of ≤ 10, results on TranslateHandler.onTranslationCompleted. Its output is only accepted
+//   if every number, ₹ amount and size from the source survives unchanged (it sometimes turns ₹ into £ or drops an
+//   amount). `localStorage.cc_tr_engine = 'nexconn'` puts it first (debugging / comparison).
 // Results are cached by (id, text, language) in localStorage.
 import { NCEngine, TranslateMessageParam, TranslateSourceType, TranslateTextParam, type TranslateResult } from '@nexconn/chat';
 import { api } from '../lib/api';
@@ -45,7 +45,9 @@ function nativeDigit(d: string): string {
 }
 
 // ── Cache ──────────────────────────────────────────────────────────────────
-const CACHE_KEY = 'cc_tr_v1';
+// v2: v1 holds translations from the Nexconn-first period (22 Nov – 1 Dec 2026), many of them wrong; drop them.
+const CACHE_KEY = 'cc_tr_v2';
+const OLD_CACHE_KEYS = ['cc_tr_v1'];
 const CACHE_MAX = 800;
 const cache = new Map<string, string>();
 let cacheLoaded = false;
@@ -57,6 +59,7 @@ function loadCache() {
   if (cacheLoaded) return;
   cacheLoaded = true;
   try {
+    for (const k of OLD_CACHE_KEYS) localStorage.removeItem(k);
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) for (const [k, v] of JSON.parse(raw) as [string, string][]) cache.set(k, v);
   } catch {
@@ -216,11 +219,19 @@ async function viaServer(reqs: TranslateRequest[], to: string): Promise<Map<stri
 // ── Entry point ────────────────────────────────────────────────────────────
 const inflight = new Map<string, Promise<string | null>>();
 
+/** How long the server engine gets before Nexconn's answer is used instead (free LLM: usually 2–6 s, spikes of 45 s+). */
+const SERVER_WAIT_MS = 10_000;
+
+/** The engine's answers, or an empty map if it hasn't answered within `ms`. */
+function withDeadline(p: Promise<Map<string, string>>, ms: number): Promise<Map<string, string>> {
+  return Promise.race([p, new Promise<Map<string, string>>((resolve) => setTimeout(() => resolve(new Map()), ms))]);
+}
+
 function preferServer(): boolean {
   try {
-    return localStorage.getItem('cc_tr_engine') === 'server';
+    return localStorage.getItem('cc_tr_engine') !== 'nexconn';
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -257,14 +268,27 @@ export async function translateItems(items: TranslateRequest[], to: string): Pro
       const result = new Map<string, string>();
       const remaining = jobs.filter((j) => !result.has(j.req.id));
       const serverFirst = preferServer();
-      const primary = serverFirst ? await viaServer(remaining.map((j) => j.req), to) : await viaNexconn(remaining, to);
+      // Both engines start together. The server is preferred but can take minutes when the free LLM is rate-limited
+      // (llm.ts retries 429s with long waits), while Nexconn answers in 1–2 s; so the server gets SERVER_WAIT_MS and
+      // Nexconn's number-checked answer covers whatever the server hasn't returned by then.
+      const sv = viaServer(remaining.map((j) => j.req), to);
+      const nc = viaNexconn(remaining, to);
+      const primary = serverFirst ? await withDeadline(sv, SERVER_WAIT_MS) : await nc;
       primary.forEach((v, k) => result.set(k, v));
       const missed = remaining.filter((j) => !result.has(j.req.id));
       if (missed.length) {
-        const fallback = serverFirst ? await viaNexconn(missed, to) : await viaServer(missed.map((j) => j.req), to);
+        const fallback = serverFirst ? await nc : await withDeadline(sv, SERVER_WAIT_MS);
         fallback.forEach((v, k) => {
           if (!result.has(k)) result.set(k, v);
         });
+        // A server answer that arrives late still replaces the stand-in in the cache, so the next view shows it.
+        if (serverFirst)
+          void sv.then((late) =>
+            late.forEach((v, id) => {
+              const req = todo.find((r) => r.id === id);
+              if (req && result.get(id) !== v && isDifferent(v, req.text)) remember(cacheKey(req, to), v);
+            }),
+          );
       }
       // Last resort: a Nexconn auto-translation of the message that already arrived (message engine: checked numbers).
       for (const j of remaining) {

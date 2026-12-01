@@ -88,7 +88,7 @@ claire-connect/
 | System channel (order / payment updates) | `server/src/chat.ts` `system()` → CLAIRE Updates |
 | Custom messages `CC:Card`, `CC:Hint`, `CC:Reply`, `CC:Voice` (registered before connect) | `shared/cards.ts`, `web/src/cards/*` |
 | Targeted group messages (`toUserIds`) for Claire's private tips | `server/src/deals.ts` hints, rating cards |
-| Built-in translation (`translateTexts`, translation language, auto-translate): the **default** engine since 22 Nov; server LLM is the fallback | `web/src/chat/translate.ts` |
+| Built-in translation (`translateTexts`, translation language, auto-translate): runs alongside the server LLM and is used when the server hasn't answered within 10 s (server first again since 1 Dec, see §6) | `web/src/chat/translate.ts` |
 | Profanity filter (`/v4/profanity-word/*`, `onMessageBlocked`): block / mask words, "Not delivered" and "Some words were hidden" notices | `shared/moderation.ts`, `server/src/chatops/moderation-cli.ts`, `web/src/chat/MessageBubble.tsx` |
 | File storage (Web SDK uploader, headless worker) + group history query: daily encrypted chat archives, `chat_archives` collection | `server/src/chatArchive.ts`, `server/src/nexconn-node/*`, `server/src/routes/archives.ts` |
 | History query, typing status, read receipts, unread | `web/src/chat/engine.ts`, `ChatView.tsx` |
@@ -134,9 +134,10 @@ Demo accounts (OTP `123456`): Amit Hosiery (buyer, Kolkata) `9000000001` · Laks
 
 - `server/src/llm.ts`: max 19 requests/minute (rolling window), 1,000/day budget counted in Mongo (`kv` `openrouter:<date>`, 30 kept in reserve), retries on 429/5xx honouring `retry-after`, results cached in memory + `llm_cache` so identical requests never cost twice.
 - Structured output via forced function calling, then JSON-in-text fallback, validated with zod.
-- Model chain: `nvidia/nemotron-3-ultra-550b-a55b:free` first, then other free models if a model is unavailable (skipped for an hour). Vision (catalogue from photos): `nvidia/nemotron-3.5-super-vl:free` first.
+- Model chain: `nvidia/nemotron-3-ultra-550b-a55b:free` first, then ERNIE 5.5 Flash, Gemma 4 31B, Gemma 4 26B and Particle-1 (all `:free`). A model blocked for this key is skipped for an hour; a model whose provider is overloaded (429 "Provider returned error") is retried once and then skipped for 3 minutes, instead of the old 4 retries with long waits that stalled every AI request behind it. Vision (catalogue from photos): `nvidia/nemotron-3.5-super-vl:free` first.
+- **Free capacity is the weak point** (seen 1 Dec 2026): with the account's current guardrail only ERNIE and the two Gemma models answer, and they are often overloaded, so a request can take 5–50 s or fail. Fixes for the owner: allow free endpoints at openrouter.ai/workspaces/default/guardrails (opens Nemotron and Particle-1), or add a paid model first in `OPENROUTER_MODEL`.
 - Rule-based fallbacks keep Claire working if the daily budget runs out.
-- Translation: the server LLM (`/api/translate`, glossary-aware, native script) is preferred; Nexconn translation runs in parallel and is used when the server can't answer, only if every number survives.
+- Translation (`web/src/chat/translate.ts`): the server LLM (`/api/translate`, glossary-aware, native script) is preferred. Nexconn `translateTexts` runs in parallel and is used for whatever the server hasn't answered within 10 s (`SERVER_WAIT_MS`), only if every number survives; a server answer that arrives later replaces it in the cache. Why server first: the 1 Dec chat matrix showed Nexconn keeping the numbers but breaking sentences (en → ta garbled, te → ta "I'll send" → "I must send", bn → te ungrammatical). `localStorage.cc_tr_engine = 'nexconn'` puts Nexconn first for comparison. The cache key is `cc_tr_v2` (v1 from the Nexconn-first period is deleted on load).
 
 ## 7. Deployment (single service)
 
@@ -186,7 +187,7 @@ python3 compose.py          # composites → renders/CLAIRE-Connect-demo.mp4
 ## 10. Known issues and next steps
 
 - Matching ignores colour preference (a "white" request can rank a green T-shirt first).
-- Nexconn translation (re-checked 22 Nov): `translateMessages` and `translateTexts` both return results now. The app uses `translateTexts` for everything (`translateMessages` garbled 4 of 6 trade lines: spaces dropped, ₹ → £). Hinglish / Tanglish answer 28401, and output that changes a number is rejected; those fall back to the server. Checks: `node scripts/nexconn-features-smoke.mjs [--calls]`.
+- Nexconn translation (re-checked 22 Nov): `translateMessages` and `translateTexts` both return results now. The app uses `translateTexts` for everything (`translateMessages` garbled 4 of 6 trade lines: spaces dropped, ₹ → £). Hinglish / Tanglish answer 28401, and output that changes a number is rejected. Since 1 Dec Nexconn is the backup engine, not the default (§6). Checks: `node scripts/nexconn-features-smoke.mjs [--calls]`.
 - Chat archive: `npm run chat:archive -w server` (dev DBs) or `CHAT_ARCHIVE_EVERY_MIN=60` on the server. Nexconn download URLs are unauthenticated, so files are AES-256-GCM encrypted with `CHAT_ARCHIVE_KEY` (falls back to `JWT_SECRET`; set a fixed key before production, or old archives become unreadable when the secret changes).
 - Moderation words: `npm run chat:moderation -w server -- list|sync|remove-all`. The list is app-wide in Nexconn (same App Key = production too).
 - Calls need the Call service enabled in the Nexconn console (§13). Group calls are not used (deals are 1:1 business ↔ business).

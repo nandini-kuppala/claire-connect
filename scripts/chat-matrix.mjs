@@ -9,8 +9,8 @@
 //    Each side sends one message the way the app does (GroupChannel.sendMessage, then POST /api/deals/:id/inbound),
 //    all sends at once; the other side must get it (onMessageReceived from the right sender). Delivery = send → receive.
 // 3. Translation: for pairs whose app languages differ, the receiver translates what it got with the app's own code,
-//    web/src/chat/translate.ts translateItems (Nexconn translateTexts first, numbers checked, then the server's
-//    POST /api/translate), built like ChatView's request. Each message is written in the sender's language.
+//    web/src/chat/translate.ts translateItems (the server's POST /api/translate first, then
+//    Nexconn translateTexts with numbers checked), built like ChatView's request. Each message is written in the sender's language.
 //    Also checked: the counterpart language each inbox row carries (what ChatView decides on) equals the language
 //    the counterpart's owner actually uses.
 // 4. Moderation: a few pairs also send a mask word and a block word (shared/moderation.ts probes): the receiver must
