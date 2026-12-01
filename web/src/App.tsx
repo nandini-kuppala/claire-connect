@@ -23,6 +23,7 @@ import Results from './screens/Results';
 import Compare from './screens/Compare';
 import IconGallery from './icons/Gallery';
 import { CallLayer } from './call/CallLayer';
+import { EmbedCall } from './call/embed';
 
 // Supply-chain screens are lazy routes: they add nothing to the first load (docs/supply-chain/04 §6.3).
 const Goods = lazy(() => import('./screens/goods/Goods'));
@@ -115,6 +116,8 @@ export default function App() {
       <CallLayer />
       <Routes>
         <Route path="/login" element={<Login />} />
+        {/* Call layer for the Flutter app's WebView (no screens of its own; see call/embed.tsx). */}
+        <Route path="/embed/call" element={<EmbedCall />} />
         <Route path="/s/:slug" element={<Storefront />} />
         <Route
           path="/language"

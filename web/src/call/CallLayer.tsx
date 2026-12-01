@@ -9,6 +9,7 @@ import { Button } from '../components/Button';
 import { TrustBadge } from '../components/TrustBadge';
 import { isAgent, useSession } from '../store/session';
 import { CallStrings, callDuration, type CallStringKey } from './call.strings';
+import { isEmbed, postToApp } from './embed';
 import {
   acceptCall,
   answerVideoRequest,
@@ -141,8 +142,9 @@ export function CallLayer() {
   const accept = async () => {
     const conv = st.context?.conversationId;
     await acceptCall();
-    // Land in the deal chat after the call (callee side).
-    if (conv && user && !isAgent(user) && location.pathname !== `/chat/${conv}`) navigate(`/chat/${conv}`);
+    // Land in the deal chat after the call (callee side). Inside the Flutter app the app opens it.
+    if (conv && isEmbed()) postToApp({ type: 'open', conversationId: conv });
+    else if (conv && user && !isAgent(user) && location.pathname !== `/chat/${conv}`) navigate(`/chat/${conv}`);
   };
 
   const controls: { id: string; label: string; icon: LucideIcon; on?: boolean; run: () => void; hidden?: boolean }[] = [
