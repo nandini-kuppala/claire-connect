@@ -58,14 +58,28 @@ class ApiClient {
     return _dispatch(req);
   }
 
-  Future<dynamic> _send(String method, String path, [Object? body]) {
-    final req = http.Request(method, uri(path));
-    if (body != null) {
-      req.headers['Content-Type'] = 'application/json';
-      req.body = jsonEncode(body);
+  Future<dynamic> _send(String method, String path, [Object? body]) async {
+    http.Request build() {
+      final req = http.Request(method, uri(path));
+      if (body != null) {
+        req.headers['Content-Type'] = 'application/json';
+        req.body = jsonEncode(body);
+      }
+      return req;
     }
-    return _dispatch(req);
+
+    try {
+      return await _dispatch(build());
+    } on ApiException catch (e) {
+      // Reads are safe to repeat: one quiet retry after a dropped connection (common on mobile data).
+      if (method != 'GET' || e.kind != ApiErrorKind.network) rethrow;
+      await Future<void>.delayed(retryDelay);
+      return _dispatch(build());
+    }
   }
+
+  /// Pause before retrying a GET that failed on the network.
+  Duration retryDelay = const Duration(milliseconds: 700);
 
   Future<dynamic> _dispatch(http.BaseRequest req) async {
     req.headers['Accept'] = 'application/json';

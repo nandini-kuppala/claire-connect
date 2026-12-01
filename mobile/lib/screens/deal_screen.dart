@@ -322,7 +322,7 @@ class _DealScreenState extends State<DealScreen> {
                     Text(asStr(cp['name']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.head(size: 16.5, weight: FontWeight.w600)),
                     Row(children: [
                       if (asMap(cp['trust'])['score'] != null) ...[
-                        TrustPill(score: asInt(asMap(cp['trust'])['score']), compact: true),
+                        TrustPill(score: asInt(asMap(cp['trust'])['score']), compact: true, scoreOnly: true),
                         const SizedBox(width: 6),
                       ],
                       Expanded(

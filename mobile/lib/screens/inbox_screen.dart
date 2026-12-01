@@ -205,7 +205,7 @@ class _InboxScreenState extends State<InboxScreen> {
                 Row(children: [
                   Flexible(child: Text(asStr(cp['name'], asStr(c['title'])), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.body(size: 16, weight: FontWeight.w700))),
                   const SizedBox(width: 6),
-                  if (cp['trust'] != null) TrustPill(score: asInt(cp['trust']), compact: true),
+                  if (cp['trust'] != null) TrustPill(score: asInt(cp['trust']), compact: true, scoreOnly: true),
                   const Spacer(),
                   Text(shortTime(at, yesterday: context.t('common.yesterday')), style: AppFonts.body(size: 12, color: unread > 0 ? AppColors.primary : AppColors.meta)),
                 ]),

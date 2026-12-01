@@ -73,16 +73,27 @@ class _GoodsScreenState extends State<GoodsScreen> {
           children: [
             _chipsRow(context),
             const SizedBox(height: 12),
-            SegmentedButton<GoodsTab>(
+            // One line per tab; scrolls sideways if the labels are long (Tamil), never splits a word.
+            SingleChildScrollView(
               key: const ValueKey('goods-tabs'),
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(value: GoodsTab.out, label: Text(context.t('goods.tab_out'), textAlign: TextAlign.center)),
-                ButtonSegment(value: GoodsTab.coming, label: Text(context.t('goods.tab_coming'), textAlign: TextAlign.center)),
-                ButtonSegment(value: GoodsTab.inUnit, label: Text(context.t('goods.tab_in'), textAlign: TextAlign.center)),
-              ],
-              selected: {_tab},
-              onSelectionChanged: (s) => _select(s.first),
+              scrollDirection: Axis.horizontal,
+              child: Row(children: [
+                for (final (tab, key) in const [(GoodsTab.out, 'goods.tab_out'), (GoodsTab.coming, 'goods.tab_coming'), (GoodsTab.inUnit, 'goods.tab_in')])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      key: ValueKey('goods-tab:${tab.name}'),
+                      label: Text(context.t(key), maxLines: 1),
+                      selected: _tab == tab,
+                      showCheckmark: false,
+                      selectedColor: AppColors.primaryTint,
+                      labelStyle: AppFonts.body(size: 14.5, weight: FontWeight.w600, color: _tab == tab ? AppColors.primary : AppColors.ink2),
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      shape: StadiumBorder(side: BorderSide(color: _tab == tab ? AppColors.primary : AppColors.line)),
+                      onSelected: (_) => _select(tab),
+                    ),
+                  ),
+              ]),
             ),
             const SizedBox(height: 14),
             if (_error != null && data == null)
@@ -116,7 +127,11 @@ class _GoodsScreenState extends State<GoodsScreen> {
         InkWell(
           borderRadius: AppRadius.all(AppRadius.pill),
           onTap: () => _select(tab),
-          child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: StatusPill(label: label, tone: tone, icon: icon)),
+          // 44 px tap target around the pill.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Align(widthFactor: 1, child: StatusPill(label: label, tone: tone, icon: icon)),
+          ),
         ),
     ]);
   }

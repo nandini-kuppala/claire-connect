@@ -83,7 +83,7 @@ class CompareScreen extends StatelessWidget {
           : SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(12, 8, 12, 24 + MediaQuery.paddingOf(context).bottom),
               child: Table(
-                columnWidths: {0: const FlexColumnWidth(1.25), for (var i = 1; i <= shown.length; i++) i: const FlexColumnWidth()},
+                columnWidths: {0: const FlexColumnWidth(1.5), for (var i = 1; i <= shown.length; i++) i: const FlexColumnWidth()},
                 defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                 children: [
                   TableRow(children: [
@@ -105,12 +105,16 @@ class CompareScreen extends StatelessWidget {
                     for (final c in shown)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
-                        child: PillButton(
-                          key: ValueKey('compare-chat:${c.lines.first.businessId}'),
-                          label: context.t('storefront.open_chat'),
-                          small: true,
-                          expand: true,
-                          onPressed: () => openDealWith(context, c.lines.first.businessId, requirementId: requirementId, listingId: c.lines.first.listingId),
+                        // Icon button: a text label wraps and clips in a third of a 360 dp screen (Tamil).
+                        child: Center(
+                          child: IconButton.filled(
+                            key: ValueKey('compare-chat:${c.lines.first.businessId}'),
+                            tooltip: '${context.t('storefront.open_chat')} · ${c.lines.first.businessName}',
+                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                            style: IconButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: AppColors.white),
+                            onPressed: () => openDealWith(context, c.lines.first.businessId, requirementId: requirementId, listingId: c.lines.first.listingId),
+                            icon: const Icon(Icons.chat_bubble_rounded),
+                          ),
                         ),
                       ),
                   ]),
@@ -128,18 +132,22 @@ class CompareScreen extends StatelessWidget {
             child: Row(children: [
               Icon(icon, size: 16, color: AppColors.meta),
               const SizedBox(width: 6),
-              Expanded(child: Text(label, style: AppFonts.body(size: 13, color: AppColors.ink2))),
+              // Whole words only (Tamil labels are long): shrink rather than split a word.
+              Expanded(child: FitText(label, style: AppFonts.body(size: 13, color: AppColors.ink2), maxLines: 3, minSize: 9)),
             ]),
           ),
           for (var i = 0; i < values.length; i++)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                if (best.contains(i)) const Padding(padding: EdgeInsets.only(right: 3), child: Icon(Icons.check_circle_rounded, size: 14, color: AppColors.success)),
-                Flexible(
-                  child: Text(
+              // The tick sits above the value so numbers like ₹46,000 get the whole column width.
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                if (best.contains(i)) const Padding(padding: EdgeInsets.only(bottom: 2), child: Icon(Icons.check_circle_rounded, size: 14, color: AppColors.success)),
+                SizedBox(
+                  width: double.infinity,
+                  child: FitText(
                     values[i],
                     textAlign: TextAlign.center,
+                    maxLines: 2,
                     style: AppFonts.body(size: 13.5, weight: best.contains(i) ? FontWeight.w700 : FontWeight.w500, color: best.contains(i) ? AppColors.success : AppColors.ink),
                   ),
                 ),

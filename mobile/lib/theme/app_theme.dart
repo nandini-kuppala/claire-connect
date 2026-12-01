@@ -43,9 +43,11 @@ ThemeData buildAppTheme() {
       elevation: 0,
       height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith(
+        // 11.5 so five labels fit in 72 dp each on 360 dp phones (e.g. Tamil "சுயவிவரம்").
         (s) => AppFonts.body(
-          size: 12.5,
-          weight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
+          size: 11.5,
+          // Same weight selected or not: a bolder selected label is wider and wrapped Tamil "சுயவிவரம்".
+          weight: FontWeight.w600,
           color: s.contains(WidgetState.selected) ? AppColors.primary : AppColors.meta,
         ),
       ),

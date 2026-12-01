@@ -1,0 +1,1517 @@
+{
+ "me": {
+  "user": {
+   "id": "u_ravi",
+   "phone": "9000000004",
+   "name": "Ravi Shankar",
+   "language": "en",
+   "business_id": "b_ravi",
+   "role": "owner",
+   "onboarded": 1,
+   "is_seed": 1,
+   "created_at": 1777912540160,
+   "updated_at": 1795455178440,
+   "has_pin": false
+  },
+  "business": {
+   "id": "b_ravi",
+   "slug": "ravi-knit-fashions",
+   "name": "Ravi Knit Fashions",
+   "ownerName": "Ravi Shankar",
+   "language": "en",
+   "city": "Tiruppur",
+   "state": "Tamil Nadu",
+   "area": "Veerapandi",
+   "about": "Printed tees and polos under the \"RKF\" label.",
+   "role": "Brand owner",
+   "sells": [
+    "garment.tshirt",
+    "garment.polo",
+    "garment.trackpants"
+   ],
+   "buys": [
+    "garment.tshirt",
+    "service.stitching",
+    "service.printing",
+    "fabric.knit"
+   ],
+   "capacity": null,
+   "gstVerified": true,
+   "isManufacturer": true,
+   "unitVisited": true,
+   "replyMinutes": 10,
+   "accent": "#1D4ED8",
+   "isDemo": true,
+   "autoReply": "suggest",
+   "trust": {
+    "score": 92,
+    "components": {
+     "verification": 20,
+     "ratings": 34,
+     "reliability": 24,
+     "responsiveness": 9,
+     "disputes": 5
+    },
+    "badges": [
+     "GST verified",
+     "Manufacturer",
+     "Unit visited",
+     "Replies in < 10 min"
+    ],
+    "ratingAvg": 4.7,
+    "ratingCount": 15,
+    "onTimePct": 100,
+    "paysOnTime": "9/10",
+    "repeatBuyers": 1,
+    "vouchedBy": [
+     {
+      "name": "Sree Textiles",
+      "note": "Reliable brand owner"
+     }
+    ],
+    "isNew": false
+   },
+   "userIds": [
+    "u_ravi"
+   ]
+  },
+  "trust": {
+   "score": 92,
+   "components": {
+    "verification": 20,
+    "ratings": 34,
+    "reliability": 24,
+    "responsiveness": 9,
+    "disputes": 5
+   },
+   "badges": [
+    "GST verified",
+    "Manufacturer",
+    "Unit visited",
+    "Replies in < 10 min"
+   ],
+   "ratingAvg": 4.7,
+   "ratingCount": 15,
+   "onTimePct": 100,
+   "paysOnTime": "9/10",
+   "repeatBuyers": 1,
+   "vouchedBy": [
+    {
+     "name": "Sree Textiles",
+     "note": "Reliable brand owner"
+    }
+   ],
+   "isNew": false
+  },
+  "features": {
+   "nexconn": true,
+   "llm": true,
+   "sarvam": true,
+   "supplyChain": true
+  }
+ },
+ "requirements": {
+  "requirements": [
+   {
+    "id": "rq_jVidC8PShi",
+    "title": "Stitching job work",
+    "categoryId": "service.stitching",
+    "qty": 5000,
+    "unit": "piece",
+    "budget": null,
+    "deadlineDays": 10,
+    "city": "Tiruppur",
+    "createdAt": 1796117360603,
+    "matchCount": 3
+   },
+   {
+    "id": "rq_YovLdzZ8Ia",
+    "title": "Stitching job work",
+    "categoryId": "service.stitching",
+    "qty": 5000,
+    "unit": "piece",
+    "budget": null,
+    "deadlineDays": 10,
+    "city": "Tiruppur",
+    "createdAt": 1795362219036,
+    "matchCount": 3
+   },
+   {
+    "id": "rq_7rGQPmi8ap",
+    "title": "Printing",
+    "categoryId": "service.printing",
+    "qty": 1000,
+    "unit": "piece",
+    "budget": 18,
+    "deadlineDays": 8,
+    "city": "Tiruppur",
+    "createdAt": 1795259343130,
+    "matchCount": 1
+   },
+   {
+    "id": "rq_rN6lyWvTLu",
+    "title": "Printing",
+    "categoryId": "service.printing",
+    "qty": 1000,
+    "unit": "piece",
+    "budget": 20,
+    "deadlineDays": 8,
+    "city": "Tiruppur",
+    "createdAt": 1795259329418,
+    "matchCount": 1
+   }
+  ]
+ },
+ "requirement": {
+  "requirement": {
+   "id": "rq_3pX2kjMLJ0",
+   "title": "Cotton T-shirts",
+   "categoryId": "garment.tshirt",
+   "qty": 500,
+   "unit": "piece",
+   "budget": 120,
+   "deadlineDays": 14,
+   "city": "Kolkata",
+   "createdAt": 1796140938725,
+   "matchCount": 4,
+   "type": "product",
+   "shape": "tshirt"
+  },
+  "results": {
+   "singles": [
+    {
+     "kind": "single",
+     "lines": [
+      {
+       "listingId": "l_012",
+       "businessId": "b_muru",
+       "businessName": "Murugan Fashions",
+       "qty": 500,
+       "unitPrice": 92,
+       "readyDays": 1,
+       "listingTitle": "Assorted round-neck tees (mixed colours)",
+       "stock": 5000,
+       "moq": 100,
+       "unit": "piece",
+       "art": {
+        "shape": "tshirt",
+        "color": "#0D9488"
+       },
+       "supplier": {
+        "businessId": "b_muru",
+        "name": "Murugan Fashions",
+        "city": "Tiruppur",
+        "trust": 85,
+        "isNew": false,
+        "ratingAvg": 4.8,
+        "ratingCount": 17,
+        "orders": 8,
+        "onTimePct": 100,
+        "badges": [
+         "GST verified",
+         "Pays on time",
+         "Top quality",
+         "3 repeat buyers"
+        ],
+        "gstVerified": true,
+        "isManufacturer": false,
+        "replyMinutes": 15
+       }
+      }
+     ],
+     "avgPrice": 92,
+     "total": 46000,
+     "freight": 1425,
+     "readyDays": 1,
+     "trust": 85,
+     "badges": [
+      "GST verified",
+      "Pays on time",
+      "Top quality"
+     ],
+     "art": {
+      "shape": "tshirt",
+      "color": "#0D9488"
+     },
+     "rating": 4.8,
+     "onTimePct": 100,
+     "stock": 5000,
+     "key": "s0",
+     "deliveryDays": 7,
+     "onTime": true,
+     "bestPrice": true,
+     "fastest": true,
+     "recommended": true
+    },
+    {
+     "kind": "single",
+     "lines": [
+      {
+       "listingId": "l_019",
+       "businessId": "b_lakshmi",
+       "businessName": "Lakshmi Garments",
+       "qty": 500,
+       "unitPrice": 98,
+       "readyDays": 2,
+       "listingTitle": "Plain tee, 160 GSM (own stitching)",
+       "stock": 1500,
+       "moq": 300,
+       "unit": "piece",
+       "art": {
+        "shape": "tshirt",
+        "color": "#F8FAFC"
+       },
+       "supplier": {
+        "businessId": "b_lakshmi",
+        "name": "Lakshmi Garments",
+        "city": "Tiruppur",
+        "trust": 74,
+        "isNew": false,
+        "ratingAvg": 4.7,
+        "ratingCount": 3,
+        "orders": 99,
+        "onTimePct": 100,
+        "badges": [
+         "Manufacturer",
+         "Replies in < 10 min",
+         "Top quality"
+        ],
+        "gstVerified": false,
+        "isManufacturer": true,
+        "replyMinutes": 9
+       }
+      }
+     ],
+     "avgPrice": 98,
+     "total": 49000,
+     "freight": 1425,
+     "readyDays": 2,
+     "trust": 74,
+     "badges": [
+      "Manufacturer",
+      "Replies in < 10 min",
+      "Top quality"
+     ],
+     "art": {
+      "shape": "tshirt",
+      "color": "#F8FAFC"
+     },
+     "rating": 4.7,
+     "onTimePct": 100,
+     "stock": 1500,
+     "key": "s1",
+     "deliveryDays": 8,
+     "onTime": true
+    },
+    {
+     "kind": "single",
+     "lines": [
+      {
+       "listingId": "l_014",
+       "businessId": "b_kavin",
+       "businessName": "Kavin Knits",
+       "qty": 500,
+       "unitPrice": 118,
+       "readyDays": 2,
+       "listingTitle": "Plain round-neck tee, 180 GSM",
+       "stock": 2500,
+       "moq": 300,
+       "unit": "piece",
+       "art": {
+        "shape": "tshirt",
+        "color": "#B91C1C"
+       },
+       "supplier": {
+        "businessId": "b_kavin",
+        "name": "Kavin Knits",
+        "city": "Tiruppur",
+        "trust": 86,
+        "isNew": false,
+        "ratingAvg": 4.8,
+        "ratingCount": 6,
+        "orders": 9,
+        "onTimePct": 100,
+        "badges": [
+         "GST verified",
+         "Manufacturer",
+         "Top quality",
+         "4 repeat buyers"
+        ],
+        "gstVerified": true,
+        "isManufacturer": true,
+        "replyMinutes": 12
+       }
+      }
+     ],
+     "avgPrice": 118,
+     "total": 59000,
+     "freight": 1425,
+     "readyDays": 2,
+     "trust": 86,
+     "badges": [
+      "GST verified",
+      "Manufacturer",
+      "Top quality"
+     ],
+     "art": {
+      "shape": "tshirt",
+      "color": "#B91C1C"
+     },
+     "rating": 4.8,
+     "onTimePct": 100,
+     "stock": 2500,
+     "key": "s2",
+     "deliveryDays": 8,
+     "onTime": true
+    }
+   ],
+   "combos": [],
+   "mto": [
+    {
+     "kind": "mto",
+     "lines": [
+      {
+       "listingId": "l_008",
+       "businessId": "b_anand",
+       "businessName": "Anand Knitwear",
+       "qty": 500,
+       "unitPrice": 112,
+       "readyDays": 5,
+       "listingTitle": "Plain round-neck tee, 180 GSM combed",
+       "stock": 0,
+       "moq": 500,
+       "unit": "piece",
+       "art": {
+        "shape": "tshirt",
+        "color": "#E5E7EB"
+       },
+       "supplier": {
+        "businessId": "b_anand",
+        "name": "Anand Knitwear",
+        "city": "Tiruppur",
+        "trust": 89,
+        "isNew": false,
+        "ratingAvg": 4.7,
+        "ratingCount": 6,
+        "orders": 6,
+        "onTimePct": 100,
+        "badges": [
+         "GST verified",
+         "Manufacturer",
+         "Unit visited"
+        ],
+        "gstVerified": true,
+        "isManufacturer": true,
+        "replyMinutes": 22
+       }
+      }
+     ],
+     "avgPrice": 112,
+     "total": 56000,
+     "freight": 1425,
+     "readyDays": 5,
+     "trust": 89,
+     "badges": [
+      "GST verified",
+      "Manufacturer",
+      "Unit visited"
+     ],
+     "art": {
+      "shape": "tshirt",
+      "color": "#E5E7EB"
+     },
+     "rating": 4.7,
+     "onTimePct": 100,
+     "stock": 0,
+     "key": "m0",
+     "deliveryDays": 11,
+     "onTime": true
+    }
+   ],
+   "band": {
+    "p25": 98,
+    "median": 112,
+    "p75": 118
+   },
+   "aboveBudget": false,
+   "short": 0
+  },
+  "recommendation": {
+   "key": "s0",
+   "kind": "single",
+   "listingId": "l_012",
+   "businessId": "b_muru",
+   "businessName": "Murugan Fashions",
+   "reason": "Lowest price and fastest delivery among 4 options. ₹92/piece · trust 85 · ready in 1 day."
+  },
+  "insights": {
+   "freight": 1425,
+   "transitDays": 6,
+   "budget": 120,
+   "lowest": 92
+  }
+ },
+ "business": {
+  "business": {
+   "id": "b_lakshmi",
+   "slug": "lakshmi-garments",
+   "name": "Lakshmi Garments",
+   "ownerName": "Lakshmi",
+   "language": "ta",
+   "city": "Tiruppur",
+   "state": "Tamil Nadu",
+   "area": "Anupparpalayam",
+   "about": "20 machines. Track pants and T-shirt job work; plain tees.",
+   "role": "Stitching unit",
+   "sells": [
+    "service.stitching",
+    "garment.tshirt"
+   ],
+   "buys": [
+    "fabric.knit"
+   ],
+   "capacity": "20 machines",
+   "gstVerified": false,
+   "isManufacturer": true,
+   "unitVisited": false,
+   "replyMinutes": 9,
+   "accent": "#0D9488",
+   "isDemo": true,
+   "autoReply": "suggest",
+   "trust": {
+    "score": 74,
+    "components": {
+     "verification": 8,
+     "ratings": 29,
+     "reliability": 25,
+     "responsiveness": 9,
+     "disputes": 3
+    },
+    "badges": [
+     "Manufacturer",
+     "Replies in < 10 min",
+     "Top quality"
+    ],
+    "ratingAvg": 4.7,
+    "ratingCount": 3,
+    "onTimePct": 100,
+    "paysOnTime": null,
+    "repeatBuyers": 2,
+    "vouchedBy": [
+     {
+      "name": "Sree Textiles",
+      "note": "Does our overflow work"
+     },
+     {
+      "name": "Ravi Knit Fashions",
+      "note": "Good stitching, on time"
+     }
+    ],
+    "isNew": false
+   },
+   "userIds": [
+    "u_lakshmi"
+   ]
+  },
+  "listings": [
+   {
+    "id": "l_032",
+    "businessId": "b_lakshmi",
+    "category": "service.stitching",
+    "type": "service",
+    "title": "Track pants & tee stitching (job work)",
+    "attrs": {
+     "garments": [
+      "track pants",
+      "T-shirts"
+     ],
+     "machines": 20
+    },
+    "images": [],
+    "art": {
+     "shape": "sewing",
+     "color": "#0D9488"
+    },
+    "price": 22,
+    "unit": "piece",
+    "moq": 500,
+    "sizeSet": null,
+    "minOrderValue": null,
+    "stock": 0,
+    "capacityPerDay": 220,
+    "leadDays": 1,
+    "active": true,
+    "businessName": "Lakshmi Garments"
+   },
+   {
+    "id": "l_019",
+    "businessId": "b_lakshmi",
+    "category": "garment.tshirt",
+    "type": "product",
+    "title": "Plain tee, 160 GSM (own stitching)",
+    "attrs": {
+     "fabric": "cotton single jersey",
+     "gsm": 160,
+     "colours": [
+      "white",
+      "black",
+      "navy"
+     ]
+    },
+    "images": [],
+    "art": {
+     "shape": "tshirt",
+     "color": "#F8FAFC"
+    },
+    "price": 98,
+    "unit": "piece",
+    "moq": 300,
+    "sizeSet": {
+     "M": 2,
+     "L": 2,
+     "XL": 2,
+     "XXL": 1
+    },
+    "minOrderValue": null,
+    "stock": 1500,
+    "capacityPerDay": 600,
+    "leadDays": 2,
+    "active": true,
+    "businessName": "Lakshmi Garments"
+   }
+  ],
+  "reviews": [
+   {
+    "rater": {
+     "id": "b_ravi",
+     "name": "Ravi Knit Fashions",
+     "city": "Tiruppur",
+     "isDemo": true
+    },
+    "direction": "buyer_to_seller",
+    "scores": {
+     "quality": 5,
+     "value": 5,
+     "on_time": 4,
+     "communication": 4
+    },
+    "wouldRepeat": true,
+    "comment": null,
+    "at": 1785170140160
+   },
+   {
+    "rater": {
+     "id": "b_muru",
+     "name": "Murugan Fashions",
+     "city": "Tiruppur",
+     "isDemo": true
+    },
+    "direction": "buyer_to_seller",
+    "scores": {
+     "quality": 5,
+     "value": 5,
+     "on_time": 4,
+     "communication": 5
+    },
+    "wouldRepeat": true,
+    "comment": null,
+    "at": 1785170140160
+   },
+   {
+    "rater": {
+     "id": "b_amit",
+     "name": "Amit Hosiery",
+     "city": "Kolkata",
+     "isDemo": true
+    },
+    "direction": "buyer_to_seller",
+    "scores": {
+     "quality": 5,
+     "value": 4,
+     "on_time": 5,
+     "communication": 5
+    },
+    "wouldRepeat": true,
+    "comment": null,
+    "at": 1780504540160
+   }
+  ]
+ },
+ "orders": [
+  {
+   "id": "o_v4b1BAmXob",
+   "code": "CC-26-00106",
+   "kind": "purchase",
+   "offer_id": "of_2Xxj0S3FUd",
+   "group_id": null,
+   "conversation_id": "deal_ijYwOFB1EYKA",
+   "requirement_id": "rq_YovLdzZ8Ia",
+   "listing_id": "l_019",
+   "category": "garment.tshirt",
+   "buyer_business_id": "b_ravi",
+   "seller_business_id": "b_lakshmi",
+   "title": "money2 tees",
+   "qty": 10,
+   "unit": "piece",
+   "unit_price": 150,
+   "total": 1500,
+   "advance_pct": 30,
+   "credit_days": 0,
+   "dispatch_days": 2,
+   "freight": "to_pay",
+   "gst_pct": 5,
+   "eway_bill": false,
+   "status": "delivered",
+   "status_before_dispute": null,
+   "qty_done": 0,
+   "dispatch": {},
+   "note": null,
+   "created_at": 1795434507155,
+   "updated_at": 1795434510091,
+   "dispatched_at": 1795434508674,
+   "balance_due_at": 1795434510091,
+   "delivered_at": 1795434510091,
+   "side": "buyer",
+   "counterpart": {
+    "id": "b_lakshmi",
+    "name": "Lakshmi Garments"
+   },
+   "conversationId": "deal_ijYwOFB1EYKA",
+   "card": {
+    "kind": "order",
+    "orderId": "o_v4b1BAmXob",
+    "code": "CC-26-00106",
+    "title": "money2 tees",
+    "qty": 10,
+    "unit": "piece",
+    "unitPrice": 150,
+    "total": 1500,
+    "status": "delivered",
+    "buyerBusinessId": "b_ravi",
+    "sellerBusinessId": "b_lakshmi",
+    "buyerName": "Ravi Knit Fashions",
+    "sellerName": "Lakshmi Garments",
+    "advancePct": 30,
+    "creditDays": 0,
+    "dispatch": {},
+    "balanceDueAt": 1795434510091,
+    "gstPct": 5,
+    "ewayBill": false,
+    "advancePaid": false
+   }
+  },
+  {
+   "id": "o_as2PDCp8Et",
+   "code": "CC-26-00105",
+   "kind": "job_work",
+   "offer_id": "of_tQtiDreANw",
+   "group_id": "rq_YovLdzZ8Ia",
+   "conversation_id": "deal_ijYwOFB1EYKA",
+   "requirement_id": "rq_YovLdzZ8Ia",
+   "listing_id": "l_032",
+   "category": "service.stitching",
+   "buyer_business_id": "b_ravi",
+   "seller_business_id": "b_lakshmi",
+   "title": "Job work · Stitching job work (T-shirts) · material provided",
+   "qty": 100,
+   "unit": "piece",
+   "unit_price": 12,
+   "total": 1200,
+   "advance_pct": 0,
+   "credit_days": 7,
+   "dispatch_days": 7,
+   "freight": "paid",
+   "gst_pct": 5,
+   "eway_bill": false,
+   "status": "confirmed",
+   "status_before_dispute": null,
+   "qty_done": 0,
+   "dispatch": null,
+   "note": null,
+   "created_at": 1795434500976,
+   "updated_at": 1795434500976,
+   "side": "buyer",
+   "counterpart": {
+    "id": "b_lakshmi",
+    "name": "Lakshmi Garments"
+   },
+   "conversationId": "deal_ijYwOFB1EYKA",
+   "card": {
+    "kind": "order",
+    "orderId": "o_as2PDCp8Et",
+    "code": "CC-26-00105",
+    "title": "Job work · Stitching job work (T-shirts) · material provided",
+    "qty": 100,
+    "unit": "piece",
+    "unitPrice": 12,
+    "total": 1200,
+    "status": "confirmed",
+    "buyerBusinessId": "b_ravi",
+    "sellerBusinessId": "b_lakshmi",
+    "buyerName": "Ravi Knit Fashions",
+    "sellerName": "Lakshmi Garments",
+    "advancePct": 0,
+    "creditDays": 7,
+    "gstPct": 5,
+    "ewayBill": false,
+    "advancePaid": false,
+    "kindLabel": "Job work",
+    "qtyDone": 0
+   }
+  },
+  {
+   "id": "o_kIHuBevmqq",
+   "code": "CC-26-00104",
+   "kind": "job_work",
+   "offer_id": "of_SGAhfTZ1q4",
+   "group_id": "rq_YovLdzZ8Ia",
+   "conversation_id": "deal_ijYwOFB1EYKA",
+   "requirement_id": "rq_YovLdzZ8Ia",
+   "listing_id": "l_032",
+   "category": "service.stitching",
+   "buyer_business_id": "b_ravi",
+   "seller_business_id": "b_lakshmi",
+   "title": "Job work · Stitching job work (T-shirts) · material provided",
+   "qty": 100,
+   "unit": "piece",
+   "unit_price": 12,
+   "total": 1200,
+   "advance_pct": 0,
+   "credit_days": 7,
+   "dispatch_days": 7,
+   "freight": "paid",
+   "gst_pct": 5,
+   "eway_bill": false,
+   "status": "confirmed",
+   "status_before_dispute": null,
+   "qty_done": 0,
+   "dispatch": null,
+   "note": null,
+   "created_at": 1795434492219,
+   "updated_at": 1795434492219,
+   "side": "buyer",
+   "counterpart": {
+    "id": "b_lakshmi",
+    "name": "Lakshmi Garments"
+   },
+   "conversationId": "deal_ijYwOFB1EYKA",
+   "card": {
+    "kind": "order",
+    "orderId": "o_kIHuBevmqq",
+    "code": "CC-26-00104",
+    "title": "Job work · Stitching job work (T-shirts) · material provided",
+    "qty": 100,
+    "unit": "piece",
+    "unitPrice": 12,
+    "total": 1200,
+    "status": "confirmed",
+    "buyerBusinessId": "b_ravi",
+    "sellerBusinessId": "b_lakshmi",
+    "buyerName": "Ravi Knit Fashions",
+    "sellerName": "Lakshmi Garments",
+    "advancePct": 0,
+    "creditDays": 7,
+    "gstPct": 5,
+    "ewayBill": false,
+    "advancePaid": false,
+    "kindLabel": "Job work",
+    "qtyDone": 0
+   }
+  },
+  {
+   "id": "o_xpOkFZzFgN",
+   "code": "CC-26-00103",
+   "kind": "job_work",
+   "offer_id": "of_6ySbvL6Ino",
+   "group_id": "rq_YovLdzZ8Ia",
+   "conversation_id": "deal_ijYwOFB1EYKA",
+   "requirement_id": "rq_YovLdzZ8Ia",
+   "listing_id": "l_032",
+   "category": "service.stitching",
+   "buyer_business_id": "b_ravi",
+   "seller_business_id": "b_lakshmi",
+   "title": "Job work · Stitching job work (T-shirts) · material provided",
+   "qty": 100,
+   "unit": "piece",
+   "unit_price": 12,
+   "total": 1200,
+   "advance_pct": 0,
+   "credit_days": 7,
+   "dispatch_days": 7,
+   "freight": "paid",
+   "gst_pct": 5,
+   "eway_bill": false,
+   "status": "delivered",
+   "status_before_dispute": null,
+   "qty_done": 0,
+   "dispatch": null,
+   "note": null,
+   "created_at": 1795434483573,
+   "updated_at": 1795435100066,
+   "balance_due_at": 1796039900066,
+   "delivered_at": 1795435100066,
+   "side": "buyer",
+   "counterpart": {
+    "id": "b_lakshmi",
+    "name": "Lakshmi Garments"
+   },
+   "conversationId": "deal_ijYwOFB1EYKA",
+   "card": {
+    "kind": "order",
+    "orderId": "o_xpOkFZzFgN",
+    "code": "CC-26-00103",
+    "title": "Job work · Stitching job work (T-shirts) · material provided",
+    "qty": 100,
+    "unit": "piece",
+    "unitPrice": 12,
+    "total": 1200,
+    "status": "delivered",
+    "buyerBusinessId": "b_ravi",
+    "sellerBusinessId": "b_lakshmi",
+    "buyerName": "Ravi Knit Fashions",
+    "sellerName": "Lakshmi Garments",
+    "advancePct": 0,
+    "creditDays": 7,
+    "balanceDueAt": 1796039900066,
+    "gstPct": 5,
+    "ewayBill": false,
+    "advancePaid": false,
+    "kindLabel": "Job work",
+    "qtyDone": 0
+   }
+  }
+ ],
+ "demo_accounts": {
+  "accounts": [
+   {
+    "phone": "9000000001",
+    "name": "Amit Agarwal",
+    "language": "en",
+    "role": "owner",
+    "label": "Buyer",
+    "business": {
+     "id": "b_amit",
+     "name": "Amit Hosiery",
+     "city": "Kolkata",
+     "roleLabel": "Reseller",
+     "accent": "#C89B3C"
+    }
+   },
+   {
+    "phone": "9000000002",
+    "name": "Lakshmi",
+    "language": "ta",
+    "role": "owner",
+    "label": "Stitching unit",
+    "business": {
+     "id": "b_lakshmi",
+     "name": "Lakshmi Garments",
+     "city": "Tiruppur",
+     "roleLabel": "Stitching unit",
+     "accent": "#0D9488"
+    }
+   },
+   {
+    "phone": "9000000003",
+    "name": "Sadhasivam R",
+    "language": "ta",
+    "role": "owner",
+    "label": "Manufacturer",
+    "business": {
+     "id": "b_sree",
+     "name": "Sree Textiles",
+     "city": "Tiruppur",
+     "roleLabel": "Manufacturer",
+     "accent": "#0D9488"
+    }
+   },
+   {
+    "phone": "9000000004",
+    "name": "Ravi Shankar",
+    "language": "en",
+    "role": "owner",
+    "label": "Brand owner",
+    "business": {
+     "id": "b_ravi",
+     "name": "Ravi Knit Fashions",
+     "city": "Tiruppur",
+     "roleLabel": "Brand owner",
+     "accent": "#1D4ED8"
+    }
+   }
+  ],
+  "otp": "demo"
+ },
+ "sc_home": {
+  "today": "2026-12-02",
+  "chips": {
+   "late": 295,
+   "toConfirm": 18,
+   "disputes": 53
+  },
+  "badge": 71,
+  "role": "owner"
+ },
+ "sc_out": {
+  "today": "2026-12-02",
+  "rows": [
+   {
+    "party": {
+     "k": "c",
+     "id": "ct_Vn0eprD3lMTk"
+    },
+    "name": "Audit Cutter 673",
+    "kind": "contact",
+    "onClaire": false,
+    "since": "2026-11-21",
+    "status": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "jobs": [
+     {
+      "id": "jb_aVZb_Z2kHzOn",
+      "process_key": "cutting",
+      "performer": {
+       "k": "c",
+       "id": "ct_Vn0eprD3lMTk"
+      },
+      "status": "issued",
+      "since": "2026-11-21",
+      "expected_at": "2026-11-23",
+      "late": {
+       "status": "late",
+       "days": 8,
+       "reason": "processing"
+      },
+      "ready": false,
+      "cancelled": false,
+      "held": null,
+      "dim": "mass",
+      "sent": 10000,
+      "issued": 10000,
+      "issuedBasis": "sent",
+      "outputs": 0,
+      "sent_on": 0,
+      "pending": 10000,
+      "pendingAsOutput": null,
+      "overYield": false,
+      "lossPctSoFar": null,
+      "lossNormPct": 8,
+      "inputLabel": "Finished navy single jersey 180 GSM",
+      "outputLabel": null,
+      "lots": [],
+      "movementIds": [
+       "mv_eL7w0iwxmfvb"
+      ]
+     }
+    ]
+   },
+   {
+    "party": {
+     "k": "c",
+     "id": "ct_gaq6ZCkn-EL5"
+    },
+    "name": "Audit Cutter 760",
+    "kind": "contact",
+    "onClaire": false,
+    "since": "2026-11-21",
+    "status": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "jobs": [
+     {
+      "id": "jb_rLU_qizDgGVb",
+      "process_key": "cutting",
+      "performer": {
+       "k": "c",
+       "id": "ct_gaq6ZCkn-EL5"
+      },
+      "status": "issued",
+      "since": "2026-11-21",
+      "expected_at": "2026-11-23",
+      "late": {
+       "status": "late",
+       "days": 8,
+       "reason": "processing"
+      },
+      "ready": false,
+      "cancelled": false,
+      "held": null,
+      "dim": "mass",
+      "sent": 10000,
+      "issued": 10000,
+      "issuedBasis": "sent",
+      "outputs": 0,
+      "sent_on": 0,
+      "pending": 10000,
+      "pendingAsOutput": null,
+      "overYield": false,
+      "lossPctSoFar": null,
+      "lossNormPct": 8,
+      "inputLabel": "Finished navy single jersey 180 GSM",
+      "outputLabel": null,
+      "lots": [],
+      "movementIds": [
+       "mv_LKSASpY0B-di"
+      ]
+     }
+    ]
+   },
+   {
+    "party": {
+     "k": "c",
+     "id": "ct_Y7PzbBggvEyW"
+    },
+    "name": "Audit Cutter 516",
+    "kind": "contact",
+    "onClaire": false,
+    "since": "2026-11-21",
+    "status": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "jobs": [
+     {
+      "id": "jb_RA639YYa9J7R",
+      "process_key": "cutting",
+      "performer": {
+       "k": "c",
+       "id": "ct_Y7PzbBggvEyW"
+      },
+      "status": "issued",
+      "since": "2026-11-21",
+      "expected_at": "2026-11-23",
+      "late": {
+       "status": "late",
+       "days": 8,
+       "reason": "processing"
+      },
+      "ready": false,
+      "cancelled": false,
+      "held": null,
+      "dim": "mass",
+      "sent": 10000,
+      "issued": 10000,
+      "issuedBasis": "sent",
+      "outputs": 0,
+      "sent_on": 0,
+      "pending": 10000,
+      "pendingAsOutput": null,
+      "overYield": false,
+      "lossPctSoFar": null,
+      "lossNormPct": 8,
+      "inputLabel": "Finished navy single jersey 180 GSM",
+      "outputLabel": null,
+      "lots": [],
+      "movementIds": [
+       "mv_YVXXBuhMAnUJ"
+      ]
+     }
+    ]
+   },
+   {
+    "party": {
+     "k": "c",
+     "id": "ct_ciz7mVbLbVj0"
+    },
+    "name": "Audit Cutter 878",
+    "kind": "contact",
+    "onClaire": false,
+    "since": "2026-11-21",
+    "status": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "jobs": [
+     {
+      "id": "jb_XSD71JjQWmhc",
+      "process_key": "cutting",
+      "performer": {
+       "k": "c",
+       "id": "ct_ciz7mVbLbVj0"
+      },
+      "status": "issued",
+      "since": "2026-11-21",
+      "expected_at": "2026-11-23",
+      "late": {
+       "status": "late",
+       "days": 8,
+       "reason": "processing"
+      },
+      "ready": false,
+      "cancelled": false,
+      "held": null,
+      "dim": "mass",
+      "sent": 10000,
+      "issued": 10000,
+      "issuedBasis": "sent",
+      "outputs": 0,
+      "sent_on": 0,
+      "pending": 10000,
+      "pendingAsOutput": null,
+      "overYield": false,
+      "lossPctSoFar": null,
+      "lossNormPct": 8,
+      "inputLabel": "Finished navy single jersey 180 GSM",
+      "outputLabel": null,
+      "lots": [],
+      "movementIds": [
+       "mv_8Hes1ea9ygg_"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sc_coming": {
+  "today": "2026-12-02",
+  "rows": [
+   {
+    "id": "jb_aVZb_Z2kHzOn",
+    "process_key": "cutting",
+    "performer": {
+     "k": "c",
+     "id": "ct_Vn0eprD3lMTk"
+    },
+    "status": "issued",
+    "since": "2026-11-21",
+    "expected_at": "2026-11-23",
+    "late": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "ready": false,
+    "cancelled": false,
+    "held": null,
+    "dim": "mass",
+    "sent": 10000,
+    "issued": 10000,
+    "issuedBasis": "sent",
+    "outputs": 0,
+    "sent_on": 0,
+    "pending": 10000,
+    "pendingAsOutput": null,
+    "overYield": false,
+    "lossPctSoFar": null,
+    "lossNormPct": 8,
+    "inputLabel": "Finished navy single jersey 180 GSM",
+    "outputLabel": null,
+    "lots": [],
+    "movementIds": [
+     "mv_eL7w0iwxmfvb"
+    ],
+    "name": "Audit Cutter 673"
+   },
+   {
+    "id": "jb_rLU_qizDgGVb",
+    "process_key": "cutting",
+    "performer": {
+     "k": "c",
+     "id": "ct_gaq6ZCkn-EL5"
+    },
+    "status": "issued",
+    "since": "2026-11-21",
+    "expected_at": "2026-11-23",
+    "late": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "ready": false,
+    "cancelled": false,
+    "held": null,
+    "dim": "mass",
+    "sent": 10000,
+    "issued": 10000,
+    "issuedBasis": "sent",
+    "outputs": 0,
+    "sent_on": 0,
+    "pending": 10000,
+    "pendingAsOutput": null,
+    "overYield": false,
+    "lossPctSoFar": null,
+    "lossNormPct": 8,
+    "inputLabel": "Finished navy single jersey 180 GSM",
+    "outputLabel": null,
+    "lots": [],
+    "movementIds": [
+     "mv_LKSASpY0B-di"
+    ],
+    "name": "Audit Cutter 760"
+   },
+   {
+    "id": "jb_RA639YYa9J7R",
+    "process_key": "cutting",
+    "performer": {
+     "k": "c",
+     "id": "ct_Y7PzbBggvEyW"
+    },
+    "status": "issued",
+    "since": "2026-11-21",
+    "expected_at": "2026-11-23",
+    "late": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "ready": false,
+    "cancelled": false,
+    "held": null,
+    "dim": "mass",
+    "sent": 10000,
+    "issued": 10000,
+    "issuedBasis": "sent",
+    "outputs": 0,
+    "sent_on": 0,
+    "pending": 10000,
+    "pendingAsOutput": null,
+    "overYield": false,
+    "lossPctSoFar": null,
+    "lossNormPct": 8,
+    "inputLabel": "Finished navy single jersey 180 GSM",
+    "outputLabel": null,
+    "lots": [],
+    "movementIds": [
+     "mv_YVXXBuhMAnUJ"
+    ],
+    "name": "Audit Cutter 516"
+   },
+   {
+    "id": "jb_XSD71JjQWmhc",
+    "process_key": "cutting",
+    "performer": {
+     "k": "c",
+     "id": "ct_ciz7mVbLbVj0"
+    },
+    "status": "issued",
+    "since": "2026-11-21",
+    "expected_at": "2026-11-23",
+    "late": {
+     "status": "late",
+     "days": 8,
+     "reason": "processing"
+    },
+    "ready": false,
+    "cancelled": false,
+    "held": null,
+    "dim": "mass",
+    "sent": 10000,
+    "issued": 10000,
+    "issuedBasis": "sent",
+    "outputs": 0,
+    "sent_on": 0,
+    "pending": 10000,
+    "pendingAsOutput": null,
+    "overYield": false,
+    "lossPctSoFar": null,
+    "lossNormPct": 8,
+    "inputLabel": "Finished navy single jersey 180 GSM",
+    "outputLabel": null,
+    "lots": [],
+    "movementIds": [
+     "mv_8Hes1ea9ygg_"
+    ],
+    "name": "Audit Cutter 878"
+   }
+  ],
+  "toConfirm": [
+   {
+    "movementId": "mv_krKbNSyyoveF",
+    "action": "forward",
+    "role": "receiver",
+    "business_date": "2026-11-23",
+    "dc_no": null,
+    "counterparty": {
+     "k": "b",
+     "id": "b_sree"
+    },
+    "lines": [
+     {
+      "line_id": "ln_ONib58wIHm-K",
+      "label": "Navy S · Cut kits",
+      "lot": null,
+      "dim": "count",
+      "sent": 50,
+      "received": null,
+      "unit": "pcs"
+     }
+    ],
+    "name": "Sree Textiles"
+   },
+   {
+    "movementId": "mv_tkKNyB_CI_00",
+    "action": "return_from_work",
+    "role": "receiver",
+    "business_date": "2026-11-23",
+    "dc_no": null,
+    "counterparty": {
+     "k": "b",
+     "id": "b_lakshmi"
+    },
+    "lines": [
+     {
+      "line_id": "ln_AIPu8isM0PHc",
+      "label": "Navy LDG1 M · Garments",
+      "lot": null,
+      "dim": "count",
+      "sent": 10,
+      "received": null,
+      "unit": "pcs"
+     }
+    ],
+    "name": "Lakshmi Garments"
+   },
+   {
+    "movementId": "mv_OSwCbkpF_0HG",
+    "action": "return_from_work",
+    "role": "receiver",
+    "business_date": "2026-11-23",
+    "dc_no": null,
+    "counterparty": {
+     "k": "b",
+     "id": "b_lakshmi"
+    },
+    "lines": [
+     {
+      "line_id": "ln_fnnVN3u9Z04s",
+      "label": "Navy LDG1 M · Garments",
+      "lot": null,
+      "dim": "count",
+      "sent": 100,
+      "received": null,
+      "unit": "pcs"
+     }
+    ],
+    "name": "Lakshmi Garments"
+   },
+   {
+    "movementId": "mv_w6TfvMzhPzCn",
+    "action": "forward",
+    "role": "receiver",
+    "business_date": "2026-11-22",
+    "dc_no": null,
+    "counterparty": {
+     "k": "b",
+     "id": "b_sree"
+    },
+    "lines": [
+     {
+      "line_id": "ln_9hwWemrNXtOA",
+      "label": "Navy M · Cut kits",
+      "lot": null,
+      "dim": "count",
+      "sent": 50,
+      "received": null,
+      "unit": "pcs"
+     }
+    ],
+    "name": "Sree Textiles"
+   }
+  ],
+  "unmatched": []
+ },
+ "sc_in": {
+  "mine": [
+   {
+    "id": "h_cwybc33eMApL89T9Y06HFbVAV6Q",
+    "spec_id": "sp_Od8Aws3jTTYSLiuP1z3A",
+    "label": "Navy RKF-P22 S · Cut kits",
+    "lot": null,
+    "grade": "A",
+    "place": null,
+    "state": "disputed",
+    "qty": 2,
+    "dim": "count"
+   },
+   {
+    "id": "h_I-hqIi9Cru8HziuhVnshUnwgIic",
+    "spec_id": "sp_Od8Aws3jTTYSLiuP1z3A",
+    "label": "Navy RKF-P22 S · Cut kits",
+    "lot": null,
+    "grade": "A",
+    "place": null,
+    "state": "disputed",
+    "qty": 2,
+    "dim": "count"
+   },
+   {
+    "id": "h_7YGMOx1UE6AP6HDanr5alylBM-0",
+    "spec_id": "sp_Od8Aws3jTTYSLiuP1z3A",
+    "label": "Navy RKF-P22 S · Cut kits",
+    "lot": null,
+    "grade": "A",
+    "place": null,
+    "state": "disputed",
+    "qty": 2,
+    "dim": "count"
+   },
+   {
+    "id": "h__FCdzzCoqsQmDXgLllkvJ_Y70W0",
+    "spec_id": "sp_Od8Aws3jTTYSLiuP1z3A",
+    "label": "Navy RKF-P22 S · Cut kits",
+    "lot": null,
+    "grade": "A",
+    "place": null,
+    "state": "disputed",
+    "qty": 2,
+    "dim": "count"
+   }
+  ],
+  "othersCount": 0
+ },
+ "sc_movement": {
+  "id": "mv_krKbNSyyoveF",
+  "action": "forward",
+  "business_date": "2026-11-23",
+  "dc_no": null,
+  "cancelled": false,
+  "recorder": "b_sree",
+  "jobId": null,
+  "from": {
+   "k": "b",
+   "id": "b_sree",
+   "name": "Sree Textiles"
+  },
+  "to": {
+   "k": "b",
+   "id": "b_ravi",
+   "name": "Ravi Knit Fashions"
+  },
+  "terms": {
+   "tolerance": {
+    "weighed_pct": 1.5,
+    "counted_abs": 0
+   },
+   "weighing_loss_bearer": "owner"
+  },
+  "lines": [
+   {
+    "line_id": "ln_ONib58wIHm-K",
+    "label": "Navy S · Cut kits",
+    "lot": null,
+    "grade": "A",
+    "dim": "count",
+    "unit": "pcs",
+    "rolls": null,
+    "settled": null,
+    "sent": [
+     {
+      "qty": 50,
+      "evidence": "account",
+      "by": "b_sree",
+      "at": 1795434428057
+     }
+    ],
+    "received": []
+   }
+  ],
+  "photos": []
+ }
+}

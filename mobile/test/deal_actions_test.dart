@@ -12,6 +12,7 @@ import 'package:claire_connect/screens/deal_sheets.dart';
 import 'package:claire_connect/theme/tokens.dart';
 import 'package:claire_connect/widgets/cards/card_ctx.dart';
 import 'package:claire_connect/widgets/cards/rating_card.dart';
+import 'package:claire_connect/widgets/ui.dart';
 import 'package:claire_connect/widgets/voice_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -200,5 +201,32 @@ void main() {
     expect(button.onPressed, isNull); // still uploading
     await tester.pumpWidget(host(const VoicePlayer(url: 'http://test/uploads/voice/a.m4a', durationMs: 4200)));
     expect(tester.widget<IconButton>(find.byKey(const ValueKey('voice-play'))).onPressed, isNotNull);
+  });
+
+  testWidgets('FitText shrinks a long word to fit instead of cutting it', (tester) async {
+    await tester.pumpWidget(host(SizedBox(width: 80, child: FitText('Wonderfulnesses', style: AppFonts.body(size: 20)))));
+    final text = tester.widget<Text>(find.text('Wonderfulnesses'));
+    expect(text.style!.fontSize, lessThan(20));
+    await tester.pumpWidget(host(SizedBox(width: 300, child: FitText('Short', style: AppFonts.body(size: 20)))));
+    expect(tester.widget<Text>(find.text('Short')).style!.fontSize, 20);
+  });
+
+  test('a GET that loses the connection is retried once; a POST is not', () async {
+    var gets = 0, posts = 0;
+    final api = ApiClient(
+      baseUrl: 'http://test',
+      client: MockClient((r) async {
+        if (r.method == 'GET' && ++gets == 1) throw http.ClientException('connection reset');
+        if (r.method == 'POST') {
+          posts++;
+          throw http.ClientException('connection reset');
+        }
+        return http.Response('{"ok":true}', 200);
+      }),
+    )..retryDelay = Duration.zero;
+    expect(await api.get('/api/orders'), {'ok': true});
+    expect(gets, 2);
+    await expectLater(api.post('/api/offers', {}), throwsA(isA<ApiException>()));
+    expect(posts, 1);
   });
 }

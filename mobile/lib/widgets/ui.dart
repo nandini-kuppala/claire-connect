@@ -102,9 +102,12 @@ class InitialsAvatar extends StatelessWidget {
 
 /// Trust score pill: green ≥ 80, marigold ≥ 60, otherwise "new".
 class TrustPill extends StatelessWidget {
-  const TrustPill({super.key, required this.score, this.compact = false});
+  const TrustPill({super.key, required this.score, this.compact = false, this.scoreOnly = false});
   final int score;
   final bool compact;
+
+  /// Shield + number only (tight rows such as the inbox, where "நம்பிக்கை 74" would squeeze the name).
+  final bool scoreOnly;
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = score >= 80
@@ -118,7 +121,7 @@ class TrustPill extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.verified_user_rounded, size: compact ? 12 : 14, color: fg),
         const SizedBox(width: 4),
-        Text(context.t('common.trust_n', {'n': score}), style: AppFonts.body(size: compact ? 11.5 : 12.5, weight: FontWeight.w700, color: fg, height: 1.2)),
+        Text(scoreOnly ? '$score' : context.t('common.trust_n', {'n': score}), semanticsLabel: context.t('common.trust_n', {'n': score}), style: AppFonts.body(size: compact ? 11.5 : 12.5, weight: FontWeight.w700, color: fg, height: 1.2)),
       ]),
     );
   }
@@ -316,21 +319,29 @@ class LanguagePill extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Material(
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        button: true,
+        label: label,
+        child: Material(
         color: AppColors.surface,
         shape: const StadiumBorder(side: BorderSide(color: AppColors.lineStrong)),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
-          child: Padding(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const Icon(Icons.translate_rounded, size: 16, color: AppColors.meta),
               const SizedBox(width: 6),
-              Text(label, style: AppFonts.body(size: 14.5, weight: FontWeight.w600)),
+              ExcludeSemantics(child: Text(label, style: AppFonts.body(size: 14.5, weight: FontWeight.w600))),
               const Icon(Icons.expand_more_rounded, size: 18, color: AppColors.meta),
             ]),
           ),
+          ),
+        ),
         ),
       );
 }
@@ -357,4 +368,37 @@ class ScoreRing extends StatelessWidget {
           Text('$score', style: AppFonts.money(size: size * 0.32)),
         ]),
       );
+}
+
+/// Text that keeps every word whole: up to [maxLines] lines at [style]'s size, stepping the font down (to
+/// [minSize]) only when a long word would otherwise be cut, e.g. Tamil "பயன்படுத்து" in a narrow tile.
+class FitText extends StatelessWidget {
+  const FitText(this.text, {super.key, required this.style, this.maxLines = 2, this.minSize = 10, this.textAlign = TextAlign.start});
+  final String text;
+  final TextStyle style;
+  final int maxLines;
+  final double minSize;
+  final TextAlign textAlign;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final scaler = MediaQuery.textScalerOf(context);
+        var size = style.fontSize ?? 14;
+        bool fits(double s) {
+          // Every word must fit the width on its own, and the whole text within maxLines.
+          final words = text.split(RegExp(r'\s+'));
+          for (final w in words) {
+            final p = TextPainter(text: TextSpan(text: w, style: style.copyWith(fontSize: s)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout();
+            if (p.width > box.maxWidth) return false;
+          }
+          final all = TextPainter(text: TextSpan(text: text, style: style.copyWith(fontSize: s)), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: maxLines)
+            ..layout(maxWidth: box.maxWidth);
+          return !all.didExceedMaxLines;
+        }
+
+        while (size > minSize && !fits(size)) {
+          size -= 0.5;
+        }
+        return Text(text, textAlign: textAlign, maxLines: maxLines, overflow: TextOverflow.ellipsis, style: style.copyWith(fontSize: size));
+      });
 }
