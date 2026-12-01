@@ -1,6 +1,7 @@
 // Signed-in app shell: Home · Chats · Orders · Profile. Connects the Nexconn engine on entry.
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
@@ -15,6 +16,9 @@ class ShellScreen extends StatefulWidget {
   @override
   State<ShellScreen> createState() => _ShellScreenState();
 }
+
+/// Android only (MainActivity): sends the app to the background, like the Home button.
+const _appChannel = MethodChannel('ai.claireconnect/app');
 
 class _ShellScreenState extends State<ShellScreen> {
   int _tab = 0;
@@ -49,6 +53,20 @@ class _ShellScreenState extends State<ShellScreen> {
       _visits.contains(2) ? const OrdersScreen() : const SizedBox.shrink(),
       _visits.contains(3) ? const ProfileScreen() : const SizedBox.shrink(),
     ];
+    // Back on a tab goes to Home, and on Home sends the app to the background instead of closing it, so the
+    // Nexconn connection survives (see MainActivity.kt for why a closed activity breaks the chat engine).
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_tab != 0) return _select(0);
+        _appChannel.invokeMethod<void>('moveToBack').catchError((_) {});
+      },
+      child: _scaffold(context, pages),
+    );
+  }
+
+  Widget _scaffold(BuildContext context, List<Widget> pages) {
     return Scaffold(
       body: IndexedStack(index: _tab, children: pages),
       bottomNavigationBar: DecoratedBox(
