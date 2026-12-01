@@ -13,7 +13,7 @@ Status on 20 Nov 2026: the web app is feature-complete for the Nexconn Build Cha
 - Nexconn voice and video calls in deal chats and the Trade Desk (§13). Built, but **not yet seen connecting**: the Call service is off in the console (error 80006).
 - Live smoke test: `python3 demo-video/smoke_live.py <url>` (25 checks).
 
-**In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Code complete for the core flow and pushed; no Android or iOS build produced yet.
+**In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Android APK and iOS simulator builds work, and the core flow was tested on the Android emulator on 1 Dec 2026; the web features added since 20 Nov (Goods, calls, moderation) are not ported yet.
 
 **Next steps, in order:**
 1. **Feature development** (priority 1): new work starts here. Read §1–§3, §12 and `docs/DESIGN_SYSTEM.md` before changing UI; every new string needs en/ta/hi inline and the other seven in the overlay files.
@@ -88,7 +88,9 @@ claire-connect/
 | System channel (order / payment updates) | `server/src/chat.ts` `system()` → CLAIRE Updates |
 | Custom messages `CC:Card`, `CC:Hint`, `CC:Reply`, `CC:Voice` (registered before connect) | `shared/cards.ts`, `web/src/cards/*` |
 | Targeted group messages (`toUserIds`) for Claire's private tips | `server/src/deals.ts` hints, rating cards |
-| Built-in translation (`translateMessages`, translation language, auto-translate) | `web/src/chat/translate.ts` |
+| Built-in translation (`translateTexts`, translation language, auto-translate): runs alongside the server LLM and is used when the server hasn't answered within 10 s (server first again since 1 Dec, see §6) | `web/src/chat/translate.ts` |
+| Profanity filter (`/v4/profanity-word/*`, `onMessageBlocked`): block / mask words, "Not delivered" and "Some words were hidden" notices | `shared/moderation.ts`, `server/src/chatops/moderation-cli.ts`, `web/src/chat/MessageBubble.tsx` |
+| File storage (Web SDK uploader, headless worker) + group history query: daily encrypted chat archives, `chat_archives` collection | `server/src/chatArchive.ts`, `server/src/nexconn-node/*`, `server/src/routes/archives.ts` |
 | History query, typing status, read receipts, unread | `web/src/chat/engine.ts`, `ChatView.tsx` |
 | Server API: access-token issue, direct/group/system send, group create/join, stream send | `server/src/nexconn.ts` |
 | Webhook receiver with signature check | `server/src/routes/webhooks.ts` |
@@ -132,9 +134,10 @@ Demo accounts (OTP `123456`): Amit Hosiery (buyer, Kolkata) `9000000001` · Laks
 
 - `server/src/llm.ts`: max 19 requests/minute (rolling window), 1,000/day budget counted in Mongo (`kv` `openrouter:<date>`, 30 kept in reserve), retries on 429/5xx honouring `retry-after`, results cached in memory + `llm_cache` so identical requests never cost twice.
 - Structured output via forced function calling, then JSON-in-text fallback, validated with zod.
-- Model chain: `nvidia/nemotron-3-ultra-550b-a55b:free` first, then other free models if a model is unavailable (skipped for an hour). Vision (catalogue from photos): `nvidia/nemotron-3.5-super-vl:free` first.
+- Model chain: `nvidia/nemotron-3-ultra-550b-a55b:free` first, then ERNIE 5.5 Flash, Gemma 4 31B, Gemma 4 26B and Particle-1 (all `:free`). A model blocked for this key is skipped for an hour; a model whose provider is overloaded (429 "Provider returned error") is retried once and then skipped for 3 minutes, instead of the old 4 retries with long waits that stalled every AI request behind it. Vision (catalogue from photos): `nvidia/nemotron-3.5-super-vl:free` first.
+- **Free capacity is the weak point** (seen 1 Dec 2026): with the account's current guardrail only ERNIE and the two Gemma models answer, and they are often overloaded, so a request can take 5–50 s or fail. Fixes for the owner: allow free endpoints at openrouter.ai/workspaces/default/guardrails (opens Nemotron and Particle-1), or add a paid model first in `OPENROUTER_MODEL`.
 - Rule-based fallbacks keep Claire working if the daily budget runs out.
-- Translation: the server LLM (`/api/translate`, glossary-aware, native script) is preferred; Nexconn translation runs in parallel and is used when the server can't answer, only if every number survives.
+- Translation (`web/src/chat/translate.ts`): the server LLM (`/api/translate`, glossary-aware, native script) is preferred. Nexconn `translateTexts` runs in parallel and is used for whatever the server hasn't answered within 10 s (`SERVER_WAIT_MS`), only if every number survives; a server answer that arrives later replaces it in the cache. Why server first: the 1 Dec chat matrix showed Nexconn keeping the numbers but breaking sentences (en → ta garbled, te → ta "I'll send" → "I must send", bn → te ungrammatical). `localStorage.cc_tr_engine = 'nexconn'` puts Nexconn first for comparison. The cache key is `cc_tr_v2` (v1 from the Nexconn-first period is deleted on load).
 
 ## 7. Deployment (single service)
 
@@ -184,7 +187,9 @@ python3 compose.py          # composites → renders/CLAIRE-Connect-demo.mp4
 ## 10. Known issues and next steps
 
 - Matching ignores colour preference (a "white" request can rank a green T-shirt first).
-- Nexconn `translateTexts` (free text, e.g. voice transcripts) accepts requests but never returns results; the server translates those.
+- Nexconn translation (re-checked 22 Nov): `translateMessages` and `translateTexts` both return results now. The app uses `translateTexts` for everything (`translateMessages` garbled 4 of 6 trade lines: spaces dropped, ₹ → £). Hinglish / Tanglish answer 28401, and output that changes a number is rejected. Since 1 Dec Nexconn is the backup engine, not the default (§6). Checks: `node scripts/nexconn-features-smoke.mjs [--calls]`.
+- Chat archive: `npm run chat:archive -w server` (dev DBs) or `CHAT_ARCHIVE_EVERY_MIN=60` on the server. Nexconn download URLs are unauthenticated, so files are AES-256-GCM encrypted with `CHAT_ARCHIVE_KEY` (falls back to `JWT_SECRET`; set a fixed key before production, or old archives become unreadable when the secret changes).
+- Moderation words: `npm run chat:moderation -w server -- list|sync|remove-all`. The list is app-wide in Nexconn (same App Key = production too).
 - Calls need the Call service enabled in the Nexconn console (§13). Group calls are not used (deals are 1:1 business ↔ business).
 - Renaming a user does not update their Nexconn profile name.
 - Planning docs 03/04 describe Postgres/Anthropic; the build uses MongoDB/OpenRouter (see notes at the top of those files).
@@ -223,6 +228,10 @@ All ten languages (ta, hi, en, te, kn, ml, bn, or, mr, gu) are full app language
 - `web/src/call/CallLayer.tsx` (mounted in `App.tsx`) draws every phase; `CallButtons.tsx` has the header buttons and the chat line. Strings: `web/src/call/call.strings.ts`, namespace `call`, all ten languages inline (the i18n check counts inline tables).
 - Trade Desk: ticket parties now carry `userIds` (`server/src/desk.ts`), so agents can call the buyer or seller from the context panel; the summary goes into the deal chat once the agent has joined it.
 - Browser needs https (or localhost) and microphone / camera permission; the app explains each case instead of failing.
+- Ending: every end path (onCallEnded, hang-up fallback, busy) goes through one `finish()` that runs once per call id, so the summary is posted once. If Nexconn's end signal is lost on one side, the remote-left event (`onRemoteUserStateChanged` ≥ ENDED, 1.5 s grace) or a 2 s watchdog on `getCurrentCallSession()` ends the call there too. Another of your own devices answering or hanging up (1011 / 1151) closes the ringing screen silently.
+- Call webhooks (`/api/webhooks/nexconn`) are acknowledged and logged only (signature from headers or query string); the phones own call state and the summary. Webhooks cannot reach localhost, so local tests never depend on them.
+- Mobile: the Flutter app hosts this call layer at `/embed/call` (`call/embed.tsx`: no screens, a `ccEmbed` bridge in and a `CCCall` channel out; after accepting, the app opens the deal instead of the router). See `mobile/README.md` → Calls.
+- Test: `node scripts/calls-smoke.mjs` (Playwright from `demo-video/`, dev servers up): caller / callee hang-up, decline, cancel, missed (≈1 min server timeout), voice ↔ video, lost end signal (dev-only `window.__ccCallDrop` hook), back-to-back calls; `--runs=2` by default, `--skip-missed`, `--only=a,b`, `--verbose`.
 
 **Enable calling (owner, once):** console.nexconn.ai → your app (the same environment as the App Key in `server/.env`, development or production) → **Audio/Video Calling** (Call) → enable the service (accept the plan / add a payment card if the console asks; free minutes apply). It can take up to 15 minutes to take effect; then clear the site's local storage (or use a fresh browser profile) and reload, because the SDK caches the old "service off" navigation data. Test: two browsers, Amit and Lakshmi in the same deal, tap the phone icon.
 
@@ -237,10 +246,14 @@ Full developer guide: `mobile/README.md` (run, build, SDK call table, machine no
 - `flutter analyze` clean; `flutter test` 46 passing. `integration_test/live_smoke_test.dart` (read-only, live server) passed on the iOS simulator: demo login → Nexconn connected (SG) → Claire history → inbox unread → every screen opens.
 - Offscreen renders of the screens in 10 languages: `mobile/screenshots/render/` (bold weights draw as blocks there; that is the test font, not the app).
 
+**Calls on mobile (1 Dec 2026):** through the web call layer in a hidden WebView (`/embed/call`, `web/src/call/embed.tsx` ↔ `mobile/lib/call/`), because Nexconn has no Flutter Call SDK and the native one clashes with the Flutter chat plugin. Tested Android ↔ web in every direction; needs `/embed/call` deployed for production. Details: `mobile/README.md` → Calls.
+
+**Built and tested (1 Dec 2026):** Android debug APK (arm64, ~165 MB) and iOS simulator app build. Tapped through on the Android emulator against the local dev server (sign-in, Claire request, deal chat with live Tamil message both ways, offer → accept → order → advance paid, all tabs, Tamil); iOS integration test passes. Details and the two fixes (Back/background keeps the Nexconn engine alive; translation timeout and Retry) in `mobile/README.md` → "Device test". A copy of the APK is in `mobile/build-artifacts/` (git-ignored, built for `API_BASE=http://10.0.2.2:8787`, i.e. a local server seen from the emulator).
+
 **Not done:**
-1. **No APK or iOS build yet.** Both stopped when the disk filled. Free ~4 GB first, then `flutter build apk --debug --target-platform android-arm64` and `flutter build ios --simulator --no-codesign`. Android is set to AGP 9.1.1 / Gradle 9.3.1 / NDK 27.1 (pinned in `android/build.gradle.kts` so the `jni` plugin doesn't pull NDK 28.2). An empty `~/Library/Android/sdk/ndk/28.2.13676358` folder from an aborted download can be deleted.
-2. **Device testing (deferred, see §0):** sending text, chip taps (`CC:Reply`), Accept/Counter, order steps and translation have not been tapped through on a device.
-3. **Not ported from web:** voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, calls (the Flutter Call plugin is not added), app icon and splash.
+1. **Release builds:** no signed release APK / App Store build yet (needs a keystore and Apple signing).
+2. **Not ported from web:** Goods (supply-chain) screens and cards, moderation notices, Nexconn translation backup, voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, app icon and splash.
+3. **iOS simulator taps** weren't driven (the simulator panel needs the owner's approval); only the integration test and a launch were run.
 
 **Gotchas:**
 - iOS simulator must be an x86_64 (Rosetta) simulator: the RongCloud wrapper under the Nexconn plugin has no arm64-simulator slice. Real devices are fine.

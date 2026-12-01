@@ -315,5 +315,14 @@
     "logout_title": "வெளியேறவா?",
     "logout_sub": "உங்கள் மொபைல் எண்ணுடன் மீண்டும் உள்நுழையலாம்.",
     "powered": "CLAIRE Connect · Nexconn மூலம் சாட்"
+  },
+  "call": {
+    "voice_call": "குரல் அழைப்பு",
+    "video_call": "வீடியோ அழைப்பு",
+    "declined": "அழைப்பு நிராகரிக்கப்பட்டது",
+    "summary_voice": "குரல் அழைப்பு · {time}",
+    "summary_video": "வீடியோ அழைப்பு · {time}",
+    "missed_voice": "தவறிய குரல் அழைப்பு",
+    "missed_video": "தவறிய வீடியோ அழைப்பு"
   }
 }

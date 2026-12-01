@@ -34,6 +34,7 @@ class ChatEngine {
     ccHint: CustomMessagePersistentFlag.persisted,
     ccReply: CustomMessagePersistentFlag.counted,
     ccVoice: CustomMessagePersistentFlag.counted,
+    ccCall: CustomMessagePersistentFlag.counted,
   };
 
   final _messages = StreamController<ChatMessage>.broadcast();

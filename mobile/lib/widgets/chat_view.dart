@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../api/json.dart';
+import '../call/call_line.dart';
 import '../cards/card_payload.dart';
 import '../cards/format.dart';
 import '../chat/chat_controller.dart';
@@ -171,6 +172,9 @@ class _ChatViewState extends State<ChatView> {
         );
       case rcVoice:
         body = MessageBubble(text: context.t('chat.voice_note'), mine: m.mine, sentAt: m.sentAt, voice: true);
+      case ccCall:
+        align = Alignment.center;
+        body = CallLine(payload: m.content);
       case ccCard:
         if (isSystemCard(m.content)) align = Alignment.center;
         body = CardRenderer(message: m, ctx: ctx);

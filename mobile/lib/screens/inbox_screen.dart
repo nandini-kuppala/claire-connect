@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../api/json.dart';
+import '../call/call_line.dart';
 import '../app_services.dart';
 import '../cards/format.dart';
 import '../chat/chat_models.dart';
@@ -127,7 +128,7 @@ class _InboxScreenState extends State<InboxScreen> {
               context,
               leading: const ClaireMark(size: 48),
               title: context.t('inbox.claire'),
-              sub: claire?.latest != null ? previewText(claire!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card')) : context.t('inbox.claire_line'),
+              sub: claire?.latest != null ? previewText(claire!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card'), call: (p) => callSummary(context, p)) : context.t('inbox.claire_line'),
               unread: claire?.unread ?? 0,
               time: claire?.latest?.sentAt ?? 0,
               color: AppColors.plumTint,
@@ -138,7 +139,7 @@ class _InboxScreenState extends State<InboxScreen> {
               context,
               leading: const IconTile(icon: Icons.notifications_rounded, size: 48, round: true, bg: AppColors.accentTint, fg: AppColors.accentInk),
               title: context.t('inbox.updates'),
-              sub: updates?.latest != null ? previewText(updates!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card')) : context.t('inbox.updates_sub'),
+              sub: updates?.latest != null ? previewText(updates!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card'), call: (p) => callSummary(context, p)) : context.t('inbox.updates_sub'),
               unread: updates?.unread ?? 0,
               time: updates?.latest?.sentAt ?? 0,
               color: AppColors.surface,
@@ -223,7 +224,7 @@ class _InboxScreenState extends State<InboxScreen> {
                     ),
                   ])
                 else
-                  Text(sum?.latest != null ? previewText(sum!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card')) : asStr(c['lastText']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.body(size: 13, color: AppColors.ink2)),
+                  Text(sum?.latest != null ? previewText(sum!.latest, voice: context.t('chat.voice_note'), card: context.t('chat.card'), call: (p) => callSummary(context, p)) : asStr(c['lastText']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.body(size: 13, color: AppColors.ink2)),
                 const SizedBox(height: 5),
                 Row(children: [
                   if (status != null) Flexible(child: StatusPill(label: status.$1, tone: status.$2)),

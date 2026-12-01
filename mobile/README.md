@@ -111,5 +111,51 @@ Nexconn calls are not available in that run, so the chat cards are drawn from sa
 - Claire's replies, listing titles and the results recommendation note come from the server, in the
   server's language and wording.
 - There is no custom app icon yet.
-- Live sends (text, chip taps, Accept/Counter on offers, order actions) have not been driven end to end
-  on a device yet. The live smoke test covers sign-in, connect, history and navigation only.
+- Translation uses only the server (`POST /api/translate`, 15 s limit). The web app also runs Nexconn
+  `translateTexts` as a backup; the Flutter plugin's `translateTexts` has no per-call target language and no
+  request ids in its results, so it is not wired here. An unchanged answer counts as "Couldn't translate · Retry".
+- Goods (supply-chain) conversations open as plain chats; Goods cards show a fallback line.
+- Moderation notices from the web app are not ported.
+- Calls ring only while the app is open (no push notifications), and use the web call screen (see Calls).
+- The sign-in screen doesn't scroll the Send OTP button above the keyboard (the keyboard's done key submits).
+
+## Calls
+
+Voice and video calls run the web app's call layer inside the app. Nexconn has no Flutter Call SDK, and its
+native Android Call SDK (`ai.nexconn.chat:call` 26.4.1, needs `ai.nexconn.chat:chat` 26.4.2) ships its own copy
+of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexconn_chat_plugin` (`RongCoreClient`,
+`Message`…), so the two cannot be in one app.
+
+- `lib/call/call_bridge.dart` keeps a hidden WebView on `$WEB_BASE/embed/call` (`web/src/call/embed.tsx`) while
+  signed in. The page signs in with the app's session token, connects the Nexconn Web chat + Call SDKs and draws
+  the call screens; `lib/call/call_layer.dart` shows the WebView full screen only while a call is on.
+- Deal chat header: voice and video buttons (`deal_screen.dart`). After the callee accepts, the app opens that
+  deal chat. `CC:Call` lines ("Voice call · 2:31", "Call declined") show in chats and inbox previews.
+- Permissions: microphone and camera (Android manifest, iOS Info.plist, `permission_handler` asks at the first
+  call). `compileSdk` is 37 because `permission_handler` 13 needs it.
+- `WEB_BASE` defaults to `API_BASE`. The page needs https or localhost for the microphone: for a local server use
+  `adb reverse tcp:5173 tcp:5173 && adb reverse tcp:8787 tcp:8787` and
+  `--dart-define=API_BASE=http://localhost:8787 --dart-define=WEB_BASE=http://localhost:5173`. Debug builds allow
+  http to localhost / 10.0.2.2 (`android/app/src/debug/res/xml/network_security_config.xml`).
+- Production needs the `/embed/call` route deployed (it is on the `supply-chain` branch, not yet on `main`).
+- Tested 1 Dec 2026 (Android emulator ↔ web): phone → web voice (phone hangs up), web → phone voice (web hangs
+  up), phone video both ways (both cameras live), decline, accept while on Home (opens the deal), voice → video
+  switch, Back during a call (call stays). The iOS build compiles; iOS calls were not run.
+
+## Device test (1 Dec 2026, Android emulator Pixel 7 + iOS 26.3 simulator, local dev server)
+
+Android, tapped through as Amit with Lakshmi on the web app: sign-in, Home, Claire request → results card,
+open a deal, receive a live Tamil message (translated), send a reply (arrives on the web), Make an offer →
+accepted on the other side → order card → Mark advance paid → next step, Chats / Orders / Profile tabs,
+switch to Tamil and back. iOS: `integration_test/live_smoke_test.dart` passes (connect, history, every screen)
+and `flutter run` renders the app.
+
+Fixed during the test:
+- **Chat dead after leaving with Back (34001).** The Nexconn plugin's native engine is a process-wide singleton
+  bound to the first Flutter engine; Back on the root screen closed the activity, the process lived on, and the
+  next launch's Flutter engine never got SDK callbacks ("FlutterJNI was detached"). Now Back on a tab goes to
+  Home, Back on Home sends the app to the background (`ShellScreen` → `MainActivity` "moveToBack"), and a
+  closed activity ends the process (`MainActivity.onDestroy`). Checked: Back → resume, 60 s in background →
+  resume, swipe away → relaunch.
+- **Translation hung or claimed success.** `/api/translate` had no time limit and an unchanged answer (the
+  server's fallback when every model fails) was shown as translated. Now 15 s limit, unchanged = failed → Retry.

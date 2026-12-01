@@ -1,5 +1,10 @@
 // Translates other-language chat messages for the reader through the server
 // (POST /api/translate: glossary-aware, keeps numbers, native script), with an in-memory cache.
+// The server's free LLM can be slow or overloaded: a request gets [timeout], and an answer equal to the source
+// (what the server returns when every model failed) counts as not translated, so the bubble offers a retry
+// instead of passing the original off as a translation. Same rules as web/src/chat/translate.ts.
+import 'dart:async';
+
 import '../api/api_client.dart';
 import '../api/json.dart';
 
@@ -11,8 +16,9 @@ class TranslateRequest {
 }
 
 class Translator {
-  Translator(this._api);
+  Translator(this._api, {this.timeout = const Duration(seconds: 15)});
   final ApiClient _api;
+  final Duration timeout;
   final Map<String, String> _cache = {};
 
   /// Returns id → translated text for the requests that succeeded.
@@ -34,11 +40,11 @@ class Translator {
           'texts': group.map((r) => r.text).toList(),
           'to': to,
           if (entry.key != null && entry.key != 'auto') 'from': entry.key,
-        }));
+        }).timeout(timeout));
         final list = asList(res['translations']);
         for (var i = 0; i < group.length && i < list.length; i++) {
           final tr = asStrOrNull(list[i]);
-          if (tr == null) continue;
+          if (tr == null || tr.trim().isEmpty || !isDifferent(tr, group[i].text)) continue;
           _cache['$to|${group[i].text}'] = tr;
           out[group[i].id] = tr;
         }

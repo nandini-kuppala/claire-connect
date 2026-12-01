@@ -315,5 +315,14 @@
     "logout_title": "ଲଗ୍ ଆଉଟ୍ କରିବେ?",
     "logout_sub": "ମୋବାଇଲ୍ ନମ୍ବର ଦେଇ ପୁଣି ସାଇନ୍ ଇନ୍ କରିପାରିବେ।",
     "powered": "CLAIRE Connect · Nexconn ଦ୍ୱାରା ଚାଟ୍"
+  },
+  "call": {
+    "voice_call": "ଭଏସ୍ କଲ୍",
+    "video_call": "ଭିଡିଓ କଲ୍",
+    "declined": "କଲ୍ କାଟି ଦିଆଗଲା",
+    "summary_voice": "ଭଏସ୍ କଲ୍ · {time}",
+    "summary_video": "ଭିଡିଓ କଲ୍ · {time}",
+    "missed_voice": "ମିସ୍ଡ୍ ଭଏସ୍ କଲ୍",
+    "missed_video": "ମିସ୍ଡ୍ ଭିଡିଓ କଲ୍"
   }
 }

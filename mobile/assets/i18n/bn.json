@@ -315,5 +315,14 @@
     "logout_title": "লগ আউট করবেন?",
     "logout_sub": "মোবাইল নম্বর দিয়ে আবার সাইন ইন করতে পারবেন।",
     "powered": "CLAIRE Connect · Nexconn দিয়ে চ্যাট"
+  },
+  "call": {
+    "voice_call": "ভয়েস কল",
+    "video_call": "ভিডিও কল",
+    "declined": "কল কেটে দেওয়া হয়েছে",
+    "summary_voice": "ভয়েস কল · {time}",
+    "summary_video": "ভিডিও কল · {time}",
+    "missed_voice": "মিসড ভয়েস কল",
+    "missed_video": "মিসড ভিডিও কল"
   }
 }

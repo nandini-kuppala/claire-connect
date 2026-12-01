@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_services.dart';
+import 'call/call_layer.dart';
 import 'i18n/i18n.dart';
+import 'screens/deal_screen.dart';
 import 'screens/language_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -11,8 +13,16 @@ import 'theme/tokens.dart';
 import 'widgets/brand.dart';
 import 'widgets/ui.dart';
 
+final _navigatorKey = GlobalKey<NavigatorState>();
+
 class ClaireApp extends StatelessWidget {
-  const ClaireApp({super.key, required this.services});
+  ClaireApp({super.key, required this.services}) {
+    // The callee lands in the deal chat after accepting (unless it is already open).
+    services.calls.onOpenConversation = (id) {
+      if (DealScreen.openId.value == id) return;
+      _navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => DealScreen(conversationId: id)));
+    };
+  }
   final AppServices services;
 
   @override
@@ -24,6 +34,9 @@ class ClaireApp extends StatelessWidget {
             title: 'CLAIRE Connect',
             debugShowCheckedModeBanner: false,
             theme: buildAppTheme(),
+            navigatorKey: _navigatorKey,
+            // Calls draw above every screen.
+            builder: (context, child) => CallLayer(bridge: services.calls, child: child ?? const SizedBox.shrink()),
             home: const RootGate(),
           ),
         ),

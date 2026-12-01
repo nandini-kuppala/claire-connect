@@ -9,6 +9,7 @@ import { Button } from '../components/Button';
 import { TrustBadge } from '../components/TrustBadge';
 import { isAgent, useSession } from '../store/session';
 import { CallStrings, callDuration, type CallStringKey } from './call.strings';
+import { isEmbed, postToApp } from './embed';
 import {
   acceptCall,
   answerVideoRequest,
@@ -141,8 +142,9 @@ export function CallLayer() {
   const accept = async () => {
     const conv = st.context?.conversationId;
     await acceptCall();
-    // Land in the deal chat after the call (callee side).
-    if (conv && user && !isAgent(user) && location.pathname !== `/chat/${conv}`) navigate(`/chat/${conv}`);
+    // Land in the deal chat after the call (callee side). Inside the Flutter app the app opens it.
+    if (conv && isEmbed()) postToApp({ type: 'open', conversationId: conv });
+    else if (conv && user && !isAgent(user) && location.pathname !== `/chat/${conv}`) navigate(`/chat/${conv}`);
   };
 
   const controls: { id: string; label: string; icon: LucideIcon; on?: boolean; run: () => void; hidden?: boolean }[] = [
@@ -160,7 +162,7 @@ export function CallLayer() {
   ];
 
   return (
-    <div data-call-phase={st.phase} className="fixed inset-0 z-[80] flex justify-center bg-ink/40" role="dialog" aria-modal="true" aria-label={peer?.name ?? s('voice_call')}>
+    <div data-call-phase={st.phase} data-call-media={st.media} data-call-result={st.result ?? undefined} className="fixed inset-0 z-[80] flex justify-center bg-ink/40" role="dialog" aria-modal="true" aria-label={peer?.name ?? s('voice_call')}>
       <div
         className={clsx(
           'relative flex h-dvh w-full max-w-[480px] flex-col overflow-hidden min-[481px]:shadow-[0_0_0_1px_var(--color-line)]',
@@ -232,10 +234,10 @@ export function CallLayer() {
           <div className="relative z-20 mx-4 mb-4 animate-fade-up rounded-[18px] border border-line bg-surface p-4 text-ink shadow-[var(--shadow-float)]">
             <p className="text-[15px] font-medium">{s('video_request', { name: peer?.name ?? '' })}</p>
             <div className="mt-3 flex gap-2">
-              <Button variant="secondary" size="sm" className="flex-1" onClick={() => void answerVideoRequest(false)}>
+              <Button variant="secondary" size="sm" className="flex-1" data-call-action="video-decline" onClick={() => void answerVideoRequest(false)}>
                 {s('not_now')}
               </Button>
-              <Button size="sm" className="flex-1" icon={Video} onClick={() => void answerVideoRequest(true)}>
+              <Button size="sm" className="flex-1" icon={Video} data-call-action="video-accept" onClick={() => void answerVideoRequest(true)}>
                 {s('switch')}
               </Button>
             </div>

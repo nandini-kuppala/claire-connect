@@ -19,7 +19,7 @@ class TranslationState {
   final bool failed;
 }
 
-const Set<String> renderedTypes = {rcText, rcStream, rcVoice, ccCard, ccHint, ccReply, ccVoice};
+const Set<String> renderedTypes = {rcText, rcStream, rcVoice, ccCard, ccHint, ccReply, ccVoice, ccCall};
 
 class ChatController extends ChangeNotifier {
   ChatController({
