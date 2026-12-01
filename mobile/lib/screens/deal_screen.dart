@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/json.dart';
 import '../app_services.dart';
+import '../call/call_bridge.dart';
 import '../cards/format.dart';
 import '../chat/chat_controller.dart';
 import '../chat/chat_models.dart';
@@ -23,6 +24,10 @@ import 'nav.dart';
 class DealScreen extends StatefulWidget {
   const DealScreen({super.key, required this.conversationId});
   final String conversationId;
+
+  /// The deal chat on screen right now (so an accepted call doesn't open it twice).
+  static final openId = ValueNotifier<String?>(null);
+
   @override
   State<DealScreen> createState() => _DealScreenState();
 }
@@ -39,11 +44,13 @@ class _DealScreenState extends State<DealScreen> {
   @override
   void initState() {
     super.initState();
+    DealScreen.openId.value = _id;
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   @override
   void dispose() {
+    if (DealScreen.openId.value == _id) DealScreen.openId.value = null;
     _refetch?.cancel();
     _controller?.dispose();
     super.dispose();
@@ -218,6 +225,49 @@ class _DealScreenState extends State<DealScreen> {
     final agent = asMapOrNull(d?['agent']);
     final names = <String, String>{claireId: 'Claire', if (agent != null) asStr(agent['id']): '${asStr(agent['name'])} · ${context.t('status.support')}'};
 
+    final calls = AppServices.of(context).calls;
+    return ListenableBuilder(
+      listenable: calls,
+      builder: (context, child) => PopScope(canPop: !calls.onScreen, child: child!),
+      child: _scaffold(context, d, c, cp, names),
+    );
+  }
+
+  /// Voice and video call buttons for the other business (the web call layer runs the call, see call_bridge.dart).
+  Widget _callButtons(BuildContext context, Map<String, dynamic> d, Map<String, dynamic> cp) {
+    final calls = AppServices.of(context).calls;
+    final conv = asMap(d['conversation']);
+    final userIds = asList(cp['userIds']);
+    if (asStr(conv['kind']) == 'support' || userIds.isEmpty || !calls.signedIn) return const SizedBox.shrink();
+    final channelId = asStrOrNull(conv['channelId']) ?? asStrOrNull(conv['channel_id']);
+    final peer = CallPeer(
+      userId: asStr(userIds.first),
+      name: asStr(cp['name']),
+      accent: asStrOrNull(cp['accent']),
+      trust: asMap(cp['trust'])['score'] == null ? null : asInt(asMap(cp['trust'])['score']),
+      sub: [asStr(cp['role']), asStr(cp['city'])].where((x) => x.isNotEmpty).join(' · '),
+    );
+    return ListenableBuilder(
+      listenable: calls,
+      builder: (context, _) => Row(mainAxisSize: MainAxisSize.min, children: [
+        IconButton(
+          key: const ValueKey('call-audio'),
+          tooltip: context.t('call.voice_call'),
+          onPressed: calls.busy ? null : () => calls.call(peer, 'audio', channelId: channelId, conversationId: _id),
+          icon: const Icon(Icons.call_outlined, color: AppColors.ink2),
+        ),
+        IconButton(
+          key: const ValueKey('call-video'),
+          tooltip: context.t('call.video_call'),
+          onPressed: calls.busy ? null : () => calls.call(peer, 'video', channelId: channelId, conversationId: _id),
+          icon: const Icon(Icons.videocam_outlined, color: AppColors.ink2),
+        ),
+        const SizedBox(width: 4),
+      ]),
+    );
+  }
+
+  Widget _scaffold(BuildContext context, Map<String, dynamic>? d, ChatController? c, Map<String, dynamic> cp, Map<String, String> names) {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -242,6 +292,7 @@ class _DealScreenState extends State<DealScreen> {
                   ]),
                 ),
               ]),
+        actions: d == null ? null : [_callButtons(context, d, cp)],
         bottom: const PreferredSize(preferredSize: Size.fromHeight(1), child: Divider(height: 1, color: AppColors.line)),
       ),
       body: d == null

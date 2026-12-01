@@ -6,6 +6,7 @@ const String ccCard = 'CC:Card';
 const String ccHint = 'CC:Hint';
 const String ccReply = 'CC:Reply';
 const String ccVoice = 'CC:Voice';
+const String ccCall = 'CC:Call';
 const String rcText = 'RC:TxtMsg';
 const String rcStream = 'RC:StreamMsg';
 const String rcVoice = 'RC:HQVCMsg';
@@ -142,7 +143,7 @@ Map<String, dynamic> normalizeContent(String type, Object? raw) {
 }
 
 /// Plain-text preview of any message (inbox rows).
-String previewText(ChatMessage? m, {String voice = 'Voice note', String card = 'Card'}) {
+String previewText(ChatMessage? m, {String voice = 'Voice note', String card = 'Card', String Function(Map<String, dynamic> payload)? call}) {
   if (m == null) return '';
   final c = m.content;
   switch (m.type) {
@@ -158,6 +159,8 @@ String previewText(ChatMessage? m, {String voice = 'Voice note', String card = '
       return tr.isEmpty ? voice : '$voice: $tr';
     case rcVoice:
       return voice;
+    case ccCall:
+      return call?.call(c) ?? '';
     case ccCard:
       final s = asStr(c['text']).isNotEmpty ? asStr(c['text']) : asStr(c['title']);
       return s.isEmpty ? card : s;

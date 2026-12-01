@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "ai.claireconnect.claire_connect"
-    compileSdk = flutter.compileSdkVersion
+    // 37: permission_handler (calls) compiles against API 37; minSdk / targetSdk are unchanged.
+    compileSdk = 37
     // Reuse an installed NDK (Flutter's default 28.2 is not installed on this machine).
     ndkVersion = "27.1.12297006"
 

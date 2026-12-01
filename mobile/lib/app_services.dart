@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import 'api/api_client.dart';
+import 'call/call_bridge.dart';
 import 'chat/chat_engine.dart';
 import 'chat/translator.dart';
 import 'i18n/i18n.dart';
@@ -17,6 +18,9 @@ class AppServices {
   final I18n i18n;
   final ChatEngine engine;
   final Translator translator;
+
+  /// Voice / video calls through the web call layer (call/call_bridge.dart).
+  final CallBridge calls = CallBridge();
 
   static AppServices of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -48,6 +52,7 @@ class AppServices {
   }
 
   Future<void> logout() async {
+    unawaited(calls.signOut());
     unawaited(engine.disconnect());
     await session.logout();
   }

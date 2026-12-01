@@ -38,6 +38,9 @@ class _ShellScreenState extends State<ShellScreen> {
       if (services.i18n.lang != services.session.language) await services.i18n.load(services.session.language);
     } catch (_) {/* offline: cached session still works */}
     unawaited(services.ensureChat().catchError((_) {}));
+    // Calls: the web call layer signs in with the same session token (call/call_bridge.dart).
+    final token = services.session.token;
+    if (token != null && mounted) services.calls.signIn(token);
   }
 
   void _select(int i) => setState(() {
@@ -59,6 +62,7 @@ class _ShellScreenState extends State<ShellScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
+        if (AppServices.of(context).calls.onScreen) return; // the call screen is on top
         if (_tab != 0) return _select(0);
         _appChannel.invokeMethod<void>('moveToBack').catchError((_) {});
       },
