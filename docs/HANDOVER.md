@@ -15,7 +15,7 @@ Status on 20 Nov 2026: the web app is feature-complete for the Nexconn Build Cha
 
 **Deployed 1 Dec 2026:** `supply-chain` merged into `main` (67ee4b7) and live on Render: server-first translation, AI model failover, the 23 Nov call fixes, Nexconn chat archive / moderation, and `/embed/call` for mobile calls. Checked on production: smoke test (all pass), a call through `/embed/call`, translations.
 
-**In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Android APK and iOS simulator builds work, and the core flow was tested on the Android emulator on 1 Dec 2026; the web features added since 20 Nov (Goods, calls, moderation) are not ported yet.
+**Flutter mobile app** in `mobile/` (§14): feature-complete for traders as of 2 Dec 2026 — chats with moderation and voice notes, calls, deal actions (rating, sample, help, store), storefront, compare, Goods (lists + confirming records), icon and splash. Tested on the Android emulator (360 dp, Tamil and English) and by an automated screen sweep in CI. Not done: Goods recording on the phone, release signing.
 
 **Next steps, in order:**
 1. **Feature development** (priority 1): new work starts here. Read §1–§3, §12 and `docs/DESIGN_SYSTEM.md` before changing UI; every new string needs en/ta/hi inline and the other seven in the overlay files.
@@ -237,7 +237,10 @@ All ten languages (ta, hi, en, te, kn, ml, bn, or, mr, gu) are full app language
 
 **Enable calling (owner, once):** console.nexconn.ai → your app (the same environment as the App Key in `server/.env`, development or production) → **Audio/Video Calling** (Call) → enable the service (accept the plan / add a payment card if the console asks; free minutes apply). It can take up to 15 minutes to take effect; then clear the site's local storage (or use a fresh browser profile) and reload, because the SDK caches the old "service off" navigation data. Test: two browsers, Amit and Lakshmi in the same deal, tap the phone icon.
 
-## 14. Mobile app (Flutter) — priority 2, in progress
+## 14. Mobile app (Flutter)
+
+**2 Dec 2026, autonomous session (PRs #2–#13, all merged to `main`):** translation script check (#2), CI on every PR (#3), mobile deal actions (#4), moderation (#7), voice notes (#6), storefront (#8), compare (#9), icon + splash (#10), web Goods confirm fix (#11), Goods tab (#12), screen sweep + usability fixes (#13). Features, limitations and how to test: `mobile/README.md`; test layers: `docs/TESTING.md`.
+
 
 Full developer guide: `mobile/README.md` (run, build, SDK call table, machine notes).
 

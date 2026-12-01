@@ -12,7 +12,8 @@ pull request (`.github/workflows/ci.yml`).
 | Translations | `npm run i18n:check -- all` | every key in all 10 languages, placeholders |
 | Web build | `npm run build` | production bundle |
 | Flutter analyze | `cd mobile && flutter analyze` | Dart lints |
-| Flutter tests | `cd mobile && flutter test` | i18n files, card parsing, widgets, call line text |
+| Flutter tests | `cd mobile && flutter test` | i18n files, card parsing, widgets, moderation list parity, Goods rules, GET retry |
+| Flutter screen sweep | part of `flutter test` (`test/screen_sweep_test.dart`) | 10 screens × en/ta × text 1.0/1.3 on 360 × 640: no overflow, tap targets ≥ 44, labelled |
 
 ## 2. Live checks on a developer machine (dev database, real Nexconn)
 
