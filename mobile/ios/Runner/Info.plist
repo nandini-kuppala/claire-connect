@@ -70,5 +70,7 @@
 	<string>CLAIRE Connect uses the microphone for voice and video calls with your trade partners.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>CLAIRE Connect uses the camera for video calls with your trade partners.</string>
+	<key>UIStatusBarHidden</key>
+	<false/>
 </dict>
 </plist>
