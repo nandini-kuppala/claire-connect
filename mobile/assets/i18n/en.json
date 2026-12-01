@@ -64,7 +64,16 @@
     "garment.innerwear": "Innerwear",
     "garment.kids": "Kids wear",
     "fabric.knit": "Knitted fabric",
-    "service.stitching": "Stitching job work"
+    "service.stitching": "Stitching job work",
+    "garment.polo": "Polo T-shirts",
+    "garment.shorts": "Shorts",
+    "garment.vest": "Vests",
+    "garment.nightwear": "Nightwear",
+    "garment.leggings": "Leggings",
+    "garment.hoodie": "Sweatshirts",
+    "yarn.cotton": "Yarn",
+    "service.printing": "Printing",
+    "service.dyeing": "Dyeing"
   },
   "agent": {
     "title": "Trade Desk works on the web",
@@ -250,7 +259,8 @@
     "send_request": "Send request",
     "sample_sent": "Sample request sent",
     "help_sent": "Trade Desk has been told. Someone who speaks your language will join this chat soon.",
-    "more_options": "More options"
+    "more_options": "More options",
+    "view_store": "View storefront"
   },
   "offer": {
     "offer_received": "Offer received",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "Not delivered. This message has words that aren't allowed in CLAIRE chats.",
     "masked": "Some words were hidden by chat moderation."
+  },
+  "storefront": {
+    "replies_in": "Replies in ~{n} min",
+    "ratings_n": "({n})",
+    "gst": "GST verified",
+    "mfr": "Manufacturer",
+    "visited": "Unit visited",
+    "about": "About",
+    "more": "More",
+    "less": "Less",
+    "products": "Products",
+    "reviews": "Reviews",
+    "no_products": "No products yet",
+    "moq": "Min {n}",
+    "ready": "{n} ready",
+    "made_to_order": "Made to order",
+    "per": "/{u}",
+    "pc": "pc",
+    "kg": "kg",
+    "dozen": "dozen",
+    "chat_seller": "Chat with seller",
+    "open_chat": "Open chat",
+    "enquire": "Ask about this product",
+    "category": "Category",
+    "sizes": "Sizes",
+    "dispatch": "Dispatch",
+    "n_days": "in {n} days",
+    "capacity_day": "Capacity / day",
+    "trust_title": "Trust score",
+    "trust_new": "New on CLAIRE. The score grows with every order.",
+    "buyer": "Buyer",
+    "retry": "Try again"
   }
 }

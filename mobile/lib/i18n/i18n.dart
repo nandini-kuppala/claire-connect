@@ -84,6 +84,12 @@ class I18nScope extends InheritedNotifier<I18n> {
 
 extension I18nContext on BuildContext {
   String t(String key, [Map<String, Object?>? vars]) => I18n.of(this).t(key, vars);
+
+  /// Category name (garment.tshirt → "T-shirts" in the reader's language); unknown ids stay as they are.
+  String category(String id) {
+    final v = t('category.$id');
+    return v == 'category.$id' ? id : v;
+  }
   I18n get i18n => I18n.of(this);
 
   /// Trust badge label from the server, in the user's language when we know it.

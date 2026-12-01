@@ -59,12 +59,21 @@
     "done": "CLAIRE Connect തുടങ്ങുക"
   },
   "category": {
-    "garment.tshirt": "ടി-ഷർട്ടുകൾ",
+    "garment.tshirt": "ടി-ഷർട്ട്",
     "garment.trackpants": "ട്രാക്ക് പാന്റ്സ്",
     "garment.innerwear": "ഇന്നർവെയർ",
     "garment.kids": "കുട്ടികളുടെ വസ്ത്രം",
-    "fabric.knit": "നിറ്റഡ് തുണി",
-    "service.stitching": "തയ്യൽ ജോബ് വർക്ക്"
+    "fabric.knit": "നിറ്റ് തുണി",
+    "service.stitching": "തയ്യൽ ജോബ് വർക്ക്",
+    "garment.polo": "പോളോ ടി-ഷർട്ട്",
+    "garment.shorts": "ഷോർട്ട്സ്",
+    "garment.vest": "ബനിയൻ",
+    "garment.nightwear": "നൈറ്റ്‌വെയർ",
+    "garment.leggings": "ലെഗ്ഗിൻസ്",
+    "garment.hoodie": "സ്വെറ്റ്ഷർട്ട്",
+    "yarn.cotton": "നൂൽ",
+    "service.printing": "പ്രിന്റിങ്",
+    "service.dyeing": "ഡൈയിങ്"
   },
   "agent": {
     "title": "ട്രേഡ് ഡെസ്ക് വെബിൽ പ്രവർത്തിക്കുന്നു",
@@ -250,7 +259,8 @@
     "send_request": "അഭ്യർത്ഥന അയയ്ക്കുക",
     "sample_sent": "സാമ്പിൾ അഭ്യർത്ഥന അയച്ചു",
     "help_sent": "ട്രേഡ് ഡെസ്കിനെ അറിയിച്ചു. നിങ്ങളുടെ ഭാഷ സംസാരിക്കുന്ന ഒരാൾ ഉടൻ ഈ ചാറ്റിൽ ചേരും.",
-    "more_options": "കൂടുതൽ ഓപ്ഷനുകൾ"
+    "more_options": "കൂടുതൽ ഓപ്ഷനുകൾ",
+    "view_store": "കട കാണുക"
   },
   "offer": {
     "offer_received": "ഓഫർ ലഭിച്ചു",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "അയച്ചിട്ടില്ല. CLAIRE ചാറ്റുകളിൽ അനുവദനീയമല്ലാത്ത വാക്കുകൾ ഈ സന്ദേശത്തിലുണ്ട്.",
     "masked": "ചാറ്റ് മോഡറേഷൻ ചില വാക്കുകൾ മറച്ചു."
+  },
+  "storefront": {
+    "replies_in": "~{n} മിനിറ്റിൽ മറുപടി",
+    "ratings_n": "({n})",
+    "gst": "GST ഉറപ്പാക്കിയത്",
+    "mfr": "നിർമ്മാതാവ്",
+    "visited": "യൂണിറ്റ് സന്ദർശിച്ചു",
+    "about": "വിവരങ്ങൾ",
+    "more": "കൂടുതൽ",
+    "less": "കുറച്ച്",
+    "products": "ഉൽപ്പന്നങ്ങൾ",
+    "reviews": "റിവ്യൂകൾ",
+    "no_products": "ഇതുവരെ ഉൽപ്പന്നങ്ങളില്ല",
+    "moq": "കുറഞ്ഞത് {n}",
+    "ready": "{n} തയ്യാർ",
+    "made_to_order": "ഓർഡർ അനുസരിച്ച് നിർമ്മിക്കും",
+    "per": "/{u}",
+    "pc": "പീസ്",
+    "kg": "കിലോ",
+    "dozen": "ഡസൻ",
+    "chat_seller": "വിൽപ്പനക്കാരനുമായി ചാറ്റ്",
+    "open_chat": "ചാറ്റ് തുറക്കുക",
+    "enquire": "ഈ ഉൽപ്പന്നത്തെക്കുറിച്ച് ചോദിക്കുക",
+    "category": "വിഭാഗം",
+    "sizes": "സൈസുകൾ",
+    "dispatch": "ഡിസ്പാച്ച്",
+    "n_days": "{n} ദിവസത്തിൽ",
+    "capacity_day": "ശേഷി / ദിവസം",
+    "trust_title": "ട്രസ്റ്റ് സ്കോർ",
+    "trust_new": "CLAIRE-ൽ പുതിയതാണ്. ഓരോ ഓർഡറിലും സ്കോർ കൂടും.",
+    "buyer": "വാങ്ങുന്നയാൾ",
+    "retry": "വീണ്ടും ശ്രമിക്കുക"
   }
 }

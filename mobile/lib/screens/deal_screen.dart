@@ -21,6 +21,7 @@ import '../widgets/chat_view.dart';
 import '../widgets/ui.dart';
 import 'deal_sheets.dart';
 import 'nav.dart';
+import 'storefront_screen.dart';
 
 class DealScreen extends StatefulWidget {
   const DealScreen({super.key, required this.conversationId});
@@ -283,6 +284,7 @@ class _DealScreenState extends State<DealScreen> {
       tooltip: context.t('deal.more_options'),
       icon: const Icon(Icons.more_vert_rounded, color: AppColors.ink2),
       onSelected: (id) async {
+        if (id == 'store') return openStorefront(context, asStr(asMap(d['counterpart'])['id']));
         final messenger = ScaffoldMessenger.of(context);
         final sentText = context.t(id == 'sample' ? 'deal.sample_sent' : 'deal.help_sent');
         final sent = id == 'sample'
@@ -293,6 +295,8 @@ class _DealScreenState extends State<DealScreen> {
         _scheduleRefetch();
       },
       itemBuilder: (context) => [
+        if (kind != 'support' && asStrOrNull(asMap(d['counterpart'])['id']) != null)
+          PopupMenuItem(value: 'store', child: ListTile(leading: const Icon(Icons.storefront_outlined), title: Text(context.t('deal.view_store')), contentPadding: EdgeInsets.zero)),
         if (kind != 'support' && kind != 'goods')
           PopupMenuItem(value: 'sample', child: ListTile(leading: const Icon(Icons.inventory_2_outlined), title: Text(context.t('deal.request_sample')), contentPadding: EdgeInsets.zero)),
         PopupMenuItem(

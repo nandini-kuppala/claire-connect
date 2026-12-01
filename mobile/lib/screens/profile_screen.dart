@@ -91,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Surface(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        _ScoreRing(score: score),
+                        ScoreRing(score: score),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -150,28 +150,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
     );
   }
-}
-
-class _ScoreRing extends StatelessWidget {
-  const _ScoreRing({required this.score});
-  final int score;
-  @override
-  Widget build(BuildContext context) => SizedBox(
-        width: 76,
-        height: 76,
-        child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(
-            child: CircularProgressIndicator(
-              value: (score / 100).clamp(0, 1).toDouble(),
-              strokeWidth: 8,
-              strokeCap: StrokeCap.round,
-              backgroundColor: AppColors.sunken,
-              color: score >= 80 ? AppColors.success : score >= 60 ? AppColors.accent : AppColors.meta,
-            ),
-          ),
-          Text('$score', style: AppFonts.money(size: 24)),
-        ]),
-      );
 }
 
 class _Bar extends StatelessWidget {
