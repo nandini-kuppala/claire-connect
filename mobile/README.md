@@ -93,31 +93,48 @@ lib/
 
 ```bash
 flutter analyze
-flutter test                                                          # offline unit and widget tests
+flutter test                                                          # offline: unit, widget and screen-sweep tests
 flutter test integration_test/live_smoke_test.dart -d <simulator>     # live: login → Nexconn connect → screens
 flutter test test_render/screens_render_test.dart --update-goldens    # live, offscreen screenshots
 ```
+
+`test/screen_sweep_test.dart` renders ten screens with recorded API data (`test/fixtures/api.json`) on a
+360 × 640 phone in English and Tamil at text 1.0 and 1.3, with real fonts, and fails on any layout overflow,
+tap target under 44 × 44 or unlabelled tap target. Refresh the fixtures from the dev server when the API changes.
 
 `test_render/` signs in as Amit and renders the real screens offscreen for all 10 languages. It writes
 PNGs to `screenshots/render/`. It uses macOS system fonts for Indic scripts and a read-only HTTP client:
 nothing is written to the shared demo account, and the language switch stays on the device. Native
 Nexconn calls are not available in that run, so the chat cards are drawn from sample payloads.
 
+## Features (2 Dec 2026)
+
+- **Chats**: Claire (cards, chips), deal chats (offers, orders, Claire's private tips, translation with Show
+  original / Retry), CLAIRE Updates. Moderation: a blocked word never leaves the phone ("Not delivered"), a mask
+  word is sent as `***` (`lib/chat/moderation.dart`, kept identical to `shared/moderation.ts` by a test).
+- **Voice notes**: record in the composer (mic when the box is empty), upload + transcription at
+  `/api/voice/stt`, `CC:Voice` with transcript; play / pause in the bubble.
+- **Calls**: voice and video through the web call layer (see Calls).
+- **Deal actions**: rating card after an order closes, request a sample, report a problem / Trade Desk,
+  view the seller's store.
+- **Storefront** and **Compare** (side by side, best value per row).
+- **Goods** (for businesses with the supply-chain feature): out with others, coming in (confirm records),
+  in my unit.
+- App icon and splash (`tool/gen_icons.sh`, `tool/flutter_native_splash.yaml`).
+
 ## Known limitations
 
-- Voice notes are not recorded in the app. A `CC:Voice` message shows its transcript only.
-- Not ported from the web app: rating, sample request and support sheets, the storefront and compare
-  screens, voice onboarding and the Trade Desk console.
+- Goods: recording new work (send for work, got back, buy / sell, adjust) and disputes stay on the web app;
+  the phone shows the lists and confirms records.
 - Claire's replies, listing titles and the results recommendation note come from the server, in the
   server's language and wording.
-- There is no custom app icon yet.
 - Translation uses only the server (`POST /api/translate`, 15 s limit). The web app also runs Nexconn
   `translateTexts` as a backup; the Flutter plugin's `translateTexts` has no per-call target language and no
-  request ids in its results, so it is not wired here. An unchanged answer counts as "Couldn't translate · Retry".
-- Goods (supply-chain) conversations open as plain chats; Goods cards show a fallback line.
-- Moderation notices from the web app are not ported.
-- Calls ring only while the app is open (no push notifications), and use the web call screen (see Calls).
-- The sign-in screen doesn't scroll the Send OTP button above the keyboard (the keyboard's done key submits).
+  request ids in its results, so it is not wired here. An unchanged answer for an Indic-script message counts as
+  "Couldn't translate · Retry"; Latin text that comes back unchanged is shown as is.
+- Calls ring only while the app is open (no push notifications).
+- Not ported: voice onboarding, the Trade Desk console.
+- No signed release build yet (needs a keystore and Apple signing).
 
 ## Calls
 
