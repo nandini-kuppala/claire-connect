@@ -60,11 +60,20 @@
   },
   "category": {
     "garment.tshirt": "ଟି-ସାର୍ଟ",
-    "garment.trackpants": "ଟ୍ରାକ୍ ପ୍ୟାଣ୍ଟ",
-    "garment.innerwear": "ଇନରୱେୟାର",
+    "garment.trackpants": "ଟ୍ରାକ ପ୍ୟାଣ୍ଟ",
+    "garment.innerwear": "ଇନରୱେର",
     "garment.kids": "ପିଲାଙ୍କ ପୋଷାକ",
-    "fabric.knit": "ନିଟେଡ୍ କପଡ଼ା",
-    "service.stitching": "ସିଲେଇ ଜବ୍ ୱାର୍କ"
+    "fabric.knit": "ନିଟ କପଡ଼ା",
+    "service.stitching": "ସିଲେଇ ଜବ ୱାର୍କ",
+    "garment.polo": "ପୋଲୋ ଟି-ସାର୍ଟ",
+    "garment.shorts": "ସର୍ଟସ",
+    "garment.vest": "ଗଞ୍ଜି",
+    "garment.nightwear": "ରାତି ପୋଷାକ",
+    "garment.leggings": "ଲେଗିଂସ",
+    "garment.hoodie": "ସ୍ୱେଟସାର୍ଟ",
+    "yarn.cotton": "ସୂତା",
+    "service.printing": "ପ୍ରିଣ୍ଟିଂ",
+    "service.dyeing": "ରଙ୍ଗେଇ"
   },
   "agent": {
     "title": "ଟ୍ରେଡ୍ ଡେସ୍କ ୱେବରେ ଚାଲେ",
@@ -250,7 +259,8 @@
     "send_request": "ଅନୁରୋଧ ପଠାନ୍ତୁ",
     "sample_sent": "ସାମ୍ପଲ ଅନୁରୋଧ ପଠାଗଲା",
     "help_sent": "ଟ୍ରେଡ ଡେସ୍କକୁ ଜଣାଯାଇଛି। ଆପଣଙ୍କ ଭାଷା କହୁଥିବା ଜଣେ ଶୀଘ୍ର ଏହି ଚାଟରେ ଯୋଗ ଦେବେ।",
-    "more_options": "ଅଧିକ ବିକଳ୍ପ"
+    "more_options": "ଅଧିକ ବିକଳ୍ପ",
+    "view_store": "ଦୋକାନ ଦେଖନ୍ତୁ"
   },
   "offer": {
     "offer_received": "ଅଫର୍ ଆସିଛି",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "ପଠାଯାଇନାହିଁ। ଏହି ବାର୍ତ୍ତାରେ CLAIRE ଚାଟ୍‌ରେ ଅନୁମତି ନଥିବା ଶବ୍ଦ ଅଛି।",
     "masked": "ଚାଟ୍ ମଡେରେସନ୍ କିଛି ଶବ୍ଦ ଲୁଚାଇଦେଲା।"
+  },
+  "storefront": {
+    "replies_in": "~{n} ମିନିଟରେ ଉତ୍ତର",
+    "ratings_n": "({n})",
+    "gst": "GST ଯାଞ୍ଚ ହୋଇଛି",
+    "mfr": "ନିର୍ମାତା",
+    "visited": "ୟୁନିଟ ଦେଖାଯାଇଛି",
+    "about": "ବିଷୟରେ",
+    "more": "ଅଧିକ",
+    "less": "କମ",
+    "products": "ପ୍ରଡକ୍ଟ",
+    "reviews": "ରିଭ୍ୟୁ",
+    "no_products": "ଏଯାଏଁ ପ୍ରଡକ୍ଟ ନାହିଁ",
+    "moq": "ସର୍ବନିମ୍ନ {n}",
+    "ready": "{n} ତିଆରି",
+    "made_to_order": "ଅର୍ଡର ଅନୁସାରେ ତିଆରି",
+    "per": "/{u}",
+    "pc": "ପିସ",
+    "kg": "କିଲୋ",
+    "dozen": "ଡଜନ",
+    "chat_seller": "ବିକ୍ରେତାଙ୍କ ସହ ଚାଟ",
+    "open_chat": "ଚାଟ ଖୋଲନ୍ତୁ",
+    "enquire": "ଏହି ପ୍ରଡକ୍ଟ ବିଷୟରେ ପଚାରନ୍ତୁ",
+    "category": "ପ୍ରକାର",
+    "sizes": "ସାଇଜ",
+    "dispatch": "ପଠାଣ",
+    "n_days": "{n} ଦିନରେ",
+    "capacity_day": "କ୍ଷମତା / ଦିନ",
+    "trust_title": "ଭରସା ସ୍କୋର",
+    "trust_new": "CLAIREରେ ନୂଆ। ପ୍ରତି ଅର୍ଡରରେ ସ୍କୋର ବଢ଼ିବ।",
+    "buyer": "କିଣାଳି",
+    "retry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
   }
 }

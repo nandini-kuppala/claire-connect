@@ -62,9 +62,18 @@
     "garment.tshirt": "ટી-શર્ટ",
     "garment.trackpants": "ટ્રેક પેન્ટ",
     "garment.innerwear": "ઇનરવેર",
-    "garment.kids": "બાળકોના કપડાં",
-    "fabric.knit": "નિટેડ કાપડ",
-    "service.stitching": "સિલાઈ જોબ વર્ક"
+    "garment.kids": "બાળકોનાં કપડાં",
+    "fabric.knit": "નીટ કાપડ",
+    "service.stitching": "સિલાઈ જોબ વર્ક",
+    "garment.polo": "પોલો ટી-શર્ટ",
+    "garment.shorts": "શોર્ટ્સ",
+    "garment.vest": "ગંજી",
+    "garment.nightwear": "નાઇટવેર",
+    "garment.leggings": "લેગિંગ્સ",
+    "garment.hoodie": "સ્વેટશર્ટ",
+    "yarn.cotton": "યાર્ન",
+    "service.printing": "પ્રિન્ટિંગ",
+    "service.dyeing": "ડાઇંગ"
   },
   "agent": {
     "title": "ટ્રેડ ડેસ્ક વેબ પર ચાલે છે",
@@ -250,7 +259,8 @@
     "send_request": "વિનંતી મોકલો",
     "sample_sent": "સેમ્પલની વિનંતી મોકલી",
     "help_sent": "ટ્રેડ ડેસ્કને જાણ કરી દીધી છે. તમારી ભાષા બોલતી વ્યક્તિ જલ્દી આ ચેટમાં જોડાશે.",
-    "more_options": "વધુ વિકલ્પ"
+    "more_options": "વધુ વિકલ્પ",
+    "view_store": "દુકાન જુઓ"
   },
   "offer": {
     "offer_received": "ઓફર આવી",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "મોકલાયો નથી. આ સંદેશમાં CLAIRE ચેટમાં મંજૂર ન હોય તેવા શબ્દો છે.",
     "masked": "ચેટ મોડરેશને કેટલાક શબ્દો છુપાવ્યા."
+  },
+  "storefront": {
+    "replies_in": "~{n} મિનિટમાં જવાબ",
+    "ratings_n": "({n})",
+    "gst": "GST ચકાસાયેલ",
+    "mfr": "ઉત્પાદક",
+    "visited": "યુનિટ વિઝિટ થયેલ",
+    "about": "માહિતી",
+    "more": "વધુ",
+    "less": "ઓછું",
+    "products": "પ્રોડક્ટ",
+    "reviews": "રિવ્યૂ",
+    "no_products": "હજી કોઈ પ્રોડક્ટ નથી",
+    "moq": "ઓછામાં ઓછા {n}",
+    "ready": "{n} તૈયાર",
+    "made_to_order": "ઓર્ડર પર બને",
+    "per": "/{u}",
+    "pc": "નંગ",
+    "kg": "કિલો",
+    "dozen": "ડઝન",
+    "chat_seller": "વેચનાર સાથે ચેટ",
+    "open_chat": "ચેટ ખોલો",
+    "enquire": "આ પ્રોડક્ટ વિશે પૂછો",
+    "category": "કેટેગરી",
+    "sizes": "સાઇઝ",
+    "dispatch": "ડિસ્પેચ",
+    "n_days": "{n} દિવસમાં",
+    "capacity_day": "ક્ષમતા / દિવસ",
+    "trust_title": "ટ્રસ્ટ સ્કોર",
+    "trust_new": "CLAIRE પર નવા. દરેક ઓર્ડર સાથે સ્કોર વધે છે.",
+    "buyer": "ખરીદનાર",
+    "retry": "ફરી પ્રયાસ કરો"
   }
 }

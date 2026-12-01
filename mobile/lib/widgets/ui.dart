@@ -137,16 +137,20 @@ enum Tone { neutral, primary, success, warning, danger, clay, accent }
     };
 
 class StatusPill extends StatelessWidget {
-  const StatusPill({super.key, required this.label, this.tone = Tone.neutral});
+  const StatusPill({super.key, required this.label, this.tone = Tone.neutral, this.icon});
   final String label;
   final Tone tone;
+  final IconData? icon;
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = toneColors(tone);
+    final text = Text(label, style: AppFonts.body(size: 12.5, weight: FontWeight.w700, color: fg, height: 1.35));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: bg, borderRadius: AppRadius.all(AppRadius.pill)),
-      child: Text(label, style: AppFonts.body(size: 12.5, weight: FontWeight.w700, color: fg, height: 1.35)),
+      child: icon == null
+          ? text
+          : Row(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 14, color: fg), const SizedBox(width: 4), Flexible(child: text)]),
     );
   }
 }
@@ -328,5 +332,29 @@ class LanguagePill extends StatelessWidget {
             ]),
           ),
         ),
+      );
+}
+
+/// Trust score as a ring (green from 80, amber from 60).
+class ScoreRing extends StatelessWidget {
+  const ScoreRing({super.key, required this.score, this.size = 76});
+  final double size;
+  final int score;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: size,
+        height: size,
+        child: Stack(alignment: Alignment.center, children: [
+          SizedBox.expand(
+            child: CircularProgressIndicator(
+              value: (score / 100).clamp(0, 1).toDouble(),
+              strokeWidth: size / 9.5,
+              strokeCap: StrokeCap.round,
+              backgroundColor: AppColors.sunken,
+              color: score >= 80 ? AppColors.success : score >= 60 ? AppColors.accent : AppColors.meta,
+            ),
+          ),
+          Text('$score', style: AppFonts.money(size: size * 0.32)),
+        ]),
       );
 }

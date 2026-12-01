@@ -59,12 +59,21 @@
     "done": "CLAIRE Connect ಶುರು ಮಾಡಿ"
   },
   "category": {
-    "garment.tshirt": "ಟಿ-ಶರ್ಟ್‌ಗಳು",
+    "garment.tshirt": "ಟಿ-ಶರ್ಟ್",
     "garment.trackpants": "ಟ್ರ್ಯಾಕ್ ಪ್ಯಾಂಟ್",
-    "garment.innerwear": "ಒಳಉಡುಪು",
+    "garment.innerwear": "ಒಳ ಉಡುಪು",
     "garment.kids": "ಮಕ್ಕಳ ಬಟ್ಟೆ",
-    "fabric.knit": "ನಿಟ್ಟೆಡ್ ಬಟ್ಟೆ",
-    "service.stitching": "ಹೊಲಿಗೆ ಜಾಬ್ ವರ್ಕ್"
+    "fabric.knit": "ನಿಟ್ ಬಟ್ಟೆ",
+    "service.stitching": "ಹೊಲಿಗೆ ಜಾಬ್ ವರ್ಕ್",
+    "garment.polo": "ಪೋಲೋ ಟಿ-ಶರ್ಟ್",
+    "garment.shorts": "ಶಾರ್ಟ್ಸ್",
+    "garment.vest": "ಬನಿಯನ್",
+    "garment.nightwear": "ನೈಟ್‌ವೇರ್",
+    "garment.leggings": "ಲೆಗ್ಗಿಂಗ್ಸ್",
+    "garment.hoodie": "ಸ್ವೆಟ್‌ಶರ್ಟ್",
+    "yarn.cotton": "ನೂಲು",
+    "service.printing": "ಪ್ರಿಂಟಿಂಗ್",
+    "service.dyeing": "ಡೈಯಿಂಗ್"
   },
   "agent": {
     "title": "ಟ್ರೇಡ್ ಡೆಸ್ಕ್ ವೆಬ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
@@ -250,7 +259,8 @@
     "send_request": "ವಿನಂತಿ ಕಳುಹಿಸಿ",
     "sample_sent": "ಸ್ಯಾಂಪಲ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
     "help_sent": "ಟ್ರೇಡ್ ಡೆಸ್ಕ್‌ಗೆ ತಿಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಭಾಷೆ ಮಾತನಾಡುವವರು ಶೀಘ್ರದಲ್ಲೇ ಈ ಚಾಟ್‌ಗೆ ಬರುತ್ತಾರೆ.",
-    "more_options": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"
+    "more_options": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
+    "view_store": "ಅಂಗಡಿ ನೋಡಿ"
   },
   "offer": {
     "offer_received": "ಆಫರ್ ಬಂದಿದೆ",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಈ ಸಂದೇಶದಲ್ಲಿ CLAIRE ಚಾಟ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಯಿಲ್ಲದ ಪದಗಳಿವೆ.",
     "masked": "ಚಾಟ್ ಮಾಡರೇಶನ್ ಕೆಲವು ಪದಗಳನ್ನು ಮರೆಮಾಡಿದೆ."
+  },
+  "storefront": {
+    "replies_in": "~{n} ನಿಮಿಷದಲ್ಲಿ ಉತ್ತರ",
+    "ratings_n": "({n})",
+    "gst": "GST ಪರಿಶೀಲಿತ",
+    "mfr": "ತಯಾರಕರು",
+    "visited": "ಯೂನಿಟ್ ಭೇಟಿ ಆಗಿದೆ",
+    "about": "ವಿವರ",
+    "more": "ಇನ್ನಷ್ಟು",
+    "less": "ಕಡಿಮೆ",
+    "products": "ಉತ್ಪನ್ನಗಳು",
+    "reviews": "ರಿವ್ಯೂಗಳು",
+    "no_products": "ಇನ್ನೂ ಉತ್ಪನ್ನಗಳಿಲ್ಲ",
+    "moq": "ಕನಿಷ್ಠ {n}",
+    "ready": "{n} ರೆಡಿ",
+    "made_to_order": "ಆರ್ಡರ್ ಮೇಲೆ ತಯಾರಿ",
+    "per": "/{u}",
+    "pc": "ಪೀಸ್",
+    "kg": "ಕೆಜಿ",
+    "dozen": "ಡಜನ್",
+    "chat_seller": "ಮಾರಾಟಗಾರರ ಜೊತೆ ಚಾಟ್",
+    "open_chat": "ಚಾಟ್ ತೆರೆಯಿರಿ",
+    "enquire": "ಈ ಉತ್ಪನ್ನದ ಬಗ್ಗೆ ಕೇಳಿ",
+    "category": "ವರ್ಗ",
+    "sizes": "ಸೈಜ್‌ಗಳು",
+    "dispatch": "ಡಿಸ್ಪ್ಯಾಚ್",
+    "n_days": "{n} ದಿನಗಳಲ್ಲಿ",
+    "capacity_day": "ಸಾಮರ್ಥ್ಯ / ದಿನ",
+    "trust_title": "ನಂಬಿಕೆ ಸ್ಕೋರ್",
+    "trust_new": "CLAIRE ನಲ್ಲಿ ಹೊಸಬರು. ಪ್ರತಿ ಆರ್ಡರ್‌ನಿಂದ ಸ್ಕೋರ್ ಬೆಳೆಯುತ್ತದೆ.",
+    "buyer": "ಖರೀದಿದಾರ",
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
   }
 }

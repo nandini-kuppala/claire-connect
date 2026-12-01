@@ -63,8 +63,17 @@
     "garment.trackpants": "ট্র্যাক প্যান্ট",
     "garment.innerwear": "ইনারওয়্যার",
     "garment.kids": "বাচ্চাদের পোশাক",
-    "fabric.knit": "নিটেড কাপড়",
-    "service.stitching": "সেলাই জব ওয়ার্ক"
+    "fabric.knit": "নিট কাপড়",
+    "service.stitching": "সেলাই জব ওয়ার্ক",
+    "garment.polo": "পোলো টি-শার্ট",
+    "garment.shorts": "শর্টস",
+    "garment.vest": "স্যান্ডো গেঞ্জি",
+    "garment.nightwear": "নাইটওয়্যার",
+    "garment.leggings": "লেগিংস",
+    "garment.hoodie": "সোয়েটশার্ট",
+    "yarn.cotton": "সুতো",
+    "service.printing": "প্রিন্টিং",
+    "service.dyeing": "রং করা (ডাইং)"
   },
   "agent": {
     "title": "ট্রেড ডেস্ক ওয়েবে চলে",
@@ -250,7 +259,8 @@
     "send_request": "অনুরোধ পাঠান",
     "sample_sent": "স্যাম্পেলের অনুরোধ গেছে",
     "help_sent": "ট্রেড ডেস্ককে জানানো হয়েছে। আপনার ভাষায় কথা বলেন এমন কেউ শিগগিরই এই চ্যাটে আসবেন।",
-    "more_options": "আরও অপশন"
+    "more_options": "আরও অপশন",
+    "view_store": "দোকান দেখুন"
   },
   "offer": {
     "offer_received": "অফার এসেছে",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "পাঠানো হয়নি। এই বার্তায় এমন শব্দ আছে যা CLAIRE চ্যাটে অনুমোদিত নয়।",
     "masked": "চ্যাট মডারেশন কিছু শব্দ লুকিয়ে দিয়েছে।"
+  },
+  "storefront": {
+    "replies_in": "~{n} মিনিটে উত্তর দেন",
+    "ratings_n": "({n})",
+    "gst": "GST যাচাই করা",
+    "mfr": "নির্মাতা",
+    "visited": "ইউনিট দেখা হয়েছে",
+    "about": "পরিচয়",
+    "more": "আরও",
+    "less": "কম",
+    "products": "পণ্য",
+    "reviews": "রিভিউ",
+    "no_products": "এখনও কোনো পণ্য নেই",
+    "moq": "কমপক্ষে {n}",
+    "ready": "{n} তৈরি",
+    "made_to_order": "অর্ডারে তৈরি",
+    "per": "/{u}",
+    "pc": "পিস",
+    "kg": "কেজি",
+    "dozen": "ডজন",
+    "chat_seller": "বিক্রেতার সাথে চ্যাট",
+    "open_chat": "চ্যাট খুলুন",
+    "enquire": "এই পণ্যের ব্যাপারে জানুন",
+    "category": "ক্যাটাগরি",
+    "sizes": "সাইজ",
+    "dispatch": "মাল পাঠানো",
+    "n_days": "{n} দিনে",
+    "capacity_day": "রোজের ক্ষমতা",
+    "trust_title": "ভরসা স্কোর",
+    "trust_new": "CLAIRE-এ নতুন। প্রতিটা অর্ডারে স্কোর বাড়বে।",
+    "buyer": "ক্রেতা",
+    "retry": "আবার চেষ্টা"
   }
 }

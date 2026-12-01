@@ -11,6 +11,7 @@ import '../theme/tokens.dart';
 import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 import 'nav.dart';
+import 'storefront_screen.dart';
 
 class ResultsScreen extends StatefulWidget {
   const ResultsScreen({super.key, required this.requirementId});
@@ -142,13 +143,17 @@ class _ResultsScreenState extends State<ResultsScreen> {
         Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            // Tap the supplier to see their storefront.
+            InkWell(
+              key: ValueKey('store:${l.businessId}'),
+              onTap: l.businessId.isEmpty ? null : () => openStorefront(context, l.businessId),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               GarmentThumb(shape: m.shape, size: 56),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                    Text(l.businessName, style: AppFonts.head(size: 16.5, weight: FontWeight.w600)),
+                    Text(l.businessName, style: AppFonts.head(size: 16.5, weight: FontWeight.w600).copyWith(decoration: TextDecoration.underline, decorationColor: AppColors.line)),
                     TrustPill(score: m.trust, compact: true),
                   ]),
                   if (l.listingTitle != null) Text(l.listingTitle!, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppFonts.body(size: 13, color: AppColors.meta)),
@@ -164,6 +169,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 ]),
               ),
             ]),
+            ),
             const SizedBox(height: 12),
             Text.rich(TextSpan(children: [
               TextSpan(text: inr(m.avgPrice), style: AppFonts.money(size: 24)),

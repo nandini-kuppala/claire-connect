@@ -64,7 +64,16 @@
     "garment.innerwear": "इनरवियर",
     "garment.kids": "बच्चों के कपड़े",
     "fabric.knit": "निटेड कपड़ा",
-    "service.stitching": "सिलाई जॉब वर्क"
+    "service.stitching": "सिलाई जॉब वर्क",
+    "garment.polo": "पोलो टी-शर्ट",
+    "garment.shorts": "शॉर्ट्स",
+    "garment.vest": "बनियान",
+    "garment.nightwear": "नाइटवियर",
+    "garment.leggings": "लेगिंग्स",
+    "garment.hoodie": "स्वेटशर्ट",
+    "yarn.cotton": "धागा / यार्न",
+    "service.printing": "प्रिंटिंग",
+    "service.dyeing": "रंगाई"
   },
   "agent": {
     "title": "ट्रेड डेस्क वेब पर चलता है",
@@ -250,7 +259,8 @@
     "send_request": "अनुरोध भेजें",
     "sample_sent": "सैंपल अनुरोध भेज दिया",
     "help_sent": "ट्रेड डेस्क को बता दिया है। आपकी भाषा बोलने वाला कोई जल्द इस चैट में जुड़ेगा।",
-    "more_options": "और विकल्प"
+    "more_options": "और विकल्प",
+    "view_store": "दुकान देखें"
   },
   "offer": {
     "offer_received": "ऑफ़र मिला",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "नहीं भेजा गया। इस संदेश में ऐसे शब्द हैं जिनकी CLAIRE चैट में अनुमति नहीं है।",
     "masked": "चैट मॉडरेशन ने कुछ शब्द छिपा दिए।"
+  },
+  "storefront": {
+    "replies_in": "~{n} मिनट में जवाब",
+    "ratings_n": "({n})",
+    "gst": "GST सत्यापित",
+    "mfr": "निर्माता",
+    "visited": "यूनिट देखी गई",
+    "about": "परिचय",
+    "more": "और",
+    "less": "कम",
+    "products": "प्रोडक्ट",
+    "reviews": "रिव्यू",
+    "no_products": "अभी कोई प्रोडक्ट नहीं",
+    "moq": "कम से कम {n}",
+    "ready": "{n} तैयार",
+    "made_to_order": "ऑर्डर पर बनेगा",
+    "per": "/{u}",
+    "pc": "पीस",
+    "kg": "किलो",
+    "dozen": "दर्जन",
+    "chat_seller": "विक्रेता से बात करें",
+    "open_chat": "चैट खोलें",
+    "enquire": "इस प्रोडक्ट के बारे में पूछें",
+    "category": "श्रेणी",
+    "sizes": "साइज़",
+    "dispatch": "डिस्पैच",
+    "n_days": "{n} दिन में",
+    "capacity_day": "रोज़ की क्षमता",
+    "trust_title": "भरोसा स्कोर",
+    "trust_new": "CLAIRE पर नए हैं। हर ऑर्डर के साथ स्कोर बढ़ेगा।",
+    "buyer": "खरीदार",
+    "retry": "फिर कोशिश करें"
   }
 }

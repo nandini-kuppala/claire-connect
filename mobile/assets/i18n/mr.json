@@ -62,9 +62,18 @@
     "garment.tshirt": "टी-शर्ट",
     "garment.trackpants": "ट्रॅक पँट",
     "garment.innerwear": "इनरवेअर",
-    "garment.kids": "मुलांचे कपडे",
-    "fabric.knit": "निटेड कापड",
-    "service.stitching": "शिलाई जॉब वर्क"
+    "garment.kids": "लहान मुलांचे कपडे",
+    "fabric.knit": "होजियरी कापड",
+    "service.stitching": "शिलाई जॉब वर्क",
+    "garment.polo": "पोलो टी-शर्ट",
+    "garment.shorts": "शॉर्ट्स",
+    "garment.vest": "बनियन",
+    "garment.nightwear": "नाइटवेअर",
+    "garment.leggings": "लेगिंग्ज",
+    "garment.hoodie": "स्वेटशर्ट",
+    "yarn.cotton": "सूत",
+    "service.printing": "प्रिंटिंग",
+    "service.dyeing": "रंगाई"
   },
   "agent": {
     "title": "ट्रेड डेस्क वेबवर चालतो",
@@ -250,7 +259,8 @@
     "send_request": "विनंती पाठवा",
     "sample_sent": "सॅम्पलची विनंती पाठवली",
     "help_sent": "Trade Desk ला कळवलं आहे. तुमची भाषा बोलणारी व्यक्ती लवकरच या चॅटमध्ये येईल.",
-    "more_options": "अधिक पर्याय"
+    "more_options": "अधिक पर्याय",
+    "view_store": "दुकान पाहा"
   },
   "offer": {
     "offer_received": "ऑफर आली",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "पाठवला नाही. या संदेशात CLAIRE चॅटमध्ये परवानगी नसलेले शब्द आहेत.",
     "masked": "चॅट मॉडरेशनने काही शब्द लपवले."
+  },
+  "storefront": {
+    "replies_in": "~{n} मिनिटांत उत्तर",
+    "ratings_n": "({n})",
+    "gst": "GST तपासलेले",
+    "mfr": "उत्पादक",
+    "visited": "युनिट पाहिलेले",
+    "about": "माहिती",
+    "more": "अधिक",
+    "less": "कमी",
+    "products": "माल",
+    "reviews": "अभिप्राय",
+    "no_products": "अजून माल नाही",
+    "moq": "किमान {n}",
+    "ready": "{n} तयार",
+    "made_to_order": "ऑर्डरप्रमाणे बनवून",
+    "per": "/{u}",
+    "pc": "नग",
+    "kg": "किलो",
+    "dozen": "डझन",
+    "chat_seller": "विक्रेत्याशी चॅट",
+    "open_chat": "चॅट उघडा",
+    "enquire": "या मालाबद्दल विचारा",
+    "category": "प्रकार",
+    "sizes": "साइज",
+    "dispatch": "डिस्पॅच",
+    "n_days": "{n} दिवसांत",
+    "capacity_day": "क्षमता / दिवस",
+    "trust_title": "विश्वास गुण",
+    "trust_new": "CLAIRE वर नवीन. प्रत्येक ऑर्डरसोबत गुण वाढतात.",
+    "buyer": "खरेदीदार",
+    "retry": "पुन्हा प्रयत्न करा"
   }
 }

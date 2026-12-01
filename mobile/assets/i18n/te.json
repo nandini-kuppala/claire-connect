@@ -62,9 +62,18 @@
     "garment.tshirt": "టీ-షర్టులు",
     "garment.trackpants": "ట్రాక్ ప్యాంట్లు",
     "garment.innerwear": "ఇన్నర్‌వేర్",
-    "garment.kids": "పిల్లల దుస్తులు",
-    "fabric.knit": "నిట్టెడ్ బట్ట",
-    "service.stitching": "కుట్టు జాబ్ వర్క్"
+    "garment.kids": "పిల్లల బట్టలు",
+    "fabric.knit": "నిట్ బట్ట",
+    "service.stitching": "కుట్టు జాబ్ వర్క్",
+    "garment.polo": "పోలో టీ-షర్టులు",
+    "garment.shorts": "షార్ట్స్",
+    "garment.vest": "బనియన్లు",
+    "garment.nightwear": "నైట్‌వేర్",
+    "garment.leggings": "లెగ్గింగ్స్",
+    "garment.hoodie": "స్వెట్‌షర్టులు",
+    "yarn.cotton": "నూలు",
+    "service.printing": "ప్రింటింగ్",
+    "service.dyeing": "అద్దకం"
   },
   "agent": {
     "title": "ట్రేడ్ డెస్క్ వెబ్‌లో పనిచేస్తుంది",
@@ -250,7 +259,8 @@
     "send_request": "రిక్వెస్ట్ పంపండి",
     "sample_sent": "శాంపిల్ రిక్వెస్ట్ పంపాం",
     "help_sent": "ట్రేడ్ డెస్క్‌కి తెలియజేశాం. మీ భాష మాట్లాడే వ్యక్తి త్వరలో ఈ చాట్‌లో చేరతారు.",
-    "more_options": "మరిన్ని ఆప్షన్లు"
+    "more_options": "మరిన్ని ఆప్షన్లు",
+    "view_store": "షాప్ చూడండి"
   },
   "offer": {
     "offer_received": "ఆఫర్ వచ్చింది",
@@ -367,5 +377,37 @@
   "moderation": {
     "blocked": "పంపబడలేదు. ఈ సందేశంలో CLAIRE చాట్‌లలో అనుమతి లేని పదాలు ఉన్నాయి.",
     "masked": "చాట్ మోడరేషన్ కొన్ని పదాలను దాచింది."
+  },
+  "storefront": {
+    "replies_in": "~{n} నిమిషాల్లో జవాబిస్తారు",
+    "ratings_n": "({n})",
+    "gst": "GST వెరిఫై అయింది",
+    "mfr": "తయారీదారు",
+    "visited": "యూనిట్ తనిఖీ అయింది",
+    "about": "గురించి",
+    "more": "మరిన్ని",
+    "less": "తక్కువ",
+    "products": "ఉత్పత్తులు",
+    "reviews": "రివ్యూలు",
+    "no_products": "ఇంకా ఉత్పత్తులు లేవు",
+    "moq": "కనీసం {n}",
+    "ready": "{n} సిద్ధం",
+    "made_to_order": "ఆర్డర్‌పై తయారీ",
+    "per": "/{u}",
+    "pc": "పీసు",
+    "kg": "కేజీ",
+    "dozen": "డజను",
+    "chat_seller": "అమ్మకందారుతో చాట్",
+    "open_chat": "చాట్ తెరవండి",
+    "enquire": "ఈ ఉత్పత్తి గురించి అడగండి",
+    "category": "కేటగిరీ",
+    "sizes": "సైజులు",
+    "dispatch": "డిస్పాచ్",
+    "n_days": "{n} రోజుల్లో",
+    "capacity_day": "రోజుకు సామర్థ్యం",
+    "trust_title": "నమ్మకం స్కోరు",
+    "trust_new": "CLAIREలో కొత్త. ప్రతి ఆర్డర్‌తో స్కోరు పెరుగుతుంది.",
+    "buyer": "కొనుగోలుదారు",
+    "retry": "మళ్లీ ప్రయత్నించండి"
   }
 }
