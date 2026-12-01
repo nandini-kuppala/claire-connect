@@ -5,7 +5,11 @@ import { z } from 'zod';
 import { col } from './db/index.js';
 
 // Nemotron is tried first. If the account's guardrail blocks it ("no endpoints"), it is skipped for
-// an hour and the next free model in the chain answers instead, so Claire never goes silent.
+// an hour and the next free model in the chain answers instead, so Claire never goes silent. A model whose
+// provider is overloaded (429 "Provider returned error") is skipped for 3 minutes.
+// Chain checked against OpenRouter's free list on 1 Dec 2026 (ling-3.2-flash and dots-3-note are no longer free).
+// With the current guardrail only ERNIE and the two Gemma 4 models answer; allowing free endpoints in the
+// OpenRouter privacy settings also opens Nemotron and Particle-1.
 const list = (env: string | undefined, defaults: string[]) =>
   [...new Set([...(env ? env.split(',').map((s) => s.trim()).filter(Boolean) : []), ...defaults])];
 
@@ -13,14 +17,15 @@ export const MODEL_CHAIN = {
   text: list(process.env.OPENROUTER_MODEL, [
     'nvidia/nemotron-3-ultra-550b-a55b:free', // primary (best quality); needs free endpoints allowed in OpenRouter privacy settings
     'baidu/ernie-5.5-flash-preview:free',
-    'inclusionai/ling-3.2-flash:free',
     'google/gemma-4-31b-it:free',
+    'google/gemma-4-26b-a4b-it:free',
+    'particle-ai/particle-1:free',
   ]),
   vision: list(process.env.OPENROUTER_VISION_MODEL, [
     'nvidia/nemotron-3.5-super-vl:free',
-    'inclusionai/ling-3.2-flash:free',
     'google/gemma-4-31b-it:free',
-    'dots-studio/dots-3-note-preview:free',
+    'google/gemma-4-26b-a4b-it:free',
+    'particle-ai/particle-1:free',
   ]),
 };
 
@@ -39,7 +44,13 @@ function usable(chain: string[]): string[] {
 }
 function markIfUnavailable(model: string, err: unknown) {
   const msg = (err as Error)?.message ?? '';
-  if (/OpenRouter 40[34]/.test(msg) && /endpoint|guardrail|data policy|not a valid model|No endpoints|agentic/i.test(msg)) {
+  // Overloaded upstream: skip this model for a few minutes so requests go straight to the next one.
+  if (/OpenRouter 429 upstream busy/.test(msg)) {
+    if ((unavailable.get(model) ?? 0) < Date.now()) console.warn(`[llm] ${model} is overloaded upstream — using the next model for 3 minutes`);
+    unavailable.set(model, Date.now() + 3 * 60_000);
+    return true;
+  }
+  if (/OpenRouter 40[34]/.test(msg) && /endpoint|guardrail|data policy|not a valid model|No endpoints|agentic|unavailable for free/i.test(msg)) {
     if (!unavailable.has(model) || (unavailable.get(model) ?? 0) < Date.now()) console.warn(`[llm] ${model} unavailable for this key — trying the next model`);
     unavailable.set(model, Date.now() + 60 * 60_000);
     return true;
@@ -122,6 +133,15 @@ async function post(body: object, attempt = 0): Promise<any> {
     const text = await res.text();
     let json: any = {};
     try { json = JSON.parse(text); } catch { json = { error: { message: text.slice(0, 200) } }; }
+    // The free model's own provider is overloaded ("Provider returned error", metadata.raw "...rate-limited
+    // upstream"). Waiting rarely helps (seen 1 Dec 2026: every retry 429'd for minutes while the next free model was
+    // fine), so retry once, then let the caller move on to the next model in the chain (markIfUnavailable).
+    const upstreamBusy = (res.status === 429 || json?.error?.code === 429) && /provider returned error|upstream/i.test(`${json?.error?.message ?? ''} ${JSON.stringify(json?.error?.metadata ?? '')}`);
+    if (upstreamBusy) {
+      if (attempt >= 1) throw new Error(`OpenRouter 429 upstream busy: ${json?.error?.message ?? 'rate limited'}`);
+      await sleep(1500 + Math.random() * 500);
+      return post(body, attempt + 1);
+    }
     if (res.status === 429 || res.status >= 500 || json?.error?.code === 429) {
       if (attempt >= 4) throw new Error(`OpenRouter ${res.status}: ${json?.error?.message ?? 'rate limited'}`);
       const retryAfter = Number(res.headers.get('retry-after')) * 1000;
