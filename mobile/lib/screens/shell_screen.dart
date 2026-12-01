@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
 import '../i18n/i18n.dart';
+import 'goods_screen.dart';
 import 'home_screen.dart';
 import 'inbox_screen.dart';
 import 'orders_screen.dart';
@@ -21,8 +22,11 @@ class ShellScreen extends StatefulWidget {
 const _appChannel = MethodChannel('ai.claireconnect/app');
 
 class _ShellScreenState extends State<ShellScreen> {
-  int _tab = 0;
-  final _visits = <int>{0};
+  String _tab = 'home';
+  final _visits = <String>{'home'};
+
+  /// Goods shows only for businesses that have it (GET /api/sc/home answers; others get 404).
+  bool _goods = false;
 
   @override
   void initState() {
@@ -41,21 +45,31 @@ class _ShellScreenState extends State<ShellScreen> {
     // Calls: the web call layer signs in with the same session token (call/call_bridge.dart).
     final token = services.session.token;
     if (token != null && mounted) services.calls.signIn(token);
+    try {
+      await services.api.get('/api/sc/home');
+      if (mounted) setState(() => _goods = true);
+    } catch (_) {/* no Goods for this business */}
   }
 
-  void _select(int i) => setState(() {
-        _tab = i;
-        _visits.add(i);
+  void _select(String id) => setState(() {
+        _tab = id;
+        _visits.add(id);
       });
+
+  /// The bottom bar, in order: (id, icon, selected icon, label, page).
+  List<(String, IconData, IconData, String, Widget Function())> _tabs(BuildContext context) => [
+        ('home', Icons.home_outlined, Icons.home_rounded, context.t('nav.home'), () => HomeScreen(onOpenChats: () => _select('chats'))),
+        ('chats', Icons.chat_bubble_outline_rounded, Icons.chat_bubble_rounded, context.t('nav.chats'), () => const InboxScreen()),
+        if (_goods) ('goods', Icons.local_shipping_outlined, Icons.local_shipping_rounded, context.t('goods.title'), () => const GoodsScreen()),
+        ('orders', Icons.inventory_2_outlined, Icons.inventory_2_rounded, context.t('nav.orders'), () => const OrdersScreen()),
+        ('profile', Icons.person_outline_rounded, Icons.person_rounded, context.t('nav.profile'), () => const ProfileScreen()),
+      ];
 
   @override
   Widget build(BuildContext context) {
-    final pages = <Widget>[
-      HomeScreen(onOpenChats: () => _select(1)),
-      _visits.contains(1) ? const InboxScreen() : const SizedBox.shrink(),
-      _visits.contains(2) ? const OrdersScreen() : const SizedBox.shrink(),
-      _visits.contains(3) ? const ProfileScreen() : const SizedBox.shrink(),
-    ];
+    final tabs = _tabs(context);
+    // Pages are built on first visit and then kept (IndexedStack).
+    final pages = [for (final t in tabs) _visits.contains(t.$1) ? t.$5() : const SizedBox.shrink()];
     // Back on a tab goes to Home, and on Home sends the app to the background instead of closing it, so the
     // Nexconn connection survives (see MainActivity.kt for why a closed activity breaks the chat engine).
     return PopScope(
@@ -63,26 +77,25 @@ class _ShellScreenState extends State<ShellScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         if (AppServices.of(context).calls.onScreen) return; // the call screen is on top
-        if (_tab != 0) return _select(0);
+        if (_tab != 'home') return _select('home');
         _appChannel.invokeMethod<void>('moveToBack').catchError((_) {});
       },
-      child: _scaffold(context, pages),
+      child: _scaffold(context, tabs, pages),
     );
   }
 
-  Widget _scaffold(BuildContext context, List<Widget> pages) {
+  Widget _scaffold(BuildContext context, List<(String, IconData, IconData, String, Widget Function())> tabs, List<Widget> pages) {
+    final index = tabs.indexWhere((t) => t.$1 == _tab).clamp(0, tabs.length - 1);
     return Scaffold(
-      body: IndexedStack(index: _tab, children: pages),
+      body: IndexedStack(index: index, children: pages),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFE7E9EC)))),
         child: NavigationBar(
-          selectedIndex: _tab,
-          onDestinationSelected: _select,
+          selectedIndex: index,
+          onDestinationSelected: (i) => _select(tabs[i].$1),
           destinations: [
-            NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: context.t('nav.home')),
-            NavigationDestination(icon: const Icon(Icons.chat_bubble_outline_rounded), selectedIcon: const Icon(Icons.chat_bubble_rounded), label: context.t('nav.chats')),
-            NavigationDestination(icon: const Icon(Icons.inventory_2_outlined), selectedIcon: const Icon(Icons.inventory_2_rounded), label: context.t('nav.orders')),
-            NavigationDestination(icon: const Icon(Icons.person_outline_rounded), selectedIcon: const Icon(Icons.person_rounded), label: context.t('nav.profile')),
+            for (final (id, icon, selected, label, _) in tabs)
+              NavigationDestination(key: ValueKey('tab-$id'), icon: Icon(icon), selectedIcon: Icon(selected), label: label),
           ],
         ),
       ),
