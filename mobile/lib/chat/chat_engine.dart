@@ -44,6 +44,10 @@ class ChatEngine {
   Stream<ChatMessage> get messages => _messages.stream;
   Stream<TypingEvent> get typing => _typing.stream;
 
+  /// Ids of my messages Nexconn's moderation filter stopped (MessageHandler.onMessageBlocked).
+  final _blocked = StreamController<String>.broadcast();
+  Stream<String> get blocked => _blocked.stream;
+
   String myId = '';
   String? _initializedKey;
   Future<void>? _connecting;
@@ -129,6 +133,10 @@ class ChatEngine {
     NCEngine.addMessageHandler(
       'cc-msg',
       MessageHandler(
+        onMessageBlocked: (event) {
+          final id = event.info?.messageId;
+          if (id != null && id.isNotEmpty) _blocked.add(id);
+        },
         onMessageReceived: (event) {
           final cm = _fromNC(event.message);
           if (cm == null) return;

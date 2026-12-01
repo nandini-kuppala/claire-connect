@@ -354,5 +354,9 @@
     "thanks_rating": "Thanks. Ratings are shown once both sides rate.",
     "rated_plain": "You rated this order",
     "submit": "Submit"
+  },
+  "moderation": {
+    "blocked": "Not delivered. This message has words that aren't allowed in CLAIRE chats.",
+    "masked": "Some words were hidden by chat moderation."
   }
 }

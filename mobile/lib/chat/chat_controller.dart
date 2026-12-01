@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import '../api/json.dart';
 import 'chat_engine.dart';
 import 'chat_models.dart';
+import 'moderation.dart';
 import 'translator.dart';
 
 typedef SendHook = Future<void> Function(String text, String messageId);
@@ -69,6 +70,7 @@ class ChatController extends ChangeNotifier {
 
   StreamSubscription<ChatMessage>? _sub;
   StreamSubscription<TypingEvent>? _typingSub;
+  StreamSubscription<String>? _blockedSub;
   Timer? _thinkingTimer;
   Timer? _typingTimer;
   bool _emptyCalled = false;
@@ -82,6 +84,11 @@ class ChatController extends ChangeNotifier {
 
   Future<void> start() async {
     _sub = engine.messages.where((m) => m.channel == channel).listen(_onIncoming);
+    _blockedSub = engine.blocked.listen((id) {
+      if (!_messages.any((m) => m.id == id)) return;
+      _messages = _messages.map((m) => m.id == id ? m.copyWith(status: SendStatus.blocked) : m).toList();
+      _notify();
+    });
     _typingSub = engine.typing.where((e) => e.channel == channel).listen((_) {
       peerTyping = true;
       _typingTimer?.cancel();
@@ -166,9 +173,19 @@ class ChatController extends ChangeNotifier {
   String _localId() => 'local_${DateTime.now().microsecondsSinceEpoch}_${++_seq}';
 
   Future<void> sendText(String text, {String? retryId}) async {
-    final t = text.trim();
-    if (t.isEmpty) return;
+    final typed = text.trim();
+    if (typed.isEmpty) return;
     final localId = retryId ?? _localId();
+    // Moderation (same list as Nexconn's filter): a blocked text never leaves the phone and its bubble says why;
+    // a masked word goes out as the mask.
+    final moderated = moderateText(typed);
+    if (moderated.action == ModerationAction.block) {
+      final blockedMsg = ChatMessage(id: localId, channel: channel, senderId: engine.myId, type: rcText, content: {'text': typed}, sentAt: DateTime.now().millisecondsSinceEpoch, mine: true, status: SendStatus.blocked);
+      _messages = retryId != null ? _messages.map((m) => m.id == retryId ? blockedMsg : m).toList() : [..._messages, blockedMsg];
+      _notify();
+      return;
+    }
+    final t = moderated.text;
     if (retryId != null) {
       _messages = _messages.map((m) => m.id == retryId ? m.copyWith(status: SendStatus.sending) : m).toList();
     } else {
@@ -323,6 +340,7 @@ class ChatController extends ChangeNotifier {
     _disposed = true;
     _sub?.cancel();
     _typingSub?.cancel();
+    _blockedSub?.cancel();
     _thinkingTimer?.cancel();
     _typingTimer?.cancel();
     super.dispose();
