@@ -221,7 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 8),
           SizedBox(
             height: 38,
-            child: Text(context.t(key), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppFonts.body(size: 13.5, weight: FontWeight.w700, height: 1.3)),
+            child: FitText(context.t(key), textAlign: TextAlign.center, style: AppFonts.body(size: 13.5, weight: FontWeight.w700, height: 1.3)),
           ),
         ]),
       );
