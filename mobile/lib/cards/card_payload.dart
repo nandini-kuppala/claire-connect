@@ -187,6 +187,16 @@ sealed class CardPayload {
         );
       case 'carousel':
         return CarouselCard(text: asStr(j['text']), items: asMapList(j['items']));
+      case 'rating':
+        return RatingCard(
+          orderId: asStr(j['orderId']),
+          rateSeller: asStr(j['direction']) == 'buyer_to_seller',
+          rateeName: asStr(j['rateeName']),
+          questions: asMapList(j['questions'])
+              .map((q) => RatingQuestion(id: asStr(q['id']), label: asStr(q['label']), auto: asNumOrNull(q['auto'])))
+              .where((q) => q.id.isNotEmpty)
+              .toList(),
+        );
       default:
         return OtherCard(kind: kind, text: asStr(j['text'] ?? j['title'] ?? j['outcome']), raw: j);
     }
@@ -408,7 +418,27 @@ class CarouselCard extends CardPayload {
   final List<Map<String, dynamic>> items;
 }
 
-/// Kinds the phone app shows as a simple line (rating, agent_joined, resolved, profile, job_split…).
+class RatingQuestion {
+  const RatingQuestion({required this.id, required this.label, this.auto});
+  final String id;
+  final String label;
+
+  /// Score the server already knows (e.g. on-time delivery), pre-filled for the rater.
+  final num? auto;
+}
+
+/// "Rate {name}" after an order closes. [rateSeller]: the buyer rates the seller (else the seller rates the buyer).
+class RatingCard extends CardPayload {
+  const RatingCard({required this.orderId, required this.rateSeller, required this.rateeName, required this.questions});
+  @override
+  String get kind => 'rating';
+  final String orderId;
+  final bool rateSeller;
+  final String rateeName;
+  final List<RatingQuestion> questions;
+}
+
+/// Kinds the phone app shows as a simple line (agent_joined, resolved, profile, job_split…).
 class OtherCard extends CardPayload {
   const OtherCard({required this.kind, required this.text, required this.raw});
   @override

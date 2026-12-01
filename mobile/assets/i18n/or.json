@@ -224,7 +224,24 @@
     "f_qty": "ପରିମାଣ",
     "f_price": "ଦାମ",
     "f_days": "ଡିସ୍‌ପାଚ୍ (ଦିନରେ)",
-    "f_advance": "ଅଗ୍ରିମ"
+    "f_advance": "ଅଗ୍ରିମ",
+    "request_sample": "ସାମ୍ପଲ ମାଗନ୍ତୁ",
+    "report_problem": "ସମସ୍ୟା ଜଣାନ୍ତୁ",
+    "trade_desk": "ଟ୍ରେଡ ଡେସ୍କ ସହ କଥା ହୁଅନ୍ତୁ",
+    "problem_what": "କ'ଣ ଭୁଲ ହେଲା?",
+    "problem_note": "ଅଧିକ କୁହନ୍ତୁ (ଇଚ୍ଛାଧୀନ)",
+    "problem_short": "ପରିମାଣ କମ",
+    "problem_damaged": "ମାଲ ଖରାପ",
+    "problem_colour": "ଭୁଲ ରଙ୍ଗ / ଷ୍ଟାଇଲ",
+    "problem_quality": "କ୍ୱାଲିଟି ସମସ୍ୟା",
+    "problem_payment": "ପେମେଣ୍ଟ ସମସ୍ୟା",
+    "problem_other": "ଅନ୍ୟ କିଛି",
+    "sample_sizes": "ଦରକାରୀ ସାଇଜ",
+    "sample_note": "ବିକ୍ରେତାଙ୍କ ପାଇଁ ନୋଟ (ରଙ୍ଗ, ପ୍ରିଣ୍ଟ…)",
+    "send_request": "ଅନୁରୋଧ ପଠାନ୍ତୁ",
+    "sample_sent": "ସାମ୍ପଲ ଅନୁରୋଧ ପଠାଗଲା",
+    "help_sent": "ଟ୍ରେଡ ଡେସ୍କକୁ ଜଣାଯାଇଛି। ଆପଣଙ୍କ ଭାଷା କହୁଥିବା ଜଣେ ଶୀଘ୍ର ଏହି ଚାଟରେ ଯୋଗ ଦେବେ।",
+    "more_options": "ଅଧିକ ବିକଳ୍ପ"
   },
   "offer": {
     "offer_received": "ଅଫର୍ ଆସିଛି",
@@ -324,5 +341,18 @@
     "summary_video": "ଭିଡିଓ କଲ୍ · {time}",
     "missed_voice": "ମିସ୍ଡ୍ ଭଏସ୍ କଲ୍",
     "missed_video": "ମିସ୍ଡ୍ ଭିଡିଓ କଲ୍"
+  },
+  "rating": {
+    "rate_title": "{name}ଙ୍କୁ ରେଟିଂ ଦିଅନ୍ତୁ",
+    "rate_now": "ଏବେ ରେଟିଂ ଦିଅନ୍ତୁ",
+    "would_repeat_seller": "ପୁଣି ଅର୍ଡର ଦେବେ କି?",
+    "would_repeat_buyer": "ସେମାନଙ୍କୁ ପୁଣି ବିକିବେ କି?",
+    "yes": "ହଁ",
+    "no": "ନା",
+    "comment": "ଆଉ କିଛି କହିବେ? (ଇଚ୍ଛାଧୀନ)",
+    "you_rated": "ଆପଣ {n}★ ଦେଲେ",
+    "thanks_rating": "ଧନ୍ୟବାଦ। ଦୁଇ ପକ୍ଷ ରେଟିଂ ଦେଲେ ହିଁ ଦେଖାଯିବ।",
+    "rated_plain": "ଆପଣ ଏହି ଅର୍ଡରକୁ ରେଟିଂ ଦେଇଛନ୍ତି",
+    "submit": "ଦାଖଲ"
   }
 }

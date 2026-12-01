@@ -224,7 +224,24 @@
     "f_qty": "পরিমাণ",
     "f_price": "দাম",
     "f_days": "ডিসপ্যাচ (দিনে)",
-    "f_advance": "অগ্রিম"
+    "f_advance": "অগ্রিম",
+    "request_sample": "স্যাম্পেল চান",
+    "report_problem": "সমস্যা জানান",
+    "trade_desk": "ট্রেড ডেস্কের সাথে কথা বলুন",
+    "problem_what": "কী সমস্যা হয়েছে?",
+    "problem_note": "আরও জানান (ইচ্ছে হলে)",
+    "problem_short": "মাল কম এসেছে",
+    "problem_damaged": "মাল খারাপ এসেছে",
+    "problem_colour": "ভুল রং / ডিজাইন",
+    "problem_quality": "কোয়ালিটির সমস্যা",
+    "problem_payment": "পেমেন্টের সমস্যা",
+    "problem_other": "অন্য কিছু",
+    "sample_sizes": "কোন কোন সাইজ চাই",
+    "sample_note": "বিক্রেতার জন্য নোট (রং, প্রিন্ট…)",
+    "send_request": "অনুরোধ পাঠান",
+    "sample_sent": "স্যাম্পেলের অনুরোধ গেছে",
+    "help_sent": "ট্রেড ডেস্ককে জানানো হয়েছে। আপনার ভাষায় কথা বলেন এমন কেউ শিগগিরই এই চ্যাটে আসবেন।",
+    "more_options": "আরও অপশন"
   },
   "offer": {
     "offer_received": "অফার এসেছে",
@@ -324,5 +341,18 @@
     "summary_video": "ভিডিও কল · {time}",
     "missed_voice": "মিসড ভয়েস কল",
     "missed_video": "মিসড ভিডিও কল"
+  },
+  "rating": {
+    "rate_title": "{name}-কে রেটিং দিন",
+    "rate_now": "এখন রেটিং দিন",
+    "would_repeat_seller": "আবার অর্ডার দেবেন?",
+    "would_repeat_buyer": "ওঁদের কাছে আবার বেচবেন?",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "comment": "আর কিছু বলবেন? (ইচ্ছে হলে)",
+    "you_rated": "আপনি {n}★ দিয়েছেন",
+    "thanks_rating": "ধন্যবাদ। দুপক্ষই রেটিং দিলে তবে রেটিং দেখা যাবে।",
+    "rated_plain": "এই অর্ডারে রেটিং দিয়েছেন",
+    "submit": "জমা দিন"
   }
 }

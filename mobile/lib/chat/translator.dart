@@ -56,6 +56,34 @@ class Translator {
   }
 }
 
+final _scripts = <(RegExp, String)>[
+  (RegExp(r'[\u0B80-\u0BFF]'), 'ta'),
+  (RegExp(r'[\u0900-\u097F]'), 'hi'),
+  (RegExp(r'[\u0C00-\u0C7F]'), 'te'),
+  (RegExp(r'[\u0C80-\u0CFF]'), 'kn'),
+  (RegExp(r'[\u0D00-\u0D7F]'), 'ml'),
+  (RegExp(r'[\u0980-\u09FF]'), 'bn'),
+  (RegExp(r'[\u0B00-\u0B7F]'), 'or'),
+  (RegExp(r'[\u0A80-\u0AFF]'), 'gu'),
+];
+
+/// The language a message is written in, from its script (Tamil script → 'ta', Devanagari → 'hi', …); [hint]
+/// breaks the Devanagari tie for Marathi. Latin-script text (English, Hinglish, Tanglish) → null. Same as the
+/// web's scriptLang in web/src/chat/translate.ts.
+String? scriptLang(String text, [String? hint]) {
+  String? best;
+  var most = 0;
+  for (final (re, lang) in _scripts) {
+    final n = re.allMatches(text).length;
+    if (n > most) {
+      most = n;
+      best = lang;
+    }
+  }
+  if (best == 'hi' && hint == 'mr') return 'mr';
+  return best;
+}
+
 /// True when a translation adds something (not just case / spacing differences).
 bool isDifferent(String translated, String original) {
   String norm(String s) => s.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();

@@ -393,11 +393,9 @@ class OtherCardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = payload.kind == 'agent_joined'
         ? context.t('cards.agent_joined', {'name': payload.raw['agentName'] ?? ''})
-        : payload.kind == 'rating'
-            ? context.t('cards.rating', {'name': payload.raw['rateeName'] ?? ''})
-            : payload.text.isNotEmpty
-                ? payload.text
-                : context.t('cards.unsupported');
+        : payload.text.isNotEmpty
+            ? payload.text
+            : context.t('cards.unsupported');
     return NoticeCardView(payload: NoticeCard(text: text));
   }
 }

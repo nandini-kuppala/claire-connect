@@ -37,6 +37,7 @@ CardCtx buildCardCtx(
   Map<String, String> offerStatus = const {},
   DealInfo? deal,
   Future<void> Function(String offerId, double price, String unit)? onCounter,
+  Set<String> ratedOrders = const {},
 }) {
   final services = AppServices.of(context);
   final user = services.session.user;
@@ -53,5 +54,6 @@ CardCtx buildCardCtx(
     offerStatus: offerStatus,
     deal: deal,
     onCounter: onCounter,
+    ratedOrders: ratedOrders,
   );
 }
