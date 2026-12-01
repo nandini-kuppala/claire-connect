@@ -425,14 +425,25 @@ async function sendRaw(channel: Channel, type: string, content: Record<string, u
   return sent;
 }
 
+/** Nexconn's "sending too frequently" code: a burst right after an incoming message (Claire's tip, an auto-reply
+ *  and the reply all land in the same deal within a second) can hit the limit; it clears within a second or two. */
+export const SEND_TOO_FAST = 20604;
+const SEND_RETRY_MS = [1000, 2000];
+
 async function sendRawInner(channel: Channel, type: string, content: Record<string, unknown>): Promise<ChatMessage> {
   await engine.connect();
   if (mode === 'nexconn') {
     const ch = ncChannel(channel);
-    const r =
+    const once = () =>
       type === 'RC:TxtMsg'
-        ? await ch.sendMessage(new SendTextMessageParams({ text: String(content.text ?? '') }))
-        : await ch.sendMessage(new SendMessageParams(content, type));
+        ? ch.sendMessage(new SendTextMessageParams({ text: String(content.text ?? '') }))
+        : ch.sendMessage(new SendMessageParams(content, type));
+    let r = await once();
+    for (const wait of SEND_RETRY_MS) {
+      if (r.isOk || r.code !== SEND_TOO_FAST) break;
+      await new Promise((res) => setTimeout(res, wait));
+      r = await once();
+    }
     if (!r.isOk || !r.data) throw new Error(`Message not sent (${r.code})`);
     const cm = fromNC(r.data);
     return { ...cm, channel, mine: true, senderId: cm.senderId || myId, content: cm.content && Object.keys(cm.content).length ? cm.content : normalizeContent(type, content) };

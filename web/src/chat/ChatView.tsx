@@ -477,7 +477,8 @@ export function ChatView({
     let sent: ChatMessage;
     try {
       sent = await engine.sendText(channel, text);
-    } catch {
+    } catch (e) {
+      console.warn('[chat] send failed:', (e as Error)?.message);
       markFailed(localId);
       return;
     }
