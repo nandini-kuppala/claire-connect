@@ -6,6 +6,7 @@ import '../../chat/chat_models.dart';
 import 'basic_cards.dart';
 import 'card_ctx.dart';
 import 'deal_cards.dart';
+import 'rating_card.dart';
 import 'results_card.dart';
 
 /// Cards that render as centred system lines rather than in a sender's column.
@@ -31,6 +32,7 @@ class CardRenderer extends StatelessWidget {
       OrderCard p => OrderCardView(key: ValueKey('order:${p.orderId}:${p.status}'), payload: p, ctx: ctx),
       RequirementCard p => RequirementCardView(payload: p),
       CarouselCard p => CarouselCardView(payload: p, ctx: ctx),
+      RatingCard p => RatingCardView(key: ValueKey('rating:${p.orderId}'), payload: p, ctx: ctx),
       OtherCard p => OtherCardView(payload: p),
     };
   }

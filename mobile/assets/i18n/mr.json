@@ -224,7 +224,24 @@
     "f_qty": "प्रमाण",
     "f_price": "भाव",
     "f_days": "डिस्पॅच (दिवसांत)",
-    "f_advance": "ॲडव्हान्स"
+    "f_advance": "ॲडव्हान्स",
+    "request_sample": "सॅम्पल मागवा",
+    "report_problem": "अडचण कळवा",
+    "trade_desk": "Trade Desk शी बोला",
+    "problem_what": "काय चुकलं?",
+    "problem_note": "अजून सांगा (ऐच्छिक)",
+    "problem_short": "माल कमी आला",
+    "problem_damaged": "खराब माल",
+    "problem_colour": "चुकीचा रंग / स्टाइल",
+    "problem_quality": "क्वालिटीची अडचण",
+    "problem_payment": "पेमेंटची अडचण",
+    "problem_other": "दुसरं काही",
+    "sample_sizes": "हवे असलेले साइज",
+    "sample_note": "विक्रेत्यासाठी नोंद (रंग, प्रिंट…)",
+    "send_request": "विनंती पाठवा",
+    "sample_sent": "सॅम्पलची विनंती पाठवली",
+    "help_sent": "Trade Desk ला कळवलं आहे. तुमची भाषा बोलणारी व्यक्ती लवकरच या चॅटमध्ये येईल.",
+    "more_options": "अधिक पर्याय"
   },
   "offer": {
     "offer_received": "ऑफर आली",
@@ -324,5 +341,18 @@
     "summary_video": "व्हिडिओ कॉल · {time}",
     "missed_voice": "मिस्ड व्हॉइस कॉल",
     "missed_video": "मिस्ड व्हिडिओ कॉल"
+  },
+  "rating": {
+    "rate_title": "{name} ला रेटिंग द्या",
+    "rate_now": "आता रेटिंग द्या",
+    "would_repeat_seller": "पुन्हा ऑर्डर द्याल का?",
+    "would_repeat_buyer": "त्यांना पुन्हा माल विकाल का?",
+    "yes": "हो",
+    "no": "नाही",
+    "comment": "अजून काही सांगायचं? (ऐच्छिक)",
+    "you_rated": "तुम्ही {n}★ दिले",
+    "thanks_rating": "धन्यवाद. दोन्ही बाजूंनी रेटिंग दिल्यावरच ते दिसेल.",
+    "rated_plain": "तुम्ही या ऑर्डरला रेटिंग दिलं",
+    "submit": "पाठवा"
   }
 }

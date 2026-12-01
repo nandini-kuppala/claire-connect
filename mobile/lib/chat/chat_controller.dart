@@ -266,8 +266,12 @@ class ChatController extends ChangeNotifier {
       return TranslateRequest(id: '${m.id}:v', text: tr, from: lang);
     }
     if (!needsTranslation || botIds.contains(m.senderId)) return null;
-    if (m.type == rcText && m.text.trim().isNotEmpty) return TranslateRequest(id: m.id, text: m.text, from: counterpartLang);
-    return null;
+    if (m.type != rcText || m.text.trim().isEmpty) return null;
+    // Source = the message's own script, not the counterpart's language: an English auto-reply from a Tamil seller
+    // is not "from Tamil", and a line already in my language needs nothing. Latin text → 'auto' (engine detects).
+    final from = scriptLang(m.text, counterpartLang) ?? 'auto';
+    if (from == myLang) return null;
+    return TranslateRequest(id: m.id, text: m.text, from: from);
   }
 
   void _translateVisible() {
@@ -288,7 +292,11 @@ class ChatController extends ChangeNotifier {
     final result = await translator!.translate(reqs, myLang);
     for (final r in reqs) {
       final t = result[r.id];
-      translations[r.id] = t == null ? const TranslationState(failed: true) : TranslationState(text: isDifferent(t, r.text) ? t : null);
+      // No answer for Latin text usually means it was already in my language (English, or Hinglish the engine
+      // left alone): show it as is. For Indic-script text it is a real failure: offer a retry.
+      translations[r.id] = t != null
+          ? TranslationState(text: isDifferent(t, r.text) ? t : null)
+          : (r.from == 'auto' ? const TranslationState() : const TranslationState(failed: true));
     }
     _notify();
   }

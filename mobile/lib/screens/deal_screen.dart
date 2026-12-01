@@ -19,6 +19,7 @@ import '../widgets/cards/card_ctx.dart';
 import '../widgets/cards/deal_cards.dart';
 import '../widgets/chat_view.dart';
 import '../widgets/ui.dart';
+import 'deal_sheets.dart';
 import 'nav.dart';
 
 class DealScreen extends StatefulWidget {
@@ -267,6 +268,40 @@ class _DealScreenState extends State<DealScreen> {
     );
   }
 
+  /// ⋮ menu: request a sample (deals only) and get help (report a problem on the open order, or the Trade Desk).
+  Widget _menu(BuildContext context, Map<String, dynamic> d) {
+    final conv = asMap(d['conversation']);
+    final kind = asStr(conv['kind']);
+    final services = AppServices.of(context);
+    final orders = asMapList(d['orders']);
+    final openOrder = orders.reversed.where((o) => !const {'closed', 'cancelled'}.contains(asStr(o['status']))).firstOrNull;
+    final offers = asMapList(d['offers']);
+    final listingId = offers.isEmpty ? null : asStrOrNull(offers.last['listing_id']);
+    return PopupMenuButton<String>(
+      key: const ValueKey('deal-menu'),
+      tooltip: context.t('deal.more_options'),
+      icon: const Icon(Icons.more_vert_rounded, color: AppColors.ink2),
+      onSelected: (id) async {
+        final messenger = ScaffoldMessenger.of(context);
+        final sentText = context.t(id == 'sample' ? 'deal.sample_sent' : 'deal.help_sent');
+        final sent = id == 'sample'
+            ? await showSampleSheet(context, api: services.api, conversationId: _id, listingId: listingId)
+            : await showHelpSheet(context, api: services.api, conversationId: _id, order: openOrder);
+        if (!sent) return;
+        messenger.showSnackBar(SnackBar(content: Text(sentText)));
+        _scheduleRefetch();
+      },
+      itemBuilder: (context) => [
+        if (kind != 'support' && kind != 'goods')
+          PopupMenuItem(value: 'sample', child: ListTile(leading: const Icon(Icons.inventory_2_outlined), title: Text(context.t('deal.request_sample')), contentPadding: EdgeInsets.zero)),
+        PopupMenuItem(
+          value: 'help',
+          child: ListTile(leading: const Icon(Icons.support_agent_rounded), title: Text(context.t(openOrder != null ? 'deal.report_problem' : 'deal.trade_desk')), contentPadding: EdgeInsets.zero),
+        ),
+      ],
+    );
+  }
+
   Widget _scaffold(BuildContext context, Map<String, dynamic>? d, ChatController? c, Map<String, dynamic> cp, Map<String, String> names) {
     return Scaffold(
       appBar: AppBar(
@@ -278,21 +313,26 @@ class _DealScreenState extends State<DealScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    // The name gets the full width next to the call buttons; trust leads the second line.
+                    Text(asStr(cp['name']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.head(size: 16.5, weight: FontWeight.w600)),
                     Row(children: [
-                      Flexible(child: Text(asStr(cp['name']), maxLines: 1, overflow: TextOverflow.ellipsis, style: AppFonts.head(size: 16.5, weight: FontWeight.w600))),
-                      const SizedBox(width: 6),
-                      if (asMap(cp['trust'])['score'] != null) TrustPill(score: asInt(asMap(cp['trust'])['score']), compact: true),
+                      if (asMap(cp['trust'])['score'] != null) ...[
+                        TrustPill(score: asInt(asMap(cp['trust'])['score']), compact: true),
+                        const SizedBox(width: 6),
+                      ],
+                      Expanded(
+                        child: Text(
+                          [asStr(cp['role']), asStr(cp['city']), langNative(asStrOrNull(cp['language']))].where((s) => s.isNotEmpty).join(' · '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppFonts.body(size: 12.5, color: AppColors.meta),
+                        ),
+                      ),
                     ]),
-                    Text(
-                      [asStr(cp['role']), asStr(cp['city']), langNative(asStrOrNull(cp['language']))].where((s) => s.isNotEmpty).join(' · '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppFonts.body(size: 12.5, color: AppColors.meta),
-                    ),
                   ]),
                 ),
               ]),
-        actions: d == null ? null : [_callButtons(context, d, cp)],
+        actions: d == null ? null : [_callButtons(context, d, cp), _menu(context, d)],
         bottom: const PreferredSize(preferredSize: Size.fromHeight(1), child: Divider(height: 1, color: AppColors.line)),
       ),
       body: d == null
@@ -317,6 +357,7 @@ class _DealScreenState extends State<DealScreen> {
                           offerStatus: _offerStatus,
                           deal: _dealInfo(),
                           onCounter: _counter,
+                          ratedOrders: asList(d['ratedOrders']).map((x) => '$x').toSet(),
                         ),
                       ),
               ),

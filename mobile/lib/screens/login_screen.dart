@@ -233,6 +233,8 @@ class _LoginScreenState extends State<LoginScreen> {
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d ]')), LengthLimitingTextInputFormatter(12)],
           onChanged: (_) => setState(() => _error = null),
           onSubmitted: (_) => _requestOtp(),
+          // Keep the Send OTP button below the field in view above the keyboard.
+          scrollPadding: const EdgeInsets.only(bottom: 120),
           style: AppFonts.body(size: 18).copyWith(letterSpacing: 1),
           decoration: InputDecoration(
             hintText: '90000 00001',
@@ -259,6 +261,8 @@ class _LoginScreenState extends State<LoginScreen> {
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+          // Keep the demo hint and Verify button in view above the keyboard.
+          scrollPadding: const EdgeInsets.only(bottom: 180),
           style: AppFonts.head(size: 26).copyWith(letterSpacing: 12),
           onChanged: (v) {
             setState(() {});

@@ -224,7 +224,24 @@
     "f_qty": "मात्रा",
     "f_price": "दाम",
     "f_days": "डिस्पैच (दिन में)",
-    "f_advance": "एडवांस"
+    "f_advance": "एडवांस",
+    "request_sample": "सैंपल मांगें",
+    "report_problem": "समस्या बताएं",
+    "trade_desk": "ट्रेड डेस्क से बात करें",
+    "problem_what": "क्या गड़बड़ हुई?",
+    "problem_note": "और बताएं (वैकल्पिक)",
+    "problem_short": "माल कम आया",
+    "problem_damaged": "माल खराब है",
+    "problem_colour": "गलत रंग / स्टाइल",
+    "problem_quality": "क्वालिटी की समस्या",
+    "problem_payment": "पेमेंट की समस्या",
+    "problem_other": "कुछ और",
+    "sample_sizes": "कौन से साइज़",
+    "sample_note": "विक्रेता के लिए नोट (रंग, प्रिंट…)",
+    "send_request": "अनुरोध भेजें",
+    "sample_sent": "सैंपल अनुरोध भेज दिया",
+    "help_sent": "ट्रेड डेस्क को बता दिया है। आपकी भाषा बोलने वाला कोई जल्द इस चैट में जुड़ेगा।",
+    "more_options": "और विकल्प"
   },
   "offer": {
     "offer_received": "ऑफ़र मिला",
@@ -324,5 +341,18 @@
     "summary_video": "वीडियो कॉल · {time}",
     "missed_voice": "मिस्ड वॉइस कॉल",
     "missed_video": "मिस्ड वीडियो कॉल"
+  },
+  "rating": {
+    "rate_title": "{name} को रेटिंग दें",
+    "rate_now": "अभी रेटिंग दें",
+    "would_repeat_seller": "फिर से ऑर्डर करेंगे?",
+    "would_repeat_buyer": "फिर से बेचेंगे?",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "comment": "कुछ और कहना है? (वैकल्पिक)",
+    "you_rated": "आपने {n}★ दिए",
+    "thanks_rating": "धन्यवाद। दोनों पक्षों के रेटिंग देने के बाद रेटिंग दिखेगी।",
+    "rated_plain": "आपने इस ऑर्डर को रेटिंग दी",
+    "submit": "जमा करें"
   }
 }

@@ -224,7 +224,24 @@
     "f_qty": "જથ્થો",
     "f_price": "ભાવ",
     "f_days": "ડિસ્પેચ (દિવસમાં)",
-    "f_advance": "એડવાન્સ"
+    "f_advance": "એડવાન્સ",
+    "request_sample": "સેમ્પલ માંગો",
+    "report_problem": "તકલીફ જણાવો",
+    "trade_desk": "ટ્રેડ ડેસ્ક સાથે વાત કરો",
+    "problem_what": "શું તકલીફ થઈ?",
+    "problem_note": "વધુ જણાવો (મરજિયાત)",
+    "problem_short": "માલ ઓછો આવ્યો",
+    "problem_damaged": "નુકસાનવાળો માલ",
+    "problem_colour": "ખોટો રંગ / સ્ટાઇલ",
+    "problem_quality": "ક્વોલિટીની તકલીફ",
+    "problem_payment": "પેમેન્ટની તકલીફ",
+    "problem_other": "બીજું કંઈક",
+    "sample_sizes": "જોઈતી સાઇઝ",
+    "sample_note": "વેચનાર માટે નોંધ (રંગ, પ્રિન્ટ…)",
+    "send_request": "વિનંતી મોકલો",
+    "sample_sent": "સેમ્પલની વિનંતી મોકલી",
+    "help_sent": "ટ્રેડ ડેસ્કને જાણ કરી દીધી છે. તમારી ભાષા બોલતી વ્યક્તિ જલ્દી આ ચેટમાં જોડાશે.",
+    "more_options": "વધુ વિકલ્પ"
   },
   "offer": {
     "offer_received": "ઓફર આવી",
@@ -324,5 +341,18 @@
     "summary_video": "વીડિયો કૉલ · {time}",
     "missed_voice": "મિસ્ડ વૉઇસ કૉલ",
     "missed_video": "મિસ્ડ વીડિયો કૉલ"
+  },
+  "rating": {
+    "rate_title": "{name}ને રેટ કરો",
+    "rate_now": "હમણાં રેટ કરો",
+    "would_repeat_seller": "ફરી ઓર્ડર આપશો?",
+    "would_repeat_buyer": "તેમને ફરી માલ વેચશો?",
+    "yes": "હા",
+    "no": "ના",
+    "comment": "કંઈ ઉમેરવું છે? (મરજિયાત)",
+    "you_rated": "તમે {n}★ આપ્યા",
+    "thanks_rating": "આભાર. બંને બાજુ રેટ કરે પછી રેટિંગ દેખાશે.",
+    "rated_plain": "તમે આ ઓર્ડરને રેટ કર્યો",
+    "submit": "મોકલો"
   }
 }

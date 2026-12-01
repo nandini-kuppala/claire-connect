@@ -43,6 +43,7 @@ class CardCtx {
     this.offerStatus = const {},
     this.deal,
     this.onCounter,
+    this.ratedOrders = const {},
   });
 
   final String myUserId;
@@ -67,6 +68,9 @@ class CardCtx {
   /// Opens the counter-offer sheet for an offer card.
   final Future<void> Function(String offerId, double currentPrice, String unit)? onCounter;
 
+  /// Orders in this chat my business has already rated (their rating cards collapse).
+  final Set<String> ratedOrders;
+
   bool isStale(int sentAt) => latestCardAt != null && sentAt < latestCardAt!;
 
   CardCtx withLatest(int? latest) => CardCtx(
@@ -83,5 +87,6 @@ class CardCtx {
         offerStatus: offerStatus,
         deal: deal,
         onCounter: onCounter,
+        ratedOrders: ratedOrders,
       );
 }
