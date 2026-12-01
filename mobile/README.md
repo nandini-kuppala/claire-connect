@@ -137,7 +137,7 @@ of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexcon
   `adb reverse tcp:5173 tcp:5173 && adb reverse tcp:8787 tcp:8787` and
   `--dart-define=API_BASE=http://localhost:8787 --dart-define=WEB_BASE=http://localhost:5173`. Debug builds allow
   http to localhost / 10.0.2.2 (`android/app/src/debug/res/xml/network_security_config.xml`).
-- Production needs the `/embed/call` route deployed (it is on the `supply-chain` branch, not yet on `main`).
+- `/embed/call` is deployed (merged to `main` on 1 Dec 2026 and checked on production with a real call).
 - Tested 1 Dec 2026 (Android emulator ↔ web): phone → web voice (phone hangs up), web → phone voice (web hangs
   up), phone video both ways (both cameras live), decline, accept while on Home (opens the deal), voice → video
   switch, Back during a call (call stays). The iOS build compiles; iOS calls were not run.

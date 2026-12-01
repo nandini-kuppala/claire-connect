@@ -17,8 +17,9 @@ async function structured<T extends z.ZodType>(opts: {
   maxTokens?: number;
   vision?: boolean;
   cache?: boolean;
+  accept?: (value: z.infer<T>) => boolean;
 }): Promise<z.infer<T> | null> {
-  return llmObject({ schema: opts.schema, name: opts.name, system: opts.system, user: opts.content, effort: opts.effort, maxTokens: opts.maxTokens, vision: opts.vision, cache: opts.cache });
+  return llmObject({ schema: opts.schema, name: opts.name, system: opts.system, user: opts.content, effort: opts.effort, maxTokens: opts.maxTokens, vision: opts.vision, cache: opts.cache, accept: opts.accept });
 }
 
 // ── Intent + slot extraction ───────────────────────────────────────────────
@@ -323,6 +324,24 @@ export async function triage(context: object, agentLanguage: string) {
 // ── Translation fallback (Nexconn built-in translation is primary, on the client) ─────
 const TransSchema = z.object({ translations: z.array(z.string()) });
 
+// Script of each app language. Free models sometimes answer in the wrong language (Tamil when asked for Telugu)
+// or mix in letters from other scripts (Kannada with Hebrew and Cyrillic, seen 1 Dec 2026).
+const SCRIPT: Record<string, RegExp> = {
+  ta: /\p{Script=Tamil}/u, hi: /\p{Script=Devanagari}/u, mr: /\p{Script=Devanagari}/u, te: /\p{Script=Telugu}/u,
+  kn: /\p{Script=Kannada}/u, ml: /\p{Script=Malayalam}/u, bn: /\p{Script=Bengali}/u, or: /\p{Script=Oriya}/u,
+  gu: /\p{Script=Gujarati}/u, en: /\p{Script=Latin}/u,
+};
+
+/** Every letter is in the target language's script or Latin (trade terms like GST, XL, brand names stay Latin). */
+export function inTargetScript(text: string, lang: string): boolean {
+  const own = SCRIPT[lang];
+  if (!own) return true;
+  for (const ch of text.match(/\p{L}/gu) ?? []) {
+    if (!own.test(ch) && !/\p{Script=Latin}/u.test(ch)) return false;
+  }
+  return true;
+}
+
 export async function translate(texts: string[], to: string, from = 'auto') {
   if (!texts.length) return [];
   const ai = await structured({
@@ -332,6 +351,7 @@ export async function translate(texts: string[], to: string, from = 'auto') {
     content: JSON.stringify(texts),
     effort: 'low', // short chat lines: low effort keeps translations fast without hurting quality
     maxTokens: 3000,
+    accept: (v) => v.translations.length === texts.length && v.translations.every((t) => inTargetScript(t, to)),
   });
   return ai?.translations?.length === texts.length ? ai.translations : texts;
 }

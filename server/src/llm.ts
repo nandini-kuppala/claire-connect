@@ -190,6 +190,9 @@ export async function llmObject<T extends z.ZodType>(opts: {
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
   cache?: boolean;
+  /** Extra check on a schema-valid answer (e.g. translations in the right script). A rejected answer is never
+   *  cached or returned: the next strategy / model is tried, and a cached answer that fails it is ignored. */
+  accept?: (value: z.infer<T>) => boolean;
 }): Promise<z.infer<T> | null> {
   if (!llmEnabled) return null;
   const chain = usable(opts.vision ? MODEL_CHAIN.vision : MODEL_CHAIN.text);
@@ -199,7 +202,7 @@ export async function llmObject<T extends z.ZodType>(opts: {
     const hit = await cacheGet(cacheKey);
     if (hit) {
       const ok = opts.schema.safeParse(hit);
-      if (ok.success) return ok.data;
+      if (ok.success && (!opts.accept || opts.accept(ok.data))) return ok.data;
     }
   }
   if (!(await takeDailyBudget())) {
@@ -244,6 +247,10 @@ export async function llmObject<T extends z.ZodType>(opts: {
         const raw = msg.tool_calls?.[0]?.function?.arguments;
         const value = raw ? (typeof raw === 'string' ? extractJson(raw) : raw) : extractJson(String(msg.content ?? ''));
         const parsed = opts.schema.safeParse(value);
+        if (parsed.success && opts.accept && !opts.accept(parsed.data)) {
+          console.warn(`[llm] ${opts.name} (${m}): answer rejected by its check, trying the next model`);
+          break; // same model, other strategy, would likely repeat the mistake
+        }
         if (parsed.success) {
           if (cacheKey) await cachePut(cacheKey, parsed.data);
           return parsed.data;

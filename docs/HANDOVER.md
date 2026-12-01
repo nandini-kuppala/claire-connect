@@ -13,6 +13,8 @@ Status on 20 Nov 2026: the web app is feature-complete for the Nexconn Build Cha
 - Nexconn voice and video calls in deal chats and the Trade Desk (§13). Built, but **not yet seen connecting**: the Call service is off in the console (error 80006).
 - Live smoke test: `python3 demo-video/smoke_live.py <url>` (25 checks).
 
+**Deployed 1 Dec 2026:** `supply-chain` merged into `main` (67ee4b7) and live on Render: server-first translation, AI model failover, the 23 Nov call fixes, Nexconn chat archive / moderation, and `/embed/call` for mobile calls. Checked on production: smoke test (all pass), a call through `/embed/call`, translations.
+
 **In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Android APK and iOS simulator builds work, and the core flow was tested on the Android emulator on 1 Dec 2026; the web features added since 20 Nov (Goods, calls, moderation) are not ported yet.
 
 **Next steps, in order:**
@@ -246,7 +248,7 @@ Full developer guide: `mobile/README.md` (run, build, SDK call table, machine no
 - `flutter analyze` clean; `flutter test` 46 passing. `integration_test/live_smoke_test.dart` (read-only, live server) passed on the iOS simulator: demo login → Nexconn connected (SG) → Claire history → inbox unread → every screen opens.
 - Offscreen renders of the screens in 10 languages: `mobile/screenshots/render/` (bold weights draw as blocks there; that is the test font, not the app).
 
-**Calls on mobile (1 Dec 2026):** through the web call layer in a hidden WebView (`/embed/call`, `web/src/call/embed.tsx` ↔ `mobile/lib/call/`), because Nexconn has no Flutter Call SDK and the native one clashes with the Flutter chat plugin. Tested Android ↔ web in every direction; needs `/embed/call` deployed for production. Details: `mobile/README.md` → Calls.
+**Calls on mobile (1 Dec 2026):** through the web call layer in a hidden WebView (`/embed/call`, `web/src/call/embed.tsx` ↔ `mobile/lib/call/`), because Nexconn has no Flutter Call SDK and the native one clashes with the Flutter chat plugin. Tested Android ↔ web in every direction; `/embed/call` is live in production since 1 Dec 2026 (call placed and answered through it on claire-connect.onrender.com). Details: `mobile/README.md` → Calls.
 
 **Built and tested (1 Dec 2026):** Android debug APK (arm64, ~165 MB) and iOS simulator app build. Tapped through on the Android emulator against the local dev server (sign-in, Claire request, deal chat with live Tamil message both ways, offer → accept → order → advance paid, all tabs, Tamil); iOS integration test passes. Details and the two fixes (Back/background keeps the Nexconn engine alive; translation timeout and Retry) in `mobile/README.md` → "Device test". A copy of the APK is in `mobile/build-artifacts/` (git-ignored, built for `API_BASE=http://10.0.2.2:8787`, i.e. a local server seen from the emulator).
 
