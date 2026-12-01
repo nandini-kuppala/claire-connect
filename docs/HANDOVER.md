@@ -13,7 +13,7 @@ Status on 20 Nov 2026: the web app is feature-complete for the Nexconn Build Cha
 - Nexconn voice and video calls in deal chats and the Trade Desk (§13). Built, but **not yet seen connecting**: the Call service is off in the console (error 80006).
 - Live smoke test: `python3 demo-video/smoke_live.py <url>` (25 checks).
 
-**In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Code complete for the core flow and pushed; no Android or iOS build produced yet.
+**In progress, priority 2: Flutter mobile app** in `mobile/` (§14). Android APK and iOS simulator builds work, and the core flow was tested on the Android emulator on 1 Dec 2026; the web features added since 20 Nov (Goods, calls, moderation) are not ported yet.
 
 **Next steps, in order:**
 1. **Feature development** (priority 1): new work starts here. Read §1–§3, §12 and `docs/DESIGN_SYSTEM.md` before changing UI; every new string needs en/ta/hi inline and the other seven in the overlay files.
@@ -245,10 +245,12 @@ Full developer guide: `mobile/README.md` (run, build, SDK call table, machine no
 - `flutter analyze` clean; `flutter test` 46 passing. `integration_test/live_smoke_test.dart` (read-only, live server) passed on the iOS simulator: demo login → Nexconn connected (SG) → Claire history → inbox unread → every screen opens.
 - Offscreen renders of the screens in 10 languages: `mobile/screenshots/render/` (bold weights draw as blocks there; that is the test font, not the app).
 
+**Built and tested (1 Dec 2026):** Android debug APK (arm64, ~165 MB) and iOS simulator app build. Tapped through on the Android emulator against the local dev server (sign-in, Claire request, deal chat with live Tamil message both ways, offer → accept → order → advance paid, all tabs, Tamil); iOS integration test passes. Details and the two fixes (Back/background keeps the Nexconn engine alive; translation timeout and Retry) in `mobile/README.md` → "Device test". A copy of the APK is in `mobile/build-artifacts/` (git-ignored, built for `API_BASE=http://10.0.2.2:8787`, i.e. a local server seen from the emulator).
+
 **Not done:**
-1. **No APK or iOS build yet.** Both stopped when the disk filled. Free ~4 GB first, then `flutter build apk --debug --target-platform android-arm64` and `flutter build ios --simulator --no-codesign`. Android is set to AGP 9.1.1 / Gradle 9.3.1 / NDK 27.1 (pinned in `android/build.gradle.kts` so the `jni` plugin doesn't pull NDK 28.2). An empty `~/Library/Android/sdk/ndk/28.2.13676358` folder from an aborted download can be deleted.
-2. **Device testing (deferred, see §0):** sending text, chip taps (`CC:Reply`), Accept/Counter, order steps and translation have not been tapped through on a device.
-3. **Not ported from web:** voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, calls (the Flutter Call plugin is not added), app icon and splash.
+1. **Release builds:** no signed release APK / App Store build yet (needs a keystore and Apple signing).
+2. **Not ported from web:** calls (Nexconn Call SDK for Flutter), Goods (supply-chain) screens and cards, moderation notices, Nexconn translation backup, voice notes (CC:Voice shows the transcript only), voice onboarding, rating / sample / support sheets, storefront and compare screens, app icon and splash.
+3. **iOS simulator taps** weren't driven (the simulator panel needs the owner's approval); only the integration test and a launch were run.
 
 **Gotchas:**
 - iOS simulator must be an x86_64 (Rosetta) simulator: the RongCloud wrapper under the Nexconn plugin has no arm64-simulator slice. Real devices are fine.

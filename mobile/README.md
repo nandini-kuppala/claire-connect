@@ -111,5 +111,27 @@ Nexconn calls are not available in that run, so the chat cards are drawn from sa
 - Claire's replies, listing titles and the results recommendation note come from the server, in the
   server's language and wording.
 - There is no custom app icon yet.
-- Live sends (text, chip taps, Accept/Counter on offers, order actions) have not been driven end to end
-  on a device yet. The live smoke test covers sign-in, connect, history and navigation only.
+- Translation uses only the server (`POST /api/translate`, 15 s limit). The web app also runs Nexconn
+  `translateTexts` as a backup; the Flutter plugin's `translateTexts` has no per-call target language and no
+  request ids in its results, so it is not wired here. An unchanged answer counts as "Couldn't translate · Retry".
+- Goods (supply-chain) conversations open as plain chats; Goods cards show a fallback line.
+- Calls (Nexconn Call SDK) and moderation notices from the web app are not ported.
+- The sign-in screen doesn't scroll the Send OTP button above the keyboard (the keyboard's done key submits).
+
+## Device test (1 Dec 2026, Android emulator Pixel 7 + iOS 26.3 simulator, local dev server)
+
+Android, tapped through as Amit with Lakshmi on the web app: sign-in, Home, Claire request → results card,
+open a deal, receive a live Tamil message (translated), send a reply (arrives on the web), Make an offer →
+accepted on the other side → order card → Mark advance paid → next step, Chats / Orders / Profile tabs,
+switch to Tamil and back. iOS: `integration_test/live_smoke_test.dart` passes (connect, history, every screen)
+and `flutter run` renders the app.
+
+Fixed during the test:
+- **Chat dead after leaving with Back (34001).** The Nexconn plugin's native engine is a process-wide singleton
+  bound to the first Flutter engine; Back on the root screen closed the activity, the process lived on, and the
+  next launch's Flutter engine never got SDK callbacks ("FlutterJNI was detached"). Now Back on a tab goes to
+  Home, Back on Home sends the app to the background (`ShellScreen` → `MainActivity` "moveToBack"), and a
+  closed activity ends the process (`MainActivity.onDestroy`). Checked: Back → resume, 60 s in background →
+  resume, swipe away → relaunch.
+- **Translation hung or claimed success.** `/api/translate` had no time limit and an unchanged answer (the
+  server's fallback when every model fails) was shown as translated. Now 15 s limit, unchanged = failed → Retry.
