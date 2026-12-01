@@ -13,7 +13,7 @@
 
 ## 1. Where things stand (one paragraph)
 The whole build plan is done: slices 0 → 9, Phase 7 (final verification), a load test, a full bug hunt, a 30-connection stress test, and a follow-ups session that built every remaining open item (§7).
-- **Branch and repo:** everything is on `supply-chain` in GitHub repo `nandini-kuppala/claire-connect`, which matches `origin`. **Nothing is merged to `main`.** The brief forbade merging before the hackathon deadline (22 Nov 2026, 23:59 IST), and any merge needs the owner's approval.
+- **Branch and repo:** everything is on `supply-chain` in GitHub repo `nandini-kuppala/claire-connect`, which matches `origin`. Merged to `main` and deployed on 1 Dec 2026 with the owner's approval (merge 67ee4b7); `main` and `supply-chain` are kept level. Any later merge or deploy still needs the owner's approval.
 - **Feature flag:** the feature is behind `SC_ENABLED=1` plus a per-business flag `businesses.flags.sc`. Production is untouched.
 - **Checks:** all automated checks pass (section 6).
 
