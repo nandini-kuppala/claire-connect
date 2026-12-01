@@ -47,16 +47,19 @@ export default function MovementScreen() {
   const iAmReceiver = m.to.k === 'b' && m.to.id === myBiz;
   const iAmSender = m.from.k === 'b' && m.from.id === myBiz;
   const isReturn = m.action === 'return_from_work';
+  // Who checks a record someone else made: the job worker gives its own figure on a return the owner recorded
+  // (sender-figure); otherwise the receiver confirms what arrived, including a return the job worker recorded.
+  const givesSenderFigure = isReturn && iAmSender;
   // An undone record has nothing to confirm.
-  const mineToCheck = !m.cancelled && m.recorder !== myBiz && ((iAmReceiver && !isReturn) || (iAmSender && isReturn));
-  const pending = m.lines.filter((l) => !(isReturn ? l.sent : l.received).some((a) => a.by === myBiz));
+  const mineToCheck = !m.cancelled && m.recorder !== myBiz && (givesSenderFigure || iAmReceiver);
+  const pending = m.lines.filter((l) => !(givesSenderFigure ? l.sent : l.received).some((a) => a.by === myBiz));
 
   const submit = async () => {
     setBusy(true);
     setError(null);
     try {
       const lines = pending.map((l) => ({ line_id: l.line_id, qty: Number(vals[l.line_id]), unit: l.dim === 'mass' ? 'kg' : l.dim === 'length' ? 'm' : 'pcs' }));
-      const res = await postOrQueue<{ results: { disputeId?: string | null }[] }>(`/api/sc/movements/${m.id}/${isReturn ? 'sender-figure' : 'confirm'}`, { lines }, `${s('confirmed')}`);
+      const res = await postOrQueue<{ results: { disputeId?: string | null }[] }>(`/api/sc/movements/${m.id}/${givesSenderFigure ? 'sender-figure' : 'confirm'}`, { lines }, `${s('confirmed')}`);
       if ('queued' in res) { nav('/goods?queued=1', { replace: true }); return; }
       const dq = res.results.find((x) => x.disputeId)?.disputeId;
       if (dq) nav(`/goods/dispute/${dq}`, { replace: true });
@@ -76,7 +79,7 @@ export default function MovementScreen() {
       <header className="sticky top-0 z-20 flex min-h-[56px] items-center gap-2 border-b border-line bg-surface px-2 pt-[var(--safe-top)]">
         <button className="flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-sunken" onClick={() => nav(-1)} aria-label="Back"><ArrowLeft size={20} /></button>
         <div className="min-w-0">
-          <h1 className="font-head text-[20px] font-bold leading-tight text-ink">{mineToCheck && pending.length ? (isReturn ? s('check_title_sender') : s('check_title')) : r(`a_${m.action}` as 'a_send_for_work')}</h1>
+          <h1 className="font-head text-[20px] font-bold leading-tight text-ink">{mineToCheck && pending.length ? (givesSenderFigure ? s('check_title_sender') : s('check_title')) : r(`a_${m.action}` as 'a_send_for_work')}</h1>
           <p className="truncate text-[13px] text-meta">{m.from.name} → {m.to.name} · {shortDate(m.business_date, lang)}{m.dc_no ? ` · DC ${m.dc_no}` : ''}</p>
         </div>
       </header>
