@@ -42,7 +42,8 @@ class ChatChannel {
   String toString() => key;
 }
 
-enum SendStatus { sending, sent, failed }
+/// [blocked]: moderation stopped it (the composer's check or Nexconn's filter); it was never delivered.
+enum SendStatus { sending, sent, failed, blocked }
 
 class ChatMessage {
   const ChatMessage({

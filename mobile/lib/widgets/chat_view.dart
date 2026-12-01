@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/json.dart';
 import '../call/call_line.dart';
+import '../chat/moderation.dart';
 import '../cards/card_payload.dart';
 import '../cards/format.dart';
 import '../chat/chat_controller.dart';
@@ -300,7 +301,21 @@ class MessageBubble extends StatelessWidget {
                 Text(context.t('chat.voice_note'), style: AppFonts.body(size: 12, weight: FontWeight.w700, color: AppColors.primary)),
               ]),
             ),
-          Text(shown, style: AppFonts.body(size: 15.5, color: fg)),
+          Text(shown, style: AppFonts.body(size: 15.5, color: status == SendStatus.blocked ? AppColors.meta : fg)),
+          if (status == SendStatus.blocked || shown.contains(moderationMask))
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Icon(status == SendStatus.blocked ? Icons.gpp_maybe_rounded : Icons.info_outline_rounded, size: 14, color: status == SendStatus.blocked ? AppColors.danger : AppColors.meta),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    context.t(status == SendStatus.blocked ? 'moderation.blocked' : 'moderation.masked'),
+                    style: AppFonts.body(size: 12, weight: status == SendStatus.blocked ? FontWeight.w600 : FontWeight.w400, color: status == SendStatus.blocked ? AppColors.danger : AppColors.meta),
+                  ),
+                ),
+              ]),
+            ),
           const SizedBox(height: 3),
           Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
             if (translated != null)
