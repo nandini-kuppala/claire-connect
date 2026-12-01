@@ -86,6 +86,7 @@ class _DealScreenState extends State<DealScreen> {
       counterpartLang: theirLang,
       echoChips: false,
       prepare: services.ensureChat,
+      api: services.api,
       onSend: (text, messageId) async => api.post('/api/deals/${Uri.encodeComponent(_id)}/inbound', {'text': text, 'lang': myLang, 'messageId': messageId}),
       onChip: (chipId, label, messageId) async {
         await api.post('/api/deals/${Uri.encodeComponent(_id)}/chip', {'chipId': chipId});

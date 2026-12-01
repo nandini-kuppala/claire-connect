@@ -118,7 +118,16 @@
     "translated_show_original": "અનુવાદ · મૂળ બતાવો",
     "show_translation": "અનુવાદ બતાવો",
     "translate_retry": "અનુવાદ ન થયો · ફરી",
-    "load_failed": "આ ચેટ ખૂલી નહીં"
+    "load_failed": "આ ચેટ ખૂલી નહીં",
+    "recording": "રેકોર્ડિંગ",
+    "voice_failed": "વોઇસ નોટ મોકલી ન શકાઈ. ફરી પ્રયાસ કરો.",
+    "play": "ચલાવો",
+    "pause": "રોકો",
+    "tap_stop": "થઈ જાય એટલે મોકલો દબાવો",
+    "transcribing": "વોઇસ નોટ મોકલાય છે…",
+    "mic_denied": "માઇક બંધ છે. વોઇસ નોટ મોકલવા માઇકની પરવાનગી આપો.",
+    "hold_to_talk": "બોલવા દબાવી રાખો · રેકોર્ડ માટે ટેપ કરો",
+    "cancel_recording": "રદ કરો"
   },
   "cards": {
     "agent_joined": "ટ્રેડ ડેસ્કમાંથી {name} મદદ માટે જોડાયા",

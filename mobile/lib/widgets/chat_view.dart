@@ -1,9 +1,12 @@
 // Message list + composer for any channel, driven by a ChatController.
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../api/json.dart';
 import '../call/call_line.dart';
 import '../chat/moderation.dart';
+import '../chat/voice_recorder.dart';
 import '../cards/card_payload.dart';
 import '../cards/format.dart';
 import '../chat/chat_controller.dart';
@@ -15,6 +18,7 @@ import 'cards/card_ctx.dart';
 import 'cards/card_renderer.dart';
 import 'cards/deal_cards.dart';
 import 'ui.dart';
+import 'voice_player.dart';
 
 class ChatView extends StatefulWidget {
   const ChatView({
@@ -48,6 +52,12 @@ class _ChatViewState extends State<ChatView> {
   final _scroll = ScrollController();
   final _input = TextEditingController();
 
+  // Voice note recording (mic button when the text box is empty).
+  VoiceRecorder? _recorder;
+  Timer? _recTick;
+  int _recMs = 0;
+  bool get _recording => _recorder?.isRecording ?? false;
+
   @override
   void initState() {
     super.initState();
@@ -59,9 +69,40 @@ class _ChatViewState extends State<ChatView> {
 
   @override
   void dispose() {
+    _recTick?.cancel();
+    _recorder?.cancel().whenComplete(() => _recorder?.dispose());
     _scroll.dispose();
     _input.dispose();
     super.dispose();
+  }
+
+  Future<void> _startRecording() async {
+    final r = _recorder ??= VoiceRecorder();
+    if (!await r.start()) {
+      if (mounted) showToast(context, context.t('chat.mic_denied'));
+      return;
+    }
+    final started = DateTime.now();
+    _recTick = Timer.periodic(const Duration(milliseconds: 250), (_) => setState(() => _recMs = DateTime.now().difference(started).inMilliseconds));
+    setState(() => _recMs = 0);
+  }
+
+  Future<void> _cancelRecording() async {
+    _recTick?.cancel();
+    await _recorder?.cancel();
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _sendRecording() async {
+    _recTick?.cancel();
+    final clip = await _recorder?.stop();
+    if (mounted) setState(() {});
+    if (clip == null) return;
+    try {
+      await widget.controller.sendVoice(clip);
+    } catch (_) {
+      if (mounted) showToast(context, context.t('chat.voice_failed'));
+    }
   }
 
   void _send() {
@@ -160,12 +201,16 @@ class _ChatViewState extends State<ChatView> {
       case ccVoice:
         final tr = c.translations['${m.id}:v'];
         final transcript = asStr(m.content['transcript']);
+        final audio = asStr(m.content['audioUrl']);
+        final api = c.api;
         body = MessageBubble(
-          text: transcript.isEmpty ? context.t('chat.voice_note') : transcript,
+          text: transcript.isEmpty ? context.t(m.status == SendStatus.sending ? 'chat.transcribing' : 'chat.voice_note') : transcript,
           mine: m.mine,
           sentAt: m.sentAt,
           status: m.status,
           voice: true,
+          voiceUrl: audio.isEmpty || audio.startsWith('blob:') || api == null ? null : api.absoluteUrl(audio),
+          voiceMs: asInt(m.content['durationMs']),
           translation: tr,
           showOriginal: c.showOriginal.contains('${m.id}:v'),
           onToggleOriginal: () => c.toggleOriginal('${m.id}:v'),
@@ -200,12 +245,19 @@ class _ChatViewState extends State<ChatView> {
 
   Widget _composer(BuildContext context) {
     final hasText = _input.text.trim().isNotEmpty;
+    final canRecord = widget.controller.api != null;
+    // Send when there is text, record / stop-and-send for a voice note otherwise.
+    final (IconData icon, String label, VoidCallback? action, bool strong) = _recording
+        ? (Icons.send_rounded, context.t('chat.send'), _sendRecording, true)
+        : hasText || !canRecord
+            ? (Icons.arrow_upward_rounded, context.t('chat.send'), hasText ? _send : null, hasText)
+            : (Icons.mic_rounded, context.t('chat.hold_to_talk'), _startRecording, true);
     return Container(
       decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.line))),
       padding: EdgeInsets.fromLTRB(12, 8, 12, 8 + MediaQuery.paddingOf(context).bottom),
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Expanded(
-          child: TextField(
+          child: _recording ? _recordingBar(context) : TextField(
             controller: _input,
             minLines: 1,
             maxLines: 5,
@@ -229,22 +281,37 @@ class _ChatViewState extends State<ChatView> {
           ),
         ),
         const SizedBox(width: 8),
-        Material(
-          color: hasText ? AppColors.primary : AppColors.primarySoft,
-          shape: const CircleBorder(),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: hasText ? _send : null,
-            child: SizedBox(
-              width: 48,
-              height: 48,
-              child: Icon(Icons.arrow_upward_rounded, color: AppColors.white, semanticLabel: context.t('chat.send')),
+        Tooltip(
+          message: label,
+          child: Material(
+            key: const ValueKey('composer-action'),
+            color: strong ? AppColors.primary : AppColors.primarySoft,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: action,
+              child: SizedBox(width: 48, height: 48, child: Icon(icon, color: AppColors.white, semanticLabel: label)),
             ),
           ),
         ),
       ]),
     );
   }
+
+  Widget _recordingBar(BuildContext context) => Container(
+        key: const ValueKey('recording-bar'),
+        height: 48,
+        padding: const EdgeInsets.only(left: 16, right: 4),
+        decoration: BoxDecoration(color: AppColors.dangerTint, borderRadius: AppRadius.all(24)),
+        child: Row(children: [
+          const Icon(Icons.fiber_manual_record_rounded, size: 14, color: AppColors.danger),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text('${context.t('chat.recording')} · ${callDuration(_recMs / 1000)}', style: AppFonts.body(size: 15, weight: FontWeight.w600, color: AppColors.danger)),
+          ),
+          TextButton(key: const ValueKey('recording-cancel'), onPressed: _cancelRecording, child: Text(context.t('chat.cancel_recording'))),
+        ]),
+      );
 }
 
 class MessageBubble extends StatelessWidget {
@@ -260,6 +327,8 @@ class MessageBubble extends StatelessWidget {
     this.onRetryTranslation,
     this.onRetrySend,
     this.voice = false,
+    this.voiceUrl,
+    this.voiceMs = 0,
   });
 
   final String text;
@@ -272,6 +341,10 @@ class MessageBubble extends StatelessWidget {
   final VoidCallback? onRetryTranslation;
   final VoidCallback? onRetrySend;
   final bool voice;
+
+  /// Voice note audio (absolute URL) and length; the bubble shows a player above the transcript.
+  final String? voiceUrl;
+  final int voiceMs;
 
   @override
   Widget build(BuildContext context) {
@@ -294,12 +367,8 @@ class MessageBubble extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           if (voice)
             Padding(
-              padding: const EdgeInsets.only(bottom: 3),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.mic_rounded, size: 15, color: AppColors.primary),
-                const SizedBox(width: 4),
-                Text(context.t('chat.voice_note'), style: AppFonts.body(size: 12, weight: FontWeight.w700, color: AppColors.primary)),
-              ]),
+              padding: const EdgeInsets.only(bottom: 4),
+              child: VoicePlayer(url: voiceUrl, durationMs: voiceMs),
             ),
           Text(shown, style: AppFonts.body(size: 15.5, color: status == SendStatus.blocked ? AppColors.meta : fg)),
           if (status == SendStatus.blocked || shown.contains(moderationMask))

@@ -2,14 +2,17 @@
 // Screens hook in with onSend / onChip / onEmpty to notify the server (client → server notify
 // pattern from docs/BUILD_CONTRACT.md).
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import '../api/api_client.dart';
 import '../api/json.dart';
 import 'chat_engine.dart';
 import 'chat_models.dart';
 import 'moderation.dart';
 import 'translator.dart';
+import 'voice_recorder.dart';
 
 typedef SendHook = Future<void> Function(String text, String messageId);
 typedef ChipHook = Future<void> Function(String chipId, String label, String? messageId);
@@ -35,7 +38,11 @@ class ChatController extends ChangeNotifier {
     this.echoChips = true,
     this.aiReplies = false,
     this.prepare,
+    this.api,
   }) : engine = engine ?? ChatEngine.instance;
+
+  /// Needed to send voice notes (upload + transcription at /api/voice/stt); null hides the mic.
+  final ApiClient? api;
 
   final ChatChannel channel;
   final ChatEngine engine;
@@ -207,6 +214,46 @@ class ChatController extends ChangeNotifier {
     _notify();
     final hook = onSend;
     if (hook != null) await _runHook(() => hook(t, sent.id));
+  }
+
+  /// Voice note: upload the clip (the server stores it and transcribes it), send a CC:Voice message with the
+  /// transcript, then notify the server with the transcript like a typed message. Mirrors web ChatView.sendVoice.
+  Future<void> sendVoice(VoiceClip clip) async {
+    final api = this.api;
+    if (api == null) return;
+    final localId = _localId();
+    _messages = [
+      ..._messages,
+      ChatMessage(id: localId, channel: channel, senderId: engine.myId, type: ccVoice, content: {'audioUrl': '', 'durationMs': clip.durationMs, 'lang': myLang, 'transcript': ''}, sentAt: DateTime.now().millisecondsSinceEpoch, mine: true, status: SendStatus.sending),
+    ];
+    _notify();
+    try {
+      final stt = asMap(await api.upload(
+        '/api/voice/stt',
+        field: 'audio',
+        bytes: await File(clip.path).readAsBytes(),
+        filename: 'voice.m4a',
+        contentType: VoiceClip.contentType,
+        fields: {'lang': myLang, 'durationMs': '${clip.durationMs}'},
+      ));
+      final payload = <String, String>{
+        'audioUrl': asStr(stt['audioUrl']),
+        'durationMs': '${asInt(stt['durationMs']) > 0 ? asInt(stt['durationMs']) : clip.durationMs}',
+        'lang': asStr(stt['lang'], myLang),
+        'transcript': asStr(stt['text']),
+      };
+      final sent = await engine.sendCustom(channel, ccVoice, payload);
+      _messages = upsertMessage(_messages, sent.copyWith(localId: localId, content: payload));
+      _startThinking();
+      _notify();
+      final hook = onSend;
+      if (hook != null && payload['transcript']!.isNotEmpty) await _runHook(() => hook(payload['transcript']!, sent.id));
+    } catch (_) {
+      _markFailed(localId);
+      rethrow;
+    } finally {
+      unawaited(File(clip.path).delete().then((_) {}, onError: (_) {}));
+    }
   }
 
   Future<void> chip(String chipId, String label) async {

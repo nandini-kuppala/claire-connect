@@ -118,7 +118,16 @@
     "translated_show_original": "Translated · Show original",
     "show_translation": "Show translation",
     "translate_retry": "Couldn't translate · Retry",
-    "load_failed": "Couldn't load this chat"
+    "load_failed": "Couldn't load this chat",
+    "recording": "Recording",
+    "voice_failed": "Could not send the voice note. Try again.",
+    "play": "Play",
+    "pause": "Pause",
+    "tap_stop": "Tap send when done",
+    "transcribing": "Sending voice note…",
+    "mic_denied": "Microphone is blocked. Allow mic access to send voice notes.",
+    "hold_to_talk": "Hold to talk · tap to record",
+    "cancel_recording": "Cancel"
   },
   "cards": {
     "agent_joined": "{name} from the Trade Desk joined to help",
