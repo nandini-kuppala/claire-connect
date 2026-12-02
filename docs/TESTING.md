@@ -31,6 +31,7 @@ SC_ENABLED=1 MONGODB_DB=nexconn_sc_dev PORT=8787 npm run dev
 | One pair, chat + call | `node scripts/pair-check.mjs [--pair=N]` | light; meant for a schedule (below) |
 | Load | `node scripts/sc-load-nexconn.mjs 30 120` | 30 Nexconn connections; heavy, run rarely |
 | Mobile live smoke | `cd mobile && flutter test integration_test/live_smoke_test.dart -d <device>` | sign-in, connect, history, every screen |
+| Mobile calls | `node scripts/call-answer.mjs [--dial=audio --dial-after=60] --hangup-after=5` + `flutter test integration_test/call_live_test.dart --plain-name "…" -d <device>` | phone → web and web → phone voice on a simulator or device; see the test's header |
 
 ### Scheduled pair checks
 

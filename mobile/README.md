@@ -149,7 +149,9 @@ of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexcon
 - Deal chat header: voice and video buttons (`deal_screen.dart`). After the callee accepts, the app opens that
   deal chat. `CC:Call` lines ("Voice call · 2:31", "Call declined") show in chats and inbox previews.
 - Permissions: microphone and camera (Android manifest, iOS Info.plist, `permission_handler` asks at the first
-  call). `compileSdk` is 37 because `permission_handler` 13 needs it.
+  call). `compileSdk` is 37 because `permission_handler` 13 needs it. Requests go one at a time and are skipped
+  when already granted: a ringing call and the page's answer both ask, and the OS refuses a second request while
+  one is open (iOS `ERROR_ALREADY_REQUESTING_PERMISSIONS`, which left an answered call at "connecting").
 - `WEB_BASE` defaults to `API_BASE`. The page needs https or localhost for the microphone: for a local server use
   `adb reverse tcp:5173 tcp:5173 && adb reverse tcp:8787 tcp:8787` and
   `--dart-define=API_BASE=http://localhost:8787 --dart-define=WEB_BASE=http://localhost:5173`. Debug builds allow
@@ -157,7 +159,10 @@ of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexcon
 - `/embed/call` is deployed (merged to `main` on 1 Dec 2026 and checked on production with a real call).
 - Tested 1 Dec 2026 (Android emulator ↔ web): phone → web voice (phone hangs up), web → phone voice (web hangs
   up), phone video both ways (both cameras live), decline, accept while on Home (opens the deal), voice → video
-  switch, Back during a call (call stays). The iOS build compiles; iOS calls were not run.
+  switch, Back during a call (call stays).
+- Tested 2 Dec 2026 with `integration_test/call_live_test.dart` + `scripts/call-answer.mjs` (Lakshmi on the web):
+  phone → web and web → phone voice, each rang, connected and ended, on the iOS 26.3 simulator (iPhone 17 Pro)
+  and the Android emulator. Video was not run on iOS (the simulator has no camera).
 
 ## Device test (1 Dec 2026, Android emulator Pixel 7 + iOS 26.3 simulator, local dev server)
 
