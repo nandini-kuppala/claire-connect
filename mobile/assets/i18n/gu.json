@@ -373,7 +373,13 @@
     "summary_voice": "વૉઇસ કૉલ · {time}",
     "summary_video": "વીડિયો કૉલ · {time}",
     "missed_voice": "મિસ્ડ વૉઇસ કૉલ",
-    "missed_video": "મિસ્ડ વીડિયો કૉલ"
+    "missed_video": "મિસ્ડ વીડિયો કૉલ",
+    "accept": "ઉપાડો",
+    "decline": "નકારો",
+    "incoming_voice": "વૉઇસ કૉલ આવી રહ્યો છે",
+    "incoming_video": "વીડિયો કૉલ આવી રહ્યો છે",
+    "ended": "કૉલ પૂરો થયો",
+    "no_answer": "જવાબ નથી"
   },
   "rating": {
     "rate_title": "{name}ને રેટ કરો",

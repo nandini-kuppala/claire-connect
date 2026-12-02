@@ -373,7 +373,13 @@
     "summary_voice": "ভয়েস কল · {time}",
     "summary_video": "ভিডিও কল · {time}",
     "missed_voice": "মিসড ভয়েস কল",
-    "missed_video": "মিসড ভিডিও কল"
+    "missed_video": "মিসড ভিডিও কল",
+    "accept": "ধরুন",
+    "decline": "কেটে দিন",
+    "incoming_voice": "ভয়েস কল আসছে",
+    "incoming_video": "ভিডিও কল আসছে",
+    "ended": "কল শেষ",
+    "no_answer": "উত্তর নেই"
   },
   "rating": {
     "rate_title": "{name}-কে রেটিং দিন",

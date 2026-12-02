@@ -6,6 +6,8 @@
 //   ccEmbed.signIn(token)              use the app's session token, load /api/me, connect chat + calls
 //   ccEmbed.call(json)                 {peer: CallPeer, media: 'audio'|'video', channelId?, conversationId?}
 //   ccEmbed.hangUp()                   end / decline / close whatever is on screen
+//   ccEmbed.accept()                   answer the ringing call (the user already tapped Accept on the phone's own
+//                                      call screen, shown from a push while the app was closed)
 //   ccEmbed.signOut()
 // Page → Flutter (JavaScript channel `CCCall`, one JSON string per message):
 //   {type:'ready'} once the bridge exists · {type:'chat', state} when the Nexconn connection changes
@@ -14,7 +16,7 @@
 import { useEffect } from 'react';
 import { engine } from '../chat/engine';
 import { useSession } from '../store/session';
-import { hangUp, startCall, useCallStore, type CallMedia, type CallPeer } from './service';
+import { acceptCall, hangUp, startCall, useCallStore, type CallMedia, type CallPeer } from './service';
 
 declare global {
   interface Window {
@@ -65,6 +67,7 @@ export function EmbedCall() {
         return true;
       },
       hangUp: () => hangUp(),
+      accept: () => acceptCall(),
       signOut: async () => {
         await engine.disconnect();
         useSession.getState().logout();

@@ -6,7 +6,9 @@
 // so incoming calls ring whenever the app is open.
 //
 // Bridge (see embed.tsx): Flutter → page `ccEmbed.signIn(token)`, `ccEmbed.call(json)`, `ccEmbed.hangUp()`,
-// `ccEmbed.signOut()`; page → Flutter on the `CCCall` JavaScript channel: ready / chat / call / open messages.
+// `ccEmbed.accept()`, `ccEmbed.signOut()`; page → Flutter on the `CCCall` JavaScript channel: ready / chat / call /
+// open messages. A call accepted on the phone's own call screen (call_push.dart, while the app was closed) is
+// answered here as soon as the page reports it ringing: see [acceptWhenRinging].
 import 'dart:async';
 import 'dart:convert';
 
@@ -64,11 +66,25 @@ Future<bool> askOsPermissions({required bool video}) async {
 }
 
 class CallBridge extends ChangeNotifier {
-  CallBridge({this.webBase = kWebBase, this._asker = askOsPermissions});
+  CallBridge({this.webBase = kWebBase, this._asker = askOsPermissions, Future<void> Function(String js)? runJs}) : _runJsOverride = runJs;
 
   final String webBase;
   final PermissionAsker _asker;
   final _asking = SerialQueue();
+
+  /// Runs page JavaScript (the WebView; a fake in tests).
+  final Future<void> Function(String js)? _runJsOverride;
+  Future<void> _runJs(String js) => _runJsOverride?.call(js) ?? _controller?.runJavaScript(js).catchError((_) {}) ?? Future<void>.value();
+
+  /// How long an Accept from the phone's call screen waits for the call to reach the page (connect + late join).
+  static const acceptWindow = Duration(seconds: 45);
+
+  /// A call the user already accepted on the phone's call screen: answer it when it rings here.
+  ({String conversationId, DateTime until})? _pendingAccept;
+  String? get pendingAccept => _pendingAccept != null && _pendingAccept!.until.isAfter(DateTime.now()) ? _pendingAccept!.conversationId : null;
+
+  /// Conversation of the call on screen (from the page), e.g. to match an accepted push.
+  String? conversationId;
 
   /// Opens a conversation (set by the app once its navigator exists).
   void Function(String conversationId)? onOpenConversation;
@@ -122,7 +138,22 @@ class CallBridge extends ChangeNotifier {
     await c.runJavaScript('window.ccEmbed && window.ccEmbed.call(${jsonEncode(payload)})');
   }
 
-  Future<void> hangUp() async => _controller?.runJavaScript('window.ccEmbed && window.ccEmbed.hangUp()').catchError((_) {});
+  Future<void> hangUp() => _runJs('window.ccEmbed && window.ccEmbed.hangUp()');
+
+  /// The user accepted a call on the phone's own call screen: answer it here when it rings (now, if it already is).
+  void acceptWhenRinging(String conversationId) {
+    _pendingAccept = (conversationId: conversationId, until: DateTime.now().add(acceptWindow));
+    if (phase == 'incoming' && this.conversationId == conversationId) _answerPending();
+  }
+
+  void _answerPending() {
+    _pendingAccept = null;
+    unawaited(_runJs('window.ccEmbed && window.ccEmbed.accept()'));
+  }
+
+  /// For tests: a message from the page, as the `CCCall` channel delivers it.
+  @visibleForTesting
+  void handlePageMessage(String raw) => _onMessage(raw);
 
   WebViewController _create() {
     final PlatformWebViewControllerCreationParams params = WebViewPlatform.instance is WebKitWebViewPlatform
@@ -187,8 +218,10 @@ class CallBridge extends ChangeNotifier {
         final next = '${m['phase']}';
         media = '${m['media'] ?? 'audio'}';
         availability = '${m['availability'] ?? availability}';
+        conversationId = m['conversationId'] is String ? m['conversationId'] as String : null;
         if (next == 'incoming' && phase != 'incoming') unawaited(_permissions(video: media == 'video'));
         phase = next;
+        if (next == 'incoming' && pendingAccept != null && pendingAccept == conversationId) _answerPending();
         notifyListeners();
       case 'open':
         final id = m['conversationId'];

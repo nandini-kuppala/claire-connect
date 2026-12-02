@@ -373,7 +373,13 @@
     "summary_voice": "व्हॉइस कॉल · {time}",
     "summary_video": "व्हिडिओ कॉल · {time}",
     "missed_voice": "मिस्ड व्हॉइस कॉल",
-    "missed_video": "मिस्ड व्हिडिओ कॉल"
+    "missed_video": "मिस्ड व्हिडिओ कॉल",
+    "accept": "उचला",
+    "decline": "नाकारा",
+    "incoming_voice": "व्हॉइस कॉल येत आहे",
+    "incoming_video": "व्हिडिओ कॉल येत आहे",
+    "ended": "कॉल संपला",
+    "no_answer": "उत्तर नाही"
   },
   "rating": {
     "rate_title": "{name} ला रेटिंग द्या",

@@ -11,6 +11,7 @@ import type * as CallSdkModule from '@nexconn/call';
 import type { NCCallEngine, NCCallEndReason as EndReason, NCCallSession } from '@nexconn/call';
 import { CC_CALL, type CallOutcome, type CallPayload } from '@shared/cards';
 import { engine, type Channel } from '../chat/engine';
+import { ringPhone, stopRingingPhone } from './ringPush';
 import { useSession } from '../store/session';
 import type { TrustLike } from '../components/TrustBadge';
 
@@ -393,6 +394,8 @@ export async function startCall(peer: CallPeer, media: CallMedia, context: CallC
   }
   set({ callId: r.callId ?? null });
   if (r.callId) startRingGuard(r.callId);
+  // Wake the callee's phone if their app is closed (push); the call itself still rings through Nexconn.
+  if (r.callId && context.conversationId) ringPhone({ callId: r.callId, conversationId: context.conversationId, toUserId: peer.userId, media });
   // Busy line: Nexconn still alerts the callee (call waiting). If they really are on a call, their app turns this
   // one away and we show "busy"; if the server's busy state is stale (e.g. after a reload mid-call) they can answer.
   if (r.busyLineUserList?.some((u) => u.userId === peer.userId)) {
@@ -565,6 +568,7 @@ function finish(result: CallResult, outcome: CallOutcome | null, reason?: EndRea
   finishedCallId = st.callId;
   stopRing();
   stopWatch();
+  if (st.direction === 'out') stopRingingPhone(st.callId, 'ended');
   const durationSec = st.startedAt ? Math.round((Date.now() - st.startedAt) / 1000) : 0;
   set({ phase: 'ended', result, durationSec, videoRequest: null });
   releaseViews(st.peer?.userId);
@@ -730,6 +734,7 @@ const handler: CallSdkModule.NCCallEventHandler = {
     const st = get();
     if (st.phase === 'ended' || st.phase === 'idle' || (st.callId && session.getCallId() !== st.callId)) return; // late event
     set({ phase: 'active', callId: session.getCallId(), startedAt: st.startedAt ?? Date.now(), media: mediaOf(session) });
+    if (st.direction === 'out') stopRingingPhone(session.getCallId(), 'answered');
     startWatch(session.getCallId());
     void countDevices();
     console.info(`[call] connected · callId ${session.getCallId()}`);

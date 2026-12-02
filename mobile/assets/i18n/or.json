@@ -373,7 +373,13 @@
     "summary_voice": "ଭଏସ୍ କଲ୍ · {time}",
     "summary_video": "ଭିଡିଓ କଲ୍ · {time}",
     "missed_voice": "ମିସ୍ଡ୍ ଭଏସ୍ କଲ୍",
-    "missed_video": "ମିସ୍ଡ୍ ଭିଡିଓ କଲ୍"
+    "missed_video": "ମିସ୍ଡ୍ ଭିଡିଓ କଲ୍",
+    "accept": "ଉଠାନ୍ତୁ",
+    "decline": "କାଟନ୍ତୁ",
+    "incoming_voice": "ଭଏସ୍ କଲ୍ ଆସୁଛି",
+    "incoming_video": "ଭିଡିଓ କଲ୍ ଆସୁଛି",
+    "ended": "କଲ୍ ଶେଷ ହେଲା",
+    "no_answer": "ଉତ୍ତର ନାହିଁ"
   },
   "rating": {
     "rate_title": "{name}ଙ୍କୁ ରେଟିଂ ଦିଅନ୍ତୁ",
