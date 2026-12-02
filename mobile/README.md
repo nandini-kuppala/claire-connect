@@ -85,8 +85,12 @@ lib/
   i18n/       asset string tables, English fallback, {placeholder} filling, language list
   theme/      design tokens (white base, teal #1F8C73, brand #3DB394, navy #13203B)
   cards/      typed card payloads and formatting
-  widgets/    brand marks, shared UI, chat view, cards
-  screens/    login, language, onboarding, shell, home, Claire, results, inbox, deal, orders, profile, updates
+  goods/      Goods quantities and dates, record kinds, request bodies for the recording forms (no widgets)
+  call/       web call layer in a hidden WebView, call bridge, call line in chats
+  widgets/    brand marks, shared UI, chat view, cards, Goods form fields
+  screens/    login, language, onboarding, shell, home, Claire, results, inbox, deal, orders, profile, updates,
+              Goods (tab, record, recording forms and pickers)
+tool/         port_strings.mjs (copies web strings into assets/i18n), gen_icons.sh
 ```
 
 ## Checks
@@ -98,7 +102,7 @@ flutter test integration_test/live_smoke_test.dart -d <simulator>     # live: lo
 flutter test test_render/screens_render_test.dart --update-goldens    # live, offscreen screenshots
 ```
 
-`test/screen_sweep_test.dart` renders ten screens with recorded API data (`test/fixtures/api.json`) on a
+`test/screen_sweep_test.dart` renders the main screens (including every Goods recording form) with recorded API data (`test/fixtures/api.json`) on a
 360 × 640 phone in English and Tamil at text 1.0 and 1.3, with real fonts, and fails on any layout overflow,
 tap target under 44 × 44 or unlabelled tap target. Refresh the fixtures from the dev server when the API changes.
 
@@ -119,13 +123,17 @@ Nexconn calls are not available in that run, so the chat cards are drawn from sa
   view the seller's store.
 - **Storefront** and **Compare** (side by side, best value per row).
 - **Goods** (for businesses with the supply-chain feature): out with others, coming in (confirm records),
-  in my unit.
+  in my unit, and **Record**: send for work, got back from work (with the balance and "anything else
+  coming?"), received for work, buy, sell, return to supplier, give / lend a sample, buyer returned, collect,
+  move between places. Short stock offers the owner "Record anyway" with a reason; after a save the tab offers
+  Undo while the server allows it. Same endpoints and wording as the web forms (`goods/record_body.dart`,
+  tested in `test/goods_recording_test.dart`).
 - App icon and splash (`tool/gen_icons.sh`, `tool/flutter_native_splash.yaml`).
 
 ## Known limitations
 
-- Goods: recording new work (send for work, got back, buy / sell, adjust) and disputes stay on the web app;
-  the phone shows the lists and confirms records.
+- Goods on the web only: made here, stock corrections (count, regrade, write off), fire / theft / flood,
+  disputes, the size × colour grid, DC photos, reports and bills. Records are saved online (no offline queue).
 - Claire's replies, listing titles and the results recommendation note come from the server, in the
   server's language and wording.
 - Translation uses only the server (`POST /api/translate`, 15 s limit). The web app also runs Nexconn

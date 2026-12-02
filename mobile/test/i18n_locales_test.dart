@@ -11,7 +11,7 @@ Map<String, String> _table(String lang) => I18n.parseTable(File('assets/i18n/$la
 List<String> _placeholders(String s) => RegExp(r'\{(\w+)\}').allMatches(s).map((m) => m.group(1)!).toList()..sort();
 
 /// Keys whose value is legitimately identical in every language (names and pure formats).
-const _sameAsEnglish = {'claire.title', 'inbox.claire', 'inbox.updates', 'results.max_price', 'order.dispatch_line', 'storefront.ratings_n', 'storefront.per'};
+const _sameAsEnglish = {'claire.title', 'inbox.claire', 'inbox.updates', 'results.max_price', 'order.dispatch_line', 'storefront.ratings_n', 'storefront.per', 'goods_rec.a_gsm'};
 
 /// Terms that stay in Latin script in every language.
 const _keepAsIs = ['CLAIRE', 'Claire', 'Nexconn', 'GST', 'OTP', 'GSM', '₹'];

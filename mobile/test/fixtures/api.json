@@ -1513,5 +1513,1268 @@
    }
   ],
   "photos": []
+ },
+ "sc_templates": {
+  "processes": [
+   {
+    "_id": "pt_knitting",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "mass_losing",
+    "default_turnaround_days": 4,
+    "id": "pt_knitting",
+    "input_forms": [
+     "yarn"
+    ],
+    "itc04_nature": "knitting",
+    "key": "knitting",
+    "labels": {
+     "en": "Knitting",
+     "ta": "நிட்டிங்",
+     "hi": "निटिंग"
+    },
+    "loss_norm_pct": 2,
+    "output_forms": [
+     "fabric"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_input_mass",
+    "rework_turnaround_days": 3,
+    "updated_at": 1796155144612,
+    "order": 0
+   },
+   {
+    "_id": "pt_dyeing",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "mass_losing",
+    "default_turnaround_days": 6,
+    "id": "pt_dyeing",
+    "input_forms": [
+     "fabric",
+     "yarn"
+    ],
+    "itc04_nature": "dyeing",
+    "key": "dyeing",
+    "labels": {
+     "en": "Dyeing",
+     "ta": "டையிங்",
+     "hi": "डाइंग"
+    },
+    "loss_norm_pct": 7,
+    "output_forms": [
+     "fabric",
+     "yarn"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_input_mass",
+    "rework_turnaround_days": 7,
+    "updated_at": 1796155144612,
+    "order": 1
+   },
+   {
+    "_id": "pt_compacting",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "mass_losing",
+    "default_turnaround_days": 2,
+    "id": "pt_compacting",
+    "input_forms": [
+     "fabric"
+    ],
+    "itc04_nature": "compacting",
+    "key": "compacting",
+    "labels": {
+     "en": "Compacting",
+     "ta": "காம்பாக்டிங்",
+     "hi": "कॉम्पैक्टिंग"
+    },
+    "loss_norm_pct": 1,
+    "output_forms": [
+     "fabric"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_input_mass",
+    "rework_turnaround_days": 2,
+    "updated_at": 1796155144612,
+    "order": 2
+   },
+   {
+    "_id": "pt_printing_fabric",
+    "billable_grades": [
+     "A"
+    ],
+    "calendar": "default",
+    "conservation_kind": "mass_losing",
+    "default_turnaround_days": 5,
+    "id": "pt_printing_fabric",
+    "input_forms": [
+     "fabric"
+    ],
+    "itc04_nature": "printing",
+    "key": "printing_fabric",
+    "labels": {
+     "en": "Fabric printing",
+     "ta": "துணி பிரிண்டிங்",
+     "hi": "कपड़ा छपाई"
+    },
+    "loss_norm_pct": 1.5,
+    "output_forms": [
+     "fabric"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_input_mass",
+    "rework_turnaround_days": 4,
+    "updated_at": 1796155144612,
+    "order": 3
+   },
+   {
+    "_id": "pt_printing_panels",
+    "billable_grades": [
+     "A"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 4,
+    "id": "pt_printing_panels",
+    "input_forms": [
+     "panel",
+     "garment"
+    ],
+    "itc04_nature": "printing",
+    "key": "printing_panels",
+    "labels": {
+     "en": "Printing",
+     "ta": "பிரிண்டிங்",
+     "hi": "प्रिंटिंग"
+    },
+    "loss_norm_pct": 1.5,
+    "output_forms": [
+     "panel",
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_good_output_piece",
+    "rework_turnaround_days": 3,
+    "updated_at": 1796155144612,
+    "order": 4
+   },
+   {
+    "_id": "pt_embroidery",
+    "billable_grades": [
+     "A"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 4,
+    "id": "pt_embroidery",
+    "input_forms": [
+     "panel",
+     "garment"
+    ],
+    "itc04_nature": "embroidery",
+    "key": "embroidery",
+    "labels": {
+     "en": "Embroidery",
+     "ta": "எம்ப்ராய்டரி",
+     "hi": "कढ़ाई"
+    },
+    "loss_norm_pct": 1,
+    "output_forms": [
+     "panel",
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_good_output_piece",
+    "rework_turnaround_days": 3,
+    "updated_at": 1796155144612,
+    "order": 5
+   },
+   {
+    "_id": "pt_cutting",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "unit_changing",
+    "default_turnaround_days": 1,
+    "id": "pt_cutting",
+    "input_forms": [
+     "fabric"
+    ],
+    "itc04_nature": "cutting",
+    "key": "cutting",
+    "labels": {
+     "en": "Cutting",
+     "ta": "கட்டிங்",
+     "hi": "कटिंग"
+    },
+    "loss_norm_pct": 8,
+    "output_forms": [
+     "panel",
+     "kit"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612,
+    "order": 6
+   },
+   {
+    "_id": "pt_stitching",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "assembling",
+    "default_turnaround_days": 6,
+    "id": "pt_stitching",
+    "input_forms": [
+     "kit",
+     "panel",
+     "trim",
+     "component"
+    ],
+    "itc04_nature": "stitching",
+    "key": "stitching",
+    "labels": {
+     "en": "Stitching",
+     "ta": "தையல்",
+     "hi": "सिलाई"
+    },
+    "loss_norm_pct": 2,
+    "output_forms": [
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_good_output_piece",
+    "rework_turnaround_days": 3,
+    "updated_at": 1796155144612,
+    "order": 7
+   },
+   {
+    "_id": "pt_button_attach",
+    "billable_grades": [
+     "A"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 2,
+    "id": "pt_button_attach",
+    "input_forms": [
+     "garment",
+     "trim"
+    ],
+    "itc04_nature": "kaja-button",
+    "key": "button_attach",
+    "labels": {
+     "en": "Kaja and buttons",
+     "ta": "காஜா பட்டன்",
+     "hi": "काज बटन"
+    },
+    "loss_norm_pct": 0.5,
+    "output_forms": [
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_good_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612,
+    "order": 8
+   },
+   {
+    "_id": "pt_checking",
+    "billable_grades": [
+     "A",
+     "B",
+     "rework",
+     "reject"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 1,
+    "id": "pt_checking",
+    "input_forms": [
+     "garment"
+    ],
+    "itc04_nature": "checking",
+    "key": "checking",
+    "labels": {
+     "en": "Checking",
+     "ta": "செக்கிங்",
+     "hi": "चेकिंग"
+    },
+    "loss_norm_pct": 0,
+    "output_forms": [
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612,
+    "order": 9
+   },
+   {
+    "_id": "pt_ironing",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 1,
+    "id": "pt_ironing",
+    "input_forms": [
+     "garment"
+    ],
+    "itc04_nature": "ironing",
+    "key": "ironing",
+    "labels": {
+     "en": "Ironing",
+     "ta": "அயர்னிங்",
+     "hi": "प्रेस"
+    },
+    "loss_norm_pct": 0,
+    "output_forms": [
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612,
+    "order": 10
+   },
+   {
+    "_id": "pt_packing",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "assembling",
+    "default_turnaround_days": 1,
+    "id": "pt_packing",
+    "input_forms": [
+     "garment",
+     "trim"
+    ],
+    "itc04_nature": "packing",
+    "key": "packing",
+    "labels": {
+     "en": "Packing",
+     "ta": "பேக்கிங்",
+     "hi": "पैकिंग"
+    },
+    "loss_norm_pct": 0,
+    "output_forms": [
+     "pack"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612,
+    "order": 11
+   },
+   {
+    "_id": "pt_garment_washing",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "count_preserving",
+    "default_turnaround_days": 3,
+    "id": "pt_garment_washing",
+    "input_forms": [
+     "garment"
+    ],
+    "itc04_nature": "washing",
+    "key": "garment_washing",
+    "labels": {
+     "en": "Garment washing",
+     "ta": "கார்மென்ட் வாஷிங்",
+     "hi": "गारमेंट वॉशिंग"
+    },
+    "loss_norm_pct": 0.5,
+    "output_forms": [
+     "garment"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 2,
+    "updated_at": 1796155144612,
+    "order": 12
+   },
+   {
+    "_id": "pt_make_sets",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "assembling",
+    "default_turnaround_days": 1,
+    "id": "pt_make_sets",
+    "in_house_only": true,
+    "input_forms": [
+     "garment",
+     "pack",
+     "trim"
+    ],
+    "itc04_nature": "packing",
+    "key": "make_sets",
+    "labels": {
+     "en": "Make sets",
+     "ta": "செட் செய்",
+     "hi": "सेट बनाना"
+    },
+    "loss_norm_pct": 0,
+    "order": 13,
+    "output_forms": [
+     "pack"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612
+   },
+   {
+    "_id": "pt_unpack",
+    "billable_grades": [
+     "A",
+     "B"
+    ],
+    "calendar": "default",
+    "conservation_kind": "disassembling",
+    "default_turnaround_days": 1,
+    "id": "pt_unpack",
+    "in_house_only": true,
+    "input_forms": [
+     "pack"
+    ],
+    "itc04_nature": "packing",
+    "key": "unpack",
+    "labels": {
+     "en": "Unpack",
+     "ta": "பிரி",
+     "hi": "खोलना"
+    },
+    "loss_norm_pct": 0,
+    "order": 14,
+    "output_forms": [
+     "garment",
+     "pack"
+    ],
+    "owner_business_id": null,
+    "rate_basis": "per_output_piece",
+    "rework_turnaround_days": 1,
+    "updated_at": 1796155144612
+   }
+  ],
+  "materials": [
+   {
+    "_id": "mt_knit_fabric",
+    "allowed_units": [
+     "kg",
+     "g",
+     "rolls"
+    ],
+    "attributes": [
+     {
+      "key": "state",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "grey",
+       "rfd",
+       "dyed",
+       "finished",
+       "printed"
+      ],
+      "required": true
+     },
+     {
+      "key": "structure",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "single jersey",
+       "lycra single jersey",
+       "interlock",
+       "rib 1x1",
+       "rib 2x2",
+       "pique",
+       "fleece",
+       "french terry",
+       "waffle"
+      ],
+      "required": true
+     },
+     {
+      "key": "fibre",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "gsm",
+      "role": "spec",
+      "type": "number"
+     },
+     {
+      "key": "dia",
+      "role": "spec",
+      "type": "number"
+     },
+     {
+      "key": "width_form",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "tubular",
+       "open-width"
+      ]
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "dye_lot",
+      "role": "lot",
+      "type": "text"
+     },
+     {
+      "key": "roll_no",
+      "role": "info",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "mass",
+    "form": "fabric",
+    "id": "mt_knit_fabric",
+    "key": "knit_fabric",
+    "labels": {
+     "en": "Knitted fabric",
+     "ta": "பனியன் துணி",
+     "hi": "होज़री कपड़ा"
+    },
+    "material_class_key": "weighed",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 0
+   },
+   {
+    "_id": "mt_yarn",
+    "allowed_units": [
+     "kg",
+     "g",
+     "bags"
+    ],
+    "attributes": [
+     {
+      "key": "fibre",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "count",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "spinning",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "carded",
+       "combed",
+       "compact",
+       "open-end",
+       "filament"
+      ]
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "lot_no",
+      "role": "lot",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "mass",
+    "form": "yarn",
+    "id": "mt_yarn",
+    "key": "yarn",
+    "labels": {
+     "en": "Yarn",
+     "ta": "நூல்",
+     "hi": "धागा"
+    },
+    "material_class_key": "weighed",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 1
+   },
+   {
+    "_id": "mt_collar_cuff",
+    "allowed_units": [
+     "pcs",
+     "dozen",
+     "sets"
+    ],
+    "attributes": [
+     {
+      "key": "kind",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "collar",
+       "cuff",
+       "collar+cuff set"
+      ]
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "size",
+      "role": "spec",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "count",
+    "form": "component",
+    "id": "mt_collar_cuff",
+    "key": "collar_cuff",
+    "labels": {
+     "en": "Collar / cuff",
+     "ta": "காலர் / கஃப்",
+     "hi": "कॉलर / कफ़"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 2
+   },
+   {
+    "_id": "mt_cut_panel",
+    "allowed_units": [
+     "pcs",
+     "dozen",
+     "bundles"
+    ],
+    "attributes": [
+     {
+      "key": "style",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "component",
+      "role": "spec",
+      "type": "enum",
+      "enum": [
+       "front",
+       "back",
+       "sleeve",
+       "neck rib",
+       "placket",
+       "pocket",
+       "hood",
+       "waistband"
+      ]
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "size",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "fabric_lot",
+      "role": "lot",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "count",
+    "form": "panel",
+    "id": "mt_cut_panel",
+    "key": "cut_panel",
+    "labels": {
+     "en": "Cut panels",
+     "ta": "கட்டிங் பேனல்",
+     "hi": "कटे पैनल"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 3
+   },
+   {
+    "_id": "mt_kit",
+    "allowed_units": [
+     "sets",
+     "pcs",
+     "dozen",
+     "bundles"
+    ],
+    "attributes": [
+     {
+      "key": "style",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "size",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "fabric_lot",
+      "role": "lot",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "count",
+    "form": "kit",
+    "id": "mt_kit",
+    "key": "kit",
+    "labels": {
+     "en": "Cut kits",
+     "ta": "கிட்",
+     "hi": "किट"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 4
+   },
+   {
+    "_id": "mt_garment",
+    "allowed_units": [
+     "pcs",
+     "dozen"
+    ],
+    "attributes": [
+     {
+      "key": "style",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "size",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "lot",
+      "role": "lot",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "count",
+    "form": "garment",
+    "id": "mt_garment",
+    "key": "garment",
+    "labels": {
+     "en": "Garments",
+     "ta": "ஆடைகள்",
+     "hi": "कपड़े (गारमेंट)"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 5
+   },
+   {
+    "_id": "mt_packed_garment",
+    "allowed_units": [
+     "pcs",
+     "dozen",
+     "boxes"
+    ],
+    "attributes": [
+     {
+      "key": "style",
+      "role": "spec",
+      "type": "text",
+      "required": true
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "size",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "pack",
+      "role": "spec",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "count",
+    "form": "pack",
+    "id": "mt_packed_garment",
+    "key": "packed_garment",
+    "labels": {
+     "en": "Packed goods",
+     "ta": "பேக் செய்த சரக்கு",
+     "hi": "पैक माल"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 6
+   },
+   {
+    "_id": "mt_thread",
+    "allowed_units": [
+     "m",
+     "cones"
+    ],
+    "attributes": [
+     {
+      "key": "kind",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "tex",
+      "role": "spec",
+      "type": "text"
+     },
+     {
+      "key": "colour",
+      "role": "spec",
+      "type": "text"
+     }
+    ],
+    "base_dimension": "length",
+    "form": "trim",
+    "id": "mt_thread",
+    "key": "thread",
+    "labels": {
+     "en": "Thread",
+     "ta": "நூல் கோன்",
+     "hi": "सिलाई धागा"
+    },
+    "material_class_key": "counted",
+    "owner_business_id": null,
+    "updated_at": 1796155144612,
+    "order": 7
+   }
+  ]
+ },
+ "sc_specs": {
+  "aliases": [],
+  "recent": [
+   {
+    "_id": "sp_ZNmyDhBKJTS3f2Mic7Jg",
+    "attrs": {
+     "style": "mgk6da",
+     "colour": "navy",
+     "size": "xl",
+     "pack": "single"
+    },
+    "created_at": 1795364880535,
+    "family_key": "packed_garment|mgk6da",
+    "id": "sp_ZNmyDhBKJTS3f2Mic7Jg",
+    "label_en": "Navy MGK6DA XL single · Packed goods",
+    "material_type_id": "mt_packed_garment"
+   },
+   {
+    "_id": "sp_ytwzQoDNBFNjy0LD1V2n",
+    "attrs": {
+     "style": "mgk6da",
+     "colour": "navy",
+     "size": "l",
+     "pack": "single"
+    },
+    "created_at": 1795364879919,
+    "family_key": "packed_garment|mgk6da",
+    "id": "sp_ytwzQoDNBFNjy0LD1V2n",
+    "label_en": "Navy MGK6DA L single · Packed goods",
+    "material_type_id": "mt_packed_garment"
+   },
+   {
+    "_id": "sp_kbCegsrebx1mhtX4S2Zd",
+    "attrs": {
+     "style": "mgk6da",
+     "colour": "navy",
+     "size": "m",
+     "pack": "single"
+    },
+    "created_at": 1795364879340,
+    "family_key": "packed_garment|mgk6da",
+    "id": "sp_kbCegsrebx1mhtX4S2Zd",
+    "label_en": "Navy MGK6DA M single · Packed goods",
+    "material_type_id": "mt_packed_garment"
+   },
+   {
+    "_id": "sp_UEoE4F3xpuriS9yqcyr7",
+    "attrs": {
+     "style": "mgk6da",
+     "colour": "navy",
+     "size": "s",
+     "pack": "single"
+    },
+    "created_at": 1795364878520,
+    "family_key": "packed_garment|mgk6da",
+    "id": "sp_UEoE4F3xpuriS9yqcyr7",
+    "label_en": "Navy MGK6DA S single · Packed goods",
+    "material_type_id": "mt_packed_garment"
+   }
+  ]
+ },
+ "sc_parties": {
+  "parties": [
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_5vocfPCF95"
+    },
+    "name": "Selvam Trims (demo)",
+    "kind": "business",
+    "sub": "Trims shop · Tiruppur",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   },
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_80AGfbTIGk"
+    },
+    "name": "Kolkata Hosiery (demo)",
+    "kind": "business",
+    "sub": "Seller · Kolkata",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   },
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_VIVLS5HSo2"
+    },
+    "name": "Priya Stitching (demo)",
+    "kind": "business",
+    "sub": "Stitching unit · Tiruppur",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   },
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_YL8ZMCvKoT"
+    },
+    "name": "Annai Threads (demo)",
+    "kind": "business",
+    "sub": "Trims shop · Tiruppur",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   },
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_ZgD3hPwjLe"
+    },
+    "name": "Bharathi Stitching (demo)",
+    "kind": "business",
+    "sub": "Stitching unit · Tiruppur",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   },
+   {
+    "ref": {
+     "k": "b",
+     "id": "b_dWIQq3aVmW"
+    },
+    "name": "Delhi Fashion Traders (demo)",
+    "kind": "business",
+    "sub": "Seller · Delhi",
+    "onClaire": true,
+    "recent": true,
+    "language": "en"
+   }
+  ]
+ },
+ "sc_stock": {
+  "rows": [
+   {
+    "id": "h_5L5gFSk4n2s3Nst3ZXw0y4naQSw",
+    "spec": {
+     "id": "sp_GKRRmuav_sUfW6AiQqZD",
+     "material_type_id": "mt_thread",
+     "attrs": {},
+     "label_en": "Thread",
+     "family_key": "thread|"
+    },
+    "dimension": "length",
+    "units": [
+     "m",
+     "cones"
+    ],
+    "class": "counted",
+    "lot": "HOI8B",
+    "grade": "A",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 10000000,
+    "with": null
+   },
+   {
+    "id": "h_9rvXJspScmt1XHs_hm-rK3dPwX8",
+    "spec": {
+     "id": "sp_6GKs9m_dnaRp30hDxn3M",
+     "material_type_id": "mt_waste",
+     "attrs": {
+      "kind": "cut waste"
+     },
+     "label_en": "Cut waste · Waste",
+     "family_key": "waste|cut waste"
+    },
+    "dimension": "mass",
+    "units": [
+     "kg",
+     "g"
+    ],
+    "class": "weighed",
+    "lot": null,
+    "grade": "A",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 100000,
+    "with": null
+   },
+   {
+    "id": "h_GXG0CW86h1YoChI6aBErJ2XBD6k",
+    "spec": {
+     "id": "sp_gQ-VHXyYwRukhZq1Fujc",
+     "material_type_id": "mt_garment",
+     "attrs": {
+      "style": "mgoi8b",
+      "colour": "navy",
+      "size": "s"
+     },
+     "label_en": "Navy MGOI8B S · Garments",
+     "family_key": "garment|mgoi8b"
+    },
+    "dimension": "count",
+    "units": [
+     "pcs",
+     "dozen"
+    ],
+    "class": "counted",
+    "lot": null,
+    "grade": "reject",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 10,
+    "with": null
+   },
+   {
+    "id": "h_2k8LBp1FfGati6htARDjIve2I4s",
+    "spec": {
+     "id": "sp_iV8BFrOYeP7qXy1Cc9xC",
+     "material_type_id": "mt_garment",
+     "attrs": {
+      "style": "mgoi8b",
+      "colour": "navy",
+      "size": "xl"
+     },
+     "label_en": "Navy MGOI8B XL · Garments",
+     "family_key": "garment|mgoi8b"
+    },
+    "dimension": "count",
+    "units": [
+     "pcs",
+     "dozen"
+    ],
+    "class": "counted",
+    "lot": null,
+    "grade": "reject",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 5,
+    "with": null
+   },
+   {
+    "id": "h_wOivwiyah9aS3lwwQpT9aAifrGg",
+    "spec": {
+     "id": "sp_Zt3RRohW6ST7M2C78F3A",
+     "material_type_id": "mt_garment",
+     "attrs": {
+      "style": "flkr7o",
+      "colour": "navy",
+      "size": "s"
+     },
+     "label_en": "Navy FLKR7O S · Garments",
+     "family_key": "garment|flkr7o"
+    },
+    "dimension": "count",
+    "units": [
+     "pcs",
+     "dozen"
+    ],
+    "class": "counted",
+    "lot": null,
+    "grade": "reject",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 10,
+    "with": null
+   },
+   {
+    "id": "h_geOW5ldfZGoN1o-yjJ0Hlo3CL4Q",
+    "spec": {
+     "id": "sp_Zt3RRohW6ST7M2C78F3A",
+     "material_type_id": "mt_garment",
+     "attrs": {
+      "style": "flkr7o",
+      "colour": "navy",
+      "size": "s"
+     },
+     "label_en": "Navy FLKR7O S · Garments",
+     "family_key": "garment|flkr7o"
+    },
+    "dimension": "count",
+    "units": [
+     "pcs",
+     "dozen"
+    ],
+    "class": "counted",
+    "lot": null,
+    "grade": "A",
+    "state": "available",
+    "place_id": null,
+    "place": null,
+    "qty": 40,
+    "with": null
+   }
+  ]
+ },
+ "sc_places": {
+  "places": []
+ },
+ "sc_job": {
+  "job": {
+   "id": "jb_XxuljnQ8Xux8",
+   "process_key": "stitching",
+   "performer": {
+    "k": "b",
+    "id": "b_ZgD3hPwjLe"
+   },
+   "status": "issued",
+   "since": "2026-11-10",
+   "expected_at": "2026-11-17",
+   "late": {
+    "status": "late",
+    "days": 13,
+    "reason": "processing"
+   },
+   "ready": false,
+   "cancelled": false,
+   "held": null,
+   "dim": "count",
+   "sent": 100,
+   "issued": 100,
+   "issuedBasis": "their_figure",
+   "outputs": 0,
+   "sent_on": 0,
+   "pending": 100,
+   "pendingAsOutput": null,
+   "overYield": false,
+   "lossPctSoFar": null,
+   "lossNormPct": 2,
+   "inputLabel": "Navy FLKR7O L · Cut kits",
+   "outputLabel": null,
+   "lots": [
+    "FNKR7O"
+   ],
+   "movementIds": [
+    "mv_tcbCs0WFVszw"
+   ]
+  },
+  "rate_applies": true,
+  "performerName": "Bharathi Stitching (demo)",
+  "process": {
+   "en": "Stitching",
+   "ta": "தையல்",
+   "hi": "सिलाई"
+  },
+  "lastOutputSpecId": "sp_kMuFxMKGKUfRVmtsTzps",
+  "inputSpecId": "sp_nhk5jL5ruDLJf-iIIP1w"
+ },
+ "sc_resolve": {
+  "spec": {
+   "_id": "sp_ZNmyDhBKJTS3f2Mic7Jg",
+   "attrs": {
+    "style": "mgk6da",
+    "colour": "navy",
+    "size": "xl",
+    "pack": "single"
+   },
+   "created_at": 1795364880535,
+   "family_key": "packed_garment|mgk6da",
+   "id": "sp_ZNmyDhBKJTS3f2Mic7Jg",
+   "label_en": "Navy MGK6DA XL single · Packed goods",
+   "material_type_id": "mt_packed_garment"
+  },
+  "dimension": "count",
+  "units": [
+   "pcs",
+   "dozen",
+   "boxes"
+  ],
+  "class": "counted"
  }
 }

@@ -3,16 +3,16 @@
 //   - nothing overflows its box (a RenderFlex overflow fails the test),
 //   - every tap target is at least 44 × 44 (iOS guideline) and has a label (screen readers).
 // Screens that need a live Nexconn connection (chats) are covered by the device tests in docs/TESTING.md.
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:claire_connect/api/api_client.dart';
 import 'package:claire_connect/app_services.dart';
-import 'package:claire_connect/chat/chat_engine.dart';
 import 'package:claire_connect/i18n/i18n.dart';
 import 'package:claire_connect/screens/compare_screen.dart';
+import 'package:claire_connect/goods/record_kinds.dart';
+import 'package:claire_connect/screens/goods_got_back_screen.dart';
+import 'package:claire_connect/screens/goods_receive_first_screen.dart';
 import 'package:claire_connect/screens/goods_record_screen.dart';
 import 'package:claire_connect/screens/goods_screen.dart';
+import 'package:claire_connect/screens/goods_send_screen.dart';
+import 'package:claire_connect/screens/goods_trade_screen.dart';
 import 'package:claire_connect/screens/home_screen.dart';
 import 'package:claire_connect/screens/language_screen.dart';
 import 'package:claire_connect/screens/login_screen.dart';
@@ -21,54 +21,13 @@ import 'package:claire_connect/screens/profile_screen.dart';
 import 'package:claire_connect/screens/results_screen.dart';
 import 'package:claire_connect/screens/storefront_screen.dart';
 import 'package:claire_connect/cards/card_payload.dart';
-import 'package:claire_connect/session/session_store.dart';
 import 'package:claire_connect/theme/app_theme.dart';
 import 'package:claire_connect/theme/tokens.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final Map<String, dynamic> fx = jsonDecode(File('test/fixtures/api.json').readAsStringSync()) as Map<String, dynamic>;
-
-Map<String, String> strings(String lang) => {
-      for (final ns in (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map<String, dynamic>).entries)
-        for (final k in (ns.value as Map<String, dynamic>).entries) '${ns.key}.${k.key}': '${k.value}',
-    };
-
-/// Answers the app's requests from the fixtures.
-ApiClient fakeApi() => ApiClient(
-      baseUrl: 'http://test',
-      client: MockClient((r) async {
-        final p = r.url.path;
-        final body = switch (p) {
-          '/api/me' => fx['me'],
-          '/api/requirements' => fx['requirements'],
-          '/api/orders' => fx['orders'],
-          '/api/demo-accounts' => fx['demo_accounts'],
-          '/api/sc/home' => fx['sc_home'],
-          '/api/sc/goods/out' => fx['sc_out'],
-          '/api/sc/goods/coming' => fx['sc_coming'],
-          '/api/sc/goods/in' => fx['sc_in'],
-          _ when p.startsWith('/api/requirements/') => fx['requirement'],
-          _ when p.startsWith('/api/businesses/') => fx['business'],
-          _ when p.startsWith('/api/sc/movements/') => fx['sc_movement'],
-          _ => <String, dynamic>{},
-        };
-        return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json; charset=utf-8'});
-      }),
-    );
-
-Future<AppServices> signedIn(String lang) async {
-  final api = fakeApi();
-  final session = SessionStore(api);
-  final me = Map<String, dynamic>.from(fx['me'] as Map);
-  me['user'] = {...(me['user'] as Map), 'language': lang};
-  await session.apply(me, newToken: 'test-token');
-  return AppServices(api: api, session: session, i18n: I18n.fromTables(en: strings('en'), current: strings(lang), lang: lang), engine: ChatEngine.instance);
-}
+import 'support/fake_app.dart';
 
 List<MatchCardData> singles() {
   final results = (fx['requirement'] as Map)['results'] as Map;
@@ -86,28 +45,11 @@ final screens = <String, Widget Function()>{
   'profile': () => const ProfileScreen(),
   'goods': () => const GoodsScreen(),
   'goods record': () => const GoodsRecordScreen(movementId: 'mv_1'),
+  'goods send': () => const GoodsSendScreen(owner: true),
+  'goods got back': () => const GoodsGotBackScreen(jobId: 'jb_1', owner: true),
+  'goods receive first': () => const GoodsReceiveFirstScreen(),
+  for (final k in [RecordKind.sell, RecordKind.buy, RecordKind.returnableSample, RecordKind.move]) 'goods ${k.wire}': () => GoodsTradeScreen(kind: k, owner: true),
 };
-
-/// Real fonts so text measures like on a phone (the default test font draws every glyph as a full square):
-/// Roboto and Material icons from the Flutter SDK, plus a Tamil font when this machine has one.
-Future<bool> loadFonts() async {
-  final root = Platform.environment['FLUTTER_ROOT'] ?? '';
-  final material = '$root/bin/cache/artifacts/material_fonts';
-  Future<void> load(String family, List<String> files) async {
-    final loader = FontLoader(family);
-    for (final f in files.where((f) => File(f).existsSync())) {
-      loader.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
-    }
-    await loader.load();
-  }
-
-  await load('Roboto', ['$material/Roboto-Regular.ttf', '$material/Roboto-Medium.ttf', '$material/Roboto-Bold.ttf']);
-  await load('MaterialIcons', ['$material/MaterialIcons-Regular.otf']);
-  const tamil = ['/System/Library/Fonts/Supplemental/Tamil Sangam MN.ttc', '/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf'];
-  final tamilFont = tamil.where((f) => File(f).existsSync()).toList();
-  if (tamilFont.isNotEmpty) await load('Noto Sans Tamil', tamilFont.take(1).toList());
-  return tamilFont.isNotEmpty;
-}
 
 void main() {
   var hasTamilFont = false;
