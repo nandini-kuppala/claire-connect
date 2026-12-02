@@ -373,7 +373,13 @@
     "summary_voice": "വോയ്സ് കോൾ · {time}",
     "summary_video": "വീഡിയോ കോൾ · {time}",
     "missed_voice": "മിസ്ഡ് വോയ്സ് കോൾ",
-    "missed_video": "മിസ്ഡ് വീഡിയോ കോൾ"
+    "missed_video": "മിസ്ഡ് വീഡിയോ കോൾ",
+    "accept": "എടുക്കുക",
+    "decline": "നിരസിക്കുക",
+    "incoming_voice": "വോയ്സ് കോൾ വരുന്നു",
+    "incoming_video": "വീഡിയോ കോൾ വരുന്നു",
+    "ended": "കോൾ അവസാനിച്ചു",
+    "no_answer": "മറുപടിയില്ല"
   },
   "rating": {
     "rate_title": "{name}-നെ റേറ്റ് ചെയ്യുക",

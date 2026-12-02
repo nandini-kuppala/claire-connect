@@ -373,7 +373,13 @@
     "summary_voice": "వాయిస్ కాల్ · {time}",
     "summary_video": "వీడియో కాల్ · {time}",
     "missed_voice": "మిస్డ్ వాయిస్ కాల్",
-    "missed_video": "మిస్డ్ వీడియో కాల్"
+    "missed_video": "మిస్డ్ వీడియో కాల్",
+    "accept": "ఎత్తండి",
+    "decline": "తిరస్కరించండి",
+    "incoming_voice": "వాయిస్ కాల్ వస్తోంది",
+    "incoming_video": "వీడియో కాల్ వస్తోంది",
+    "ended": "కాల్ ముగిసింది",
+    "no_answer": "సమాధానం లేదు"
   },
   "rating": {
     "rate_title": "{name}కి రేటింగ్ ఇవ్వండి",

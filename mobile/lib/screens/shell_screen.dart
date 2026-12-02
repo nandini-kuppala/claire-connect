@@ -44,7 +44,10 @@ class _ShellScreenState extends State<ShellScreen> {
     unawaited(services.ensureChat().catchError((_) {}));
     // Calls: the web call layer signs in with the same session token (call/call_bridge.dart).
     final token = services.session.token;
-    if (token != null && mounted) services.calls.signIn(token);
+    if (token != null && mounted) {
+      services.calls.signIn(token);
+      unawaited(services.pushes.start()); // ring this phone for calls while the app is closed (when configured)
+    }
     try {
       await services.api.get('/api/sc/home');
       if (mounted) setState(() => _goods = true);

@@ -373,7 +373,13 @@
     "summary_voice": "குரல் அழைப்பு · {time}",
     "summary_video": "வீடியோ அழைப்பு · {time}",
     "missed_voice": "தவறிய குரல் அழைப்பு",
-    "missed_video": "தவறிய வீடியோ அழைப்பு"
+    "missed_video": "தவறிய வீடியோ அழைப்பு",
+    "accept": "ஏற்க",
+    "decline": "நிராகரி",
+    "incoming_voice": "குரல் அழைப்பு வருகிறது",
+    "incoming_video": "வீடியோ அழைப்பு வருகிறது",
+    "ended": "அழைப்பு முடிந்தது",
+    "no_answer": "பதில் இல்லை"
   },
   "rating": {
     "rate_title": "{name}-ஐ மதிப்பிடுங்கள்",

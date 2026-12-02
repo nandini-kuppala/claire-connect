@@ -323,7 +323,7 @@ function sideOf(conv: ConversationDoc, user: UserRow): 'buyer' | 'seller' | 'age
   return null;
 }
 
-function assertMember(conv: ConversationDoc, user: UserRow) {
+export function assertMember(conv: ConversationDoc, user: UserRow) {
   const side = sideOf(conv, user);
   if (!side) throw new HttpError(403, 'You are not part of this conversation.');
   return side;

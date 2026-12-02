@@ -49,6 +49,7 @@ class ApiClient {
   Future<dynamic> get(String path) => _send('GET', path);
   Future<dynamic> post(String path, [Object? body]) => _send('POST', path, body ?? const <String, dynamic>{});
   Future<dynamic> patch(String path, [Object? body]) => _send('PATCH', path, body ?? const <String, dynamic>{});
+  Future<dynamic> delete(String path) => _send('DELETE', path);
 
   /// Multipart upload of one file (e.g. a voice note to /api/voice/stt) plus plain [fields].
   Future<dynamic> upload(String path, {required String field, required List<int> bytes, required String filename, required String contentType, Map<String, String> fields = const {}}) {

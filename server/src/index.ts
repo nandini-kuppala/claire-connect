@@ -28,7 +28,7 @@ import { startArchiveTicker } from './chatArchive.js';
 const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9-]+\.localhost)(:\d+)?$/i;
 
 /** Route modules written by other parts of the team; a missing one is reported, not fatal. */
-const EXTERNAL_ROUTES = ['./routes/deals.js', './routes/desk.js', './routes/requirements.js'];
+const EXTERNAL_ROUTES = ['./routes/deals.js', './routes/desk.js', './routes/requirements.js', './push/calls.js'];
 
 async function ensureBots() {
   if (!features.nexconn) return;

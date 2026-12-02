@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import 'api/api_client.dart';
 import 'call/call_bridge.dart';
+import 'call/call_push.dart';
 import 'chat/chat_engine.dart';
 import 'chat/translator.dart';
 import 'i18n/i18n.dart';
@@ -21,6 +22,9 @@ class AppServices {
 
   /// Voice / video calls through the web call layer (call/call_bridge.dart).
   final CallBridge calls = CallBridge();
+
+  /// Incoming calls while the app is closed: push token + the phone's own call screen (call/call_push.dart).
+  late final CallPushes pushes = CallPushes(api, calls);
 
   static AppServices of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -52,6 +56,7 @@ class AppServices {
   }
 
   Future<void> logout() async {
+    await pushes.stop(); // forget this phone's push token while still signed in
     unawaited(calls.signOut());
     unawaited(engine.disconnect());
     await session.logout();

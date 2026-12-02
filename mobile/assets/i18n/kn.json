@@ -373,7 +373,13 @@
     "summary_voice": "ವಾಯ್ಸ್ ಕಾಲ್ · {time}",
     "summary_video": "ವೀಡಿಯೊ ಕಾಲ್ · {time}",
     "missed_voice": "ಮಿಸ್ಡ್ ವಾಯ್ಸ್ ಕಾಲ್",
-    "missed_video": "ಮಿಸ್ಡ್ ವೀಡಿಯೊ ಕಾಲ್"
+    "missed_video": "ಮಿಸ್ಡ್ ವೀಡಿಯೊ ಕಾಲ್",
+    "accept": "ಸ್ವೀಕರಿಸಿ",
+    "decline": "ನಿರಾಕರಿಸಿ",
+    "incoming_voice": "ವಾಯ್ಸ್ ಕಾಲ್ ಬರುತ್ತಿದೆ",
+    "incoming_video": "ವೀಡಿಯೊ ಕಾಲ್ ಬರುತ್ತಿದೆ",
+    "ended": "ಕರೆ ಮುಗಿದಿದೆ",
+    "no_answer": "ಉತ್ತರವಿಲ್ಲ"
   },
   "rating": {
     "rate_title": "{name} ಅವರಿಗೆ ರೇಟಿಂಗ್ ಕೊಡಿ",

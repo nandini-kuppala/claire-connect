@@ -140,7 +140,8 @@ Nexconn calls are not available in that run, so the chat cards are drawn from sa
   `translateTexts` as a backup; the Flutter plugin's `translateTexts` has no per-call target language and no
   request ids in its results, so it is not wired here. An unchanged answer for an Indic-script message counts as
   "Couldn't translate · Retry"; Latin text that comes back unchanged is shown as is.
-- Calls ring only while the app is open (no push notifications).
+- Calls on a closed app need push credentials first (see Calls → "When the app is closed"); until they are set,
+  calls ring only while the app is open.
 - Not ported: voice onboarding, the Trade Desk console.
 - No signed release build yet (needs a keystore and Apple signing).
 
@@ -171,6 +172,32 @@ of the chat core: 146 classes clash with the RongCloud `im_lib` under `ai_nexcon
 - Tested 2 Dec 2026 with `integration_test/call_live_test.dart` + `scripts/call-answer.mjs` (Lakshmi on the web):
   phone → web and web → phone voice, each rang, connected and ended, on the iOS 26.3 simulator (iPhone 17 Pro)
   and the Android emulator. Video was not run on iOS (the simulator has no camera).
+
+### When the app is closed
+
+The caller's call layer asks the server to ring the callee's phones (`POST /api/calls/ring`,
+`web/src/call/ringPush.ts`); the server pushes to every registered device (`server/src/push/`), and the phone shows
+its own incoming-call screen: Android a full-screen call notification, iOS CallKit (`flutter_callkit_incoming`).
+On Answer the app opens, its call layer connects, and the waiting call is answered by itself
+(`CallBridge.acceptWhenRinging`). Nexconn still delivers a call to a callee who connects some seconds after it was
+placed, which is what makes this work. When the call is answered elsewhere or ends, `POST /api/calls/cancel` takes
+the Android screen away (iOS gets no cancel pushes: it must show a call for every VoIP push; its screen times out).
+The phone registers its push token after sign-in (`POST /api/devices`) and removes it on sign-out
+(`lib/call/call_push.dart`).
+
+To switch it on (owner):
+1. **Android:** create a Firebase project with an Android app `ai.claireconnect.claire_connect`. Build with
+   `--dart-define=FIREBASE_API_KEY=… --dart-define=FIREBASE_APP_ID=… --dart-define=FIREBASE_SENDER_ID=…
+   --dart-define=FIREBASE_PROJECT_ID=…` (no `google-services.json` needed) and put the service-account JSON in the
+   server's `FCM_SERVICE_ACCOUNT`.
+2. **iOS:** in Xcode add the Push Notifications capability (Background Modes → Voice over IP is already in
+   Info.plist), create an APNs auth key, and set `APNS_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_BUNDLE_ID` on the
+   server. VoIP pushes reach only signed builds on a real iPhone (not the simulator).
+
+Tested 2 Dec 2026 on the Android emulator (`integration_test/call_live_test.dart` "closed app"): the call layer
+offline, Lakshmi dials from the web, the push payload shows the call notification, Answer → the app connects and
+the call is answered (incoming → connecting → active → ended). FCM delivery itself was not run (no Firebase project
+yet). On iOS the app builds with the PushKit and CallKit code; the CallKit screen was not checked on the simulator.
 
 ## Device test (1 Dec 2026, Android emulator Pixel 7 + iOS 26.3 simulator, local dev server)
 
