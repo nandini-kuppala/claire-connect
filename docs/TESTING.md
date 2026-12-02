@@ -52,3 +52,13 @@ Calls need `WEB_BASE` on https or localhost (microphone access). What was tapped
 
 After a deploy: `python3 demo-video/smoke_live.py https://claire-connect.onrender.com` (adds a few demo records to
 the shared database). Don't run the heavy scripts against production.
+
+### Overnight run, 1–2 Dec 2026
+
+Ten scheduled pair checks ran against the dev server between 23:58 IST on 1 Dec and 05:31 IST on 2 Dec, across four
+user pairs (two Goods pairs from the supply-chain seed and the Amit ↔ Lakshmi deal chat). Eight passed every step:
+messages arrived each way in 0.26–0.45 s, and every voice call rang, connected, ended on both sides and left its call
+line in the chat. The two runs at 02:30 and 02:31 IST failed the same step: Lakshmi's instant reply to Amit was
+rejected by Nexconn as "sending too frequently" (code 20604) and shown as "Not sent". Web and mobile now retry such a
+send after 1 s and 2 s (PR #15); the next check on the same pair, at 05:31 IST, delivered the reply in 1.4 s after
+the retry, and no check failed after the fix.
