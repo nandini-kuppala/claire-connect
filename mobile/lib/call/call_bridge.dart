@@ -12,6 +12,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' show Color;
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
@@ -35,10 +36,39 @@ class CallPeer {
   Map<String, dynamic> toJson() => {'userId': userId, 'name': name, 'accent': accent, 'trust': trust, 'sub': sub};
 }
 
+/// Asks the OS for the microphone (and the camera for video); true when granted.
+typedef PermissionAsker = Future<bool> Function({required bool video});
+
+/// Runs tasks one after another. The OS refuses a permission request while another is still open, and a call asks
+/// twice in quick succession (as it rings, then again when the page answers and opens the microphone).
+class SerialQueue {
+  Future<void> _tail = Future<void>.value();
+
+  Future<T> run<T>(Future<T> Function() task) {
+    final result = _tail.then((_) => task());
+    _tail = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+}
+
+/// The OS asker: nothing to ask when already granted; a refused or failed request counts as not granted.
+Future<bool> askOsPermissions({required bool video}) async {
+  final wanted = [Permission.microphone, if (video) Permission.camera];
+  try {
+    if ((await Future.wait(wanted.map((p) => p.status))).every((s) => s.isGranted)) return true;
+    final result = await wanted.request();
+    return wanted.every((p) => result[p]?.isGranted ?? false);
+  } on PlatformException {
+    return false;
+  }
+}
+
 class CallBridge extends ChangeNotifier {
-  CallBridge({this.webBase = kWebBase});
+  CallBridge({this.webBase = kWebBase, this._asker = askOsPermissions});
 
   final String webBase;
+  final PermissionAsker _asker;
+  final _asking = SerialQueue();
 
   /// Opens a conversation (set by the app once its navigator exists).
   void Function(String conversationId)? onOpenConversation;
@@ -168,6 +198,7 @@ class CallBridge extends ChangeNotifier {
 
   Future<void> _onPermissionRequest(WebViewPermissionRequest request) async {
     final video = request.types.contains(WebViewPermissionResourceType.camera);
+    if (kDebugMode) debugPrint('[call-bridge] page asks for ${request.types.map((t) => t.name).join(', ')}');
     if (await _permissions(video: video)) {
       await request.grant();
     } else {
@@ -175,12 +206,16 @@ class CallBridge extends ChangeNotifier {
     }
   }
 
-  /// Asks the OS for the microphone (and camera) before the page uses them.
-  Future<bool> _permissions({required bool video}) async {
-    final wanted = [Permission.microphone, if (video) Permission.camera];
-    final result = await wanted.request();
-    return wanted.every((p) => result[p]?.isGranted ?? false);
-  }
+  /// Asks the OS for the microphone (and camera) before the page uses them, one request at a time.
+  Future<bool> _permissions({required bool video}) => _asking.run(() async {
+        final ok = await _asker(video: video);
+        if (kDebugMode) debugPrint('[call-bridge] permissions ${video ? 'mic+camera' : 'mic'}: ${ok ? 'granted' : 'refused'}');
+        return ok;
+      });
+
+  /// For tests: the permission step a call and the page's media request go through.
+  @visibleForTesting
+  Future<bool> ensurePermissions({required bool video}) => _permissions(video: video);
 
   @override
   void dispose() {
